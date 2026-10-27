@@ -5,10 +5,8 @@ import "./globals.css";
 const display = Oxanium({ subsets: ["latin"], weight: ["500", "600", "700", "800"], variable: "--font-display" });
 const body = Inter({ subsets: ["latin"], variable: "--font-body" });
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://dynatech-labs.vercel.app";
-
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
+  metadataBase: new URL("https://dynatech-website-eight.vercel.app"),
   title: {
     default: "Dynatech Labs — Daniel Nathaniel Ayomide · Designer & Web Developer",
     template: "%s · Dynatech Labs",
