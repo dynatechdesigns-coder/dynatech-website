@@ -1,0 +1,28 @@
+.page {
+  min-height: 100vh;
+  padding: 40px 16px 32px;
+  background: radial-gradient(ellipse at 50% 0%, #14284d 0%, transparent 42%), var(--bg);
+}
+.shell { max-width: 540px; margin: 0 auto; }
+.header { text-align: center; padding: 0 8px 22px; }
+.brand { display: inline-block; font-family: var(--font-display); font-size: 13px; font-weight: 800; letter-spacing: .18em; }
+.brand span { color: var(--accent-2); }
+.avatar { width: 108px; height: 108px; object-fit: cover; object-position: center 30%; border-radius: 50%; margin: 24px auto 18px; border: 2px solid var(--accent-2); box-shadow: 0 0 0 6px #2f7bff18; }
+.header h1 { font-size: clamp(30px, 7vw, 44px); font-weight: 800; }
+.fullName { margin: 10px 0 0; font-size: 13px; color: var(--accent-2); }
+.bio { color: var(--muted); font-size: 15px; max-width: 420px; margin: 12px auto 0; }
+.location { color: var(--muted); font-size: 12px; margin: 8px 0 0; }
+.group { margin-top: 24px; }
+.group h2 { color: var(--muted); text-transform: uppercase; letter-spacing: .13em; font-size: 12px; margin: 0 0 12px 4px; }
+.list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.link { display: flex; align-items: center; gap: 14px; min-height: 76px; padding: 12px 16px; border: 1px solid var(--line-strong); border-radius: 16px; background: var(--surface); transition: border-color .18s, background .18s; }
+.link:hover { border-color: var(--accent-2); background: var(--surface-2); }
+.mark { flex: 0 0 42px; height: 42px; display: grid; place-items: center; border-radius: 12px; color: var(--accent-2); background: #2f7bff1a; font-family: var(--font-display); font-size: 16px; font-weight: 800; }
+.copy { flex: 1; min-width: 0; }
+.copy strong, .copy small { display: block; overflow-wrap: anywhere; }
+.copy strong { font-size: 15px; font-weight: 650; }
+.copy small { color: var(--muted); font-size: 12px; margin-top: 2px; }
+.arrow { color: var(--accent-2); flex: none; font-size: 19px; }
+.footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 36px; }
+.footer a { color: var(--accent-2); }
+@media (prefers-reduced-motion: reduce) { .link { transition: none; } }
