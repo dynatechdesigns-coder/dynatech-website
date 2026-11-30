@@ -1,4 +1,4 @@
-﻿import type { Metadata, Viewport } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, Oxanium } from "next/font/google";
 import "./globals.css";
 
@@ -113,7 +113,7 @@ const structuredData = {
         "Founder of DynaTech Labs and multidisciplinary software developer focused on artificial intelligence, application security, cybersecurity and digital design.",
 
       sameAs: [
-        "https://www.linkedin.com/in/dynatechlabs5552",
+        "https://www.linkedin.com/in/danielnathaniel/",
         "https://github.com/dynatechdesigns-coder",
         "https://x.com/Dynatechdesign",
       ],
