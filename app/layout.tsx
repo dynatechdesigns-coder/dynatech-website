@@ -104,10 +104,8 @@ const structuredData = {
     {
       "@type": "Person",
       "@id": `${siteUrl}/#person`,
-      name: "Daniel Nathaniel Ayomide",
+      name: "Nathaniel Daniel", alternateName: "Daniel Nathaniel Ayomide",
       url: siteUrl,
-
-      alternateName: "Nathaniel Daniel",
       jobTitle: "Full-Stack Software Developer and AI Security Builder",
 
       description:
