@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 
   title: {
     default:
-      "Daniel Nathaniel Ayomide | DynaTech Labs | Software Development, AI & Application Security",
+      "Nathaniel Daniel | Founder of DynaTech Labs | AI & Application Security",
     template: "%s | DynaTech Labs",
   },
 
@@ -75,7 +75,7 @@ export const metadata: Metadata = {
     url: siteUrl,
     siteName: "DynaTech Labs",
     title:
-      "Daniel Nathaniel Ayomide | Founder of DynaTech Labs",
+      "Nathaniel Daniel | Founder of DynaTech Labs",
     description,
     images: [
       {
@@ -107,6 +107,7 @@ const structuredData = {
       name: "Daniel Nathaniel Ayomide",
       url: siteUrl,
 
+      alternateName: "Nathaniel Daniel",
       jobTitle: "Full-Stack Software Developer and AI Security Builder",
 
       description:
@@ -140,6 +141,7 @@ const structuredData = {
       name: "DynaTech Labs",
       url: siteUrl,
 
+      sameAs: ["https://www.linkedin.com/company/dynatechlabs/"],
       founder: {
         "@id": `${siteUrl}/#person`,
       },
