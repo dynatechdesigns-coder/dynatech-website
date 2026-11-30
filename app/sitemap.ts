@@ -1,4 +1,4 @@
-﻿import type { MetadataRoute } from "next";
+import type { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
@@ -6,6 +6,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: "https://dynatech-website-eight.vercel.app/",
       changeFrequency: "weekly",
       priority: 1,
+    },
+    {
+      url: "https://dynatech-website-eight.vercel.app/links",
+      changeFrequency: "monthly",
+      priority: 0.8,
     },
   ];
 }
