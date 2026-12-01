@@ -114,6 +114,7 @@ const structuredData = {
       sameAs: [
         "https://www.linkedin.com/in/danielnathaniel/",
         "https://github.com/dynatechdesigns-coder",
+        "https://devpost.com/dynatech-labs",
         "https://x.com/Dynatechdesign",
       ],
 
