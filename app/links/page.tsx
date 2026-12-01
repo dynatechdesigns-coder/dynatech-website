@@ -17,6 +17,7 @@ const groups = [
     { label: "Personal LinkedIn", detail: "Professional updates & networking", href: "https://www.linkedin.com/in/danielnathaniel/", mark: "in" },
     { label: "Official portfolio", detail: "My work, background & services", href: "/", mark: "↗" },
     { label: "GitHub", detail: "Code & open-source projects", href: "https://github.com/dynatechdesigns-coder", mark: "GH" },
+    { label: "Devpost", detail: "Hackathons & project showcases", href: "https://devpost.com/dynatech-labs", mark: "DP" },
     { label: "DynaTech Labs", detail: "Company LinkedIn", href: "https://www.linkedin.com/company/dynatechlabs/", mark: "DL" },
     { label: "X / Twitter", detail: "@Dynatechdesign", href: "https://x.com/Dynatechdesign", mark: "X" },
   ] },
