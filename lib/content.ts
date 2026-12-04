@@ -13,8 +13,13 @@ export async function getContent(): Promise<SiteContent> {
     const db = await getDb();
     const doc = await db.collection<ContentDoc>("content").findOne({ _id: DOC_ID });
     if (!doc) return seed;
+    const profile = { ...seed.profile, ...(doc.profile ?? {}) };
+    // Normalize the former X handle in saved content without changing other profile fields.
+    if (/^https?:\/\/(?:www\.)?(?:x\.com|twitter\.com)\/dynatechdesign\/?$/i.test(profile.socials?.x ?? "")) {
+      profile.socials = { ...profile.socials, x: seed.profile.socials.x };
+    }
     return {
-      profile: { ...seed.profile, ...(doc.profile ?? {}) },
+      profile,
       projects: doc.projects ?? seed.projects,
       designs: doc.designs ?? seed.designs,
       photos: doc.photos ?? seed.photos,
