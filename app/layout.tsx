@@ -90,8 +90,8 @@ export const metadata: Metadata = {
 
   twitter: {
     card: "summary_large_image",
-    site: "@Dynatechdesign",
-    creator: "@Dynatechdesign",
+    site: "@dynatechlab",
+    creator: "@dynatechlab",
     title: "Daniel Nathaniel Ayomide | DynaTech Labs",
     description,
     images: ["/brand/og.png"],
@@ -115,7 +115,7 @@ const structuredData = {
         "https://www.linkedin.com/in/danielnathaniel/",
         "https://github.com/dynatechdesigns-coder",
         "https://devpost.com/dynatech-labs",
-        "https://x.com/Dynatechdesign",
+        "https://x.com/dynatechlab",
       ],
 
       worksFor: {
