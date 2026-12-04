@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   description,
   alternates: { canonical: url },
   openGraph: { type: "website", url, title: "Nathaniel Daniel | Official Links", description, images: ["/brand/og.png"] },
-  twitter: { card: "summary_large_image", title: "Nathaniel Daniel | Official Links", description, images: ["/brand/og.png"] },
+  twitter: { card: "summary_large_image", site: "@dynatechlab", creator: "@dynatechlab", title: "Nathaniel Daniel | Official Links", description, images: ["/brand/og.png"] },
 };
 
 const groups = [
@@ -19,7 +19,7 @@ const groups = [
     { label: "GitHub", detail: "Code & open-source projects", href: "https://github.com/dynatechdesigns-coder", mark: "GH" },
     { label: "Devpost", detail: "Hackathons & project showcases", href: "https://devpost.com/dynatech-labs", mark: "DP" },
     { label: "DynaTech Labs", detail: "Company LinkedIn", href: "https://www.linkedin.com/company/dynatechlabs/", mark: "DL" },
-    { label: "X / Twitter", detail: "@Dynatechdesign", href: "https://x.com/Dynatechdesign", mark: "X" },
+    { label: "X / Twitter", detail: "@dynatechlab", href: "https://x.com/dynatechlab", mark: "X" },
   ] },
   { title: "Featured projects", links: [
     { label: "DynaTech Guardian", detail: "AI-assisted application security", href: "https://github.com/dynatechdesigns-coder/threat-modeler", mark: "DG" },
