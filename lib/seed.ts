@@ -19,7 +19,7 @@ export const seed: SiteContent = {
     email: "dynatechdesigns@gmail.com",
     phone: "08053801610",
     socials: {
-      x: "https://x.com/Dynatechdesign",
+      x: "https://x.com/dynatechlab",
       linkedin: "https://www.linkedin.com/in/nathaniel-daniel-652307381",
       github: "https://github.com/dynatechdesigns-coder",
     },
