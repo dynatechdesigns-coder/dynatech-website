@@ -22,4 +22,4 @@ Currently learning cybersecurity.
 
 ## Connect
 
-[Portfolio](https://dynatech-website-eight.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/nathaniel-daniel-652307381) · [X](https://x.com/Dynatechdesign) · dynatechdesigns@gmail.com
+[Portfolio](https://dynatech-website-eight.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/nathaniel-daniel-652307381) · [X](https://x.com/dynatechlab) · dynatechdesigns@gmail.com
