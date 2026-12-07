@@ -5,11 +5,12 @@ import { Wordmark } from "./Logo";
 import { Close, Menu } from "./Icons";
 
 const LINKS = [
-  { href: "#work", label: "Web" },
+  { href: "#work", label: "Projects" },
   { href: "#design", label: "Design" },
   { href: "#photography", label: "Photography" },
   { href: "#services", label: "Services" },
   { href: "#about", label: "About" },
+  { href: "#certifications", label: "Credentials" },
 ];
 
 export default function Nav({ whatsapp }: { whatsapp: string }) {
