@@ -5,11 +5,11 @@ import type { SiteContent } from "./types";
 export const seed: SiteContent = {
   profile: {
     name: "Daniel Nathaniel Ayomide",
-    role: "Graphic Designer & Web Developer",
+    role: "Software Developer | AI Security | Application Security",
     location: "Abuja, Nigeria",
-    headline: "Design that speaks. Websites that work.",
+    headline: "Intelligent software. Security by design.",
     intro:
-      "I'm Daniel, the designer and developer behind Dynatech Labs. I create bold brand graphics, build fast, modern websites, and capture moments through photography.",
+      "I'm Nathaniel Daniel, founder of DynaTech Labs. I build secure, intelligent digital solutions at the intersection of software engineering, AI security and application security, combining technical expertise with thoughtful design.",
     bio: [
       "I'm a graphic designer and web developer based in Abuja, with over four years of experience in branding, print and digital design.",
       "I started out designing flyers, posters and brand identities for churches, events and small businesses. Today I also build live websites, from the page people see to the admin dashboard the owner uses every day.",

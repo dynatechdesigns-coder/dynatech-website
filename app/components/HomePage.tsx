@@ -64,7 +64,7 @@ export default function HomePage({ content }: { content: SiteContent }) {
               </p>
               <div className="hero-actions">
                 <a className="btn btn-primary" href="#work">
-                  View my work <ArrowRight />
+                  Explore my work <ArrowRight />
                 </a>
                 <a className="btn btn-ghost" href={wa} target="_blank" rel="noopener noreferrer">
                   <WhatsApp /> WhatsApp me
@@ -87,15 +87,15 @@ export default function HomePage({ content }: { content: SiteContent }) {
                 <img src={img(profile.photo, 800)} alt={`Portrait of ${profile.name}`} fetchPriority="high" />
                 <div className="portrait-caption">
                   <b>{profile.name}</b>
-                  <span>Founder, Dynatech Labs</span>
+                  <span>Founder, DynaTech Labs</span>
                 </div>
               </div>
               <div className="hero-mark">
                 <LogoMark size={52} />
               </div>
               <div className="hero-chip">
-                <b>Design → Code</b>
-                <span>One person, start to finish</span>
+                <b>Build → Secure</b>
+                <span>Software · AI · Security</span>
               </div>
             </div>
           </div>
