@@ -191,6 +191,7 @@ export default function RootLayout({
           }}
         />
         {children}
+        {process.env.NEXT_PUBLIC_VERCEL_ANALYTICS === "1" && <script defer src="/_vercel/insights/script.js" data-sdkn="dynatech-portfolio" data-sdkv="1.0.0" />}
       </body>
     </html>
   );
