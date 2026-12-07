@@ -12,6 +12,7 @@ const LINKS = [
   { href: "/services", label: "Services" },
   { href: "/creative", label: "Creative" },
   { href: "/about", label: "About" },
+  { href: "/insights", label: "Insights" },
   { href: "/links", label: "Links" },
 ];
 
@@ -42,7 +43,7 @@ export default function Nav() {
           <ul className="nav-links">
             {LINKS.map((l) => (
               <li key={l.href}>
-                <a href={l.href} aria-current={pathname === l.href ? "page" : undefined}>{l.label}</a>
+                <a href={l.href} aria-current={(pathname === l.href || (l.href !== "/" && pathname.startsWith(l.href+"/"))) ? "page" : undefined}>{l.label}</a>
               </li>
             ))}
           </ul>
@@ -62,7 +63,7 @@ export default function Nav() {
       </div>
       <div id="mobile-menu" className={`mobile-menu ${open ? "open" : ""}`}>
         {LINKS.map((l) => (
-          <a key={l.href} href={l.href} aria-current={pathname === l.href ? "page" : undefined} onClick={() => setOpen(false)}>
+          <a key={l.href} href={l.href} aria-current={(pathname === l.href || (l.href !== "/" && pathname.startsWith(l.href+"/"))) ? "page" : undefined} onClick={() => setOpen(false)}>
             {l.label}
           </a>
         ))}
