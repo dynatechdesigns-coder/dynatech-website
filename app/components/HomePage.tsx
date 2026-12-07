@@ -2,6 +2,7 @@ import type { SiteContent } from "@/lib/types";
 import { img, telLink, whatsappLink } from "@/lib/image";
 import { LogoMark, Wordmark } from "./Logo";
 import Nav from "./Nav";
+import PublicCvs from "./PublicCvs";
 import InsightsContent from "./InsightsContent";
 import CybersecurityContent from "./CybersecurityContent";
 import Gallery from "./Gallery";
@@ -350,7 +351,7 @@ export default function HomePage({ content, view = "home", articleId }: { conten
                 ))}
               </div>
 
-              {profile.cvLinks && Object.values(profile.cvLinks).some(Boolean) && <div className="about-block"><h4>Professional CVs</h4><div className="chips">{(["general","software","design"] as const).map(key=>profile.cvLinks?.[key]&&<a className="btn btn-ghost" key={key} href={profile.cvLinks[key]} target="_blank" rel="noopener noreferrer">{({general:"General CV",software:"Software & cybersecurity CV",design:"Design CV"})[key]} <ArrowUpRight/></a>)}</div></div>}
+              <PublicCvs />
               <div className="about-block">
                 <h4>Skills</h4>
                 <div className="chips" style={{ marginTop: 0 }}>
