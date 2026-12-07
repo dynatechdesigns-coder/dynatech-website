@@ -1,6 +1,7 @@
 import {NextRequest,NextResponse} from "next/server";
 import {getDb,hasDatabase} from "@/lib/db";
 import {SESSION_COOKIE,verifySession,rateLimit,clientIp} from "@/lib/auth";
+import {createHmac} from "node:crypto";
 import {pageBucket} from "@/lib/analytics";
 export const runtime="nodejs";
 export const dynamic="force-dynamic";
@@ -15,8 +16,17 @@ export async function POST(req:NextRequest){
  const countryHeader=req.headers.get("x-vercel-ip-country")||"";const country=/^[A-Z]{2}$/.test(countryHeader)?countryHeader:"Unknown";
  const device=/ipad|tablet/i.test(ua)?"Tablet":/mobile|android|iphone/i.test(ua)?"Mobile":"Desktop / other";
  const day=new Date().toISOString().slice(0,10);
- // Only aggregated counts, no stored IP, user agent, full referrer or visitor ID.
+ // Aggregate page counts; separate short-lived pseudonymous browser-day records for deduplication.
  try{const db=await getDb();const key=[day,page,source,country,device].join("|");
- await db.collection<{_id:string;day:string;page:string;source:string;country:string;device:string;views:number;visits:number}>("analytics_daily").updateOne({_id:key},{$setOnInsert:{day,page,source,country,device},$inc:{views:1,visits:b?.first===true?1:0}},{upsert:true});}catch{}
+ await db.collection<{_id:string;day:string;page:string;source:string;country:string;device:string;views:number;visits:number}>("analytics_daily").updateOne({_id:key},{$setOnInsert:{day,page,source,country,device},$inc:{views:1,visits:b?.first===true?1:0}},{upsert:true});
+ const secret=process.env.SESSION_SECRET;
+ if(secret&&typeof b?.visitorId==="string"&&/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i.test(b.visitorId)){
+ const visitor=createHmac("sha256",secret).update("portfolio-analytics:"+b.visitorId).digest("hex");
+ const col=db.collection<{_id:string;visitor:string;day:string;expiresAt:Date}>("analytics_visitors");
+ await col.createIndex({expiresAt:1},{expireAfterSeconds:0});
+ await col.createIndex({day:1});
+ await col.updateOne({_id:day+"|"+visitor},{$setOnInsert:{visitor,day,expiresAt:new Date(Date.now()+60*86400000)}},{upsert:true});
+ }
+ }catch{}
  return done();
 }
