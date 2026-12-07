@@ -415,6 +415,15 @@ function ProfileEditor({ profile: p, uploads, onChange }: { profile: Profile; up
         <Lines label="Skills (one per line)" value={p.skills} onChange={(v) => set({ skills: v })} />
       </div>
 
+      <h3 className="a-sub">Website artwork</h3>
+      <p className="muted">Replace section images independently of your homepage portrait. Upload an image or paste its HTTPS URL, then save Profile changes.</p>
+      <div className="a-list">
+        {(["projects", "services", "about", "creative", "contact"] as const).map(key => <div className="a-card" key={key}>
+          <h3>{({projects:"Software projects",services:"Services",about:"About me",creative:"Creative portfolio",contact:"Contact"})[key]}</h3>
+          <ImageField value={p.sectionImages?.[key] ?? ""} uploads={uploads} onChange={v => set({sectionImages:{...p.sectionImages,[key]:v}})} />
+          <button type="button" className="a-btn" onClick={() => set({sectionImages:{...p.sectionImages,[key]:""}})}>Reset to default</button>
+        </div>)}
+      </div>
       <h3 className="a-sub">Contact</h3>
       <div className="a-card">
         <Row>
