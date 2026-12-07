@@ -11,16 +11,16 @@ export const seed: SiteContent = {
     intro:
       "I'm Nathaniel Daniel, founder of DynaTech Labs. I build secure, intelligent digital solutions at the intersection of software engineering, AI security and application security, combining technical expertise with thoughtful design.",
     bio: [
-      "I'm a graphic designer and web developer based in Abuja, with over four years of experience in branding, print and digital design.",
-      "I started out designing flyers, posters and brand identities for churches, events and small businesses. Today I also build live websites, from the page people see to the admin dashboard the owner uses every day.",
-      "Photography is a growing passion, and I'm currently training in cybersecurity, because what we build should be secure as well as beautiful.",
+      "I'm Nathaniel Daniel, a software developer and founder of DynaTech Labs, based in Abuja, Nigeria. My focus is building secure web applications and developing my expertise in AI security and application security.",
+      "My hands-on work includes DynaTech Guardian, ProfitPocket and client websites, with experience in REST APIs, database integration, debugging and secure coding. I also bring more than four years of professional experience in branding, digital and print design.",
+      "I hold the Google Cybersecurity Professional Certificate and a B.Sc. in Sociology (Second Class Upper). I combine research, analytical thinking and user-focused design, and I'm open to software development, application security and eligible international remote opportunities."
     ],
     photo: "/brand/daniel.webp",
     email: "dynatechdesigns@gmail.com",
     phone: "08053801610",
     socials: {
       x: "https://x.com/dynatechlab",
-      linkedin: "https://www.linkedin.com/in/nathaniel-daniel-652307381",
+      linkedin: "https://www.linkedin.com/in/danielnathaniel/",
       github: "https://github.com/dynatechdesigns-coder",
     },
     available: true,
@@ -30,18 +30,32 @@ export const seed: SiteContent = {
       { value: "100%", label: "Built to work on phones" },
     ],
     skills: [
-      "Brand identity",
-      "Flyer & poster design",
-      "Social media design",
-      "Photo editing & retouching",
+      "Web application development",
+      "Frontend & backend workflows",
+      "REST APIs",
+      "MongoDB",
+      "Cloudinary",
+      "Git / GitHub",
+      "Debugging & testing",
+      "Secure coding",
+      "Application security",
+      "AI security (focus area)",
+      "Linux",
+      "SQL",
+      "Python automation",
+      "SIEM & IDS fundamentals",
+      "Incident response",
+      "Vulnerability assessment",
       "UI/UX design",
-      "Web development",
-      "Admin dashboards",
-      "Photography",
+      "Figma",
+      "Adobe Photoshop",
+      "Adobe Illustrator",
+      "Brand identity",
+      "Print & digital design"
     ],
     certifications: [
       { title: "Product Design", issuer: "SA Incubator · Digital SkillUp Africa", year: "2025" },
-      { title: "Google Cybersecurity Certificate", issuer: "Google" },
+      { title: "Google Cybersecurity Professional Certificate", issuer: "Google / Coursera", year: "2026" },
       { title: "Advanced Photoshop & Lightroom", issuer: "Udemy" },
       { title: "Photoshop & Illustrator Masterclass", issuer: "Udemy" },
       { title: "Figma UI/UX Design", issuer: "Udemy" },
@@ -55,6 +69,10 @@ export const seed: SiteContent = {
   },
 
   projects: [
+    {"id":"dynatech-guardian","title":"DynaTech Guardian","category":"Application security · Independent software project","summary":"A cybersecurity web application for threat modelling and security scanning of software projects.","features":["Source and file scanning workflows","Frontend and backend scan processing","Security findings and report handling"],"stack":["JavaScript","REST APIs","Static analysis"],"url":"https://github.com/dynatechdesigns-coder/threat-modeler","images":[]},
+    {"id":"guardian-jira","title":"Guardian for Jira","category":"Application security · In development","summary":"A Jira integration exploring security findings within issue workflows.","features":["Jira issue panel","Atlassian Forge integration"],"stack":["Atlassian Forge","Node.js"],"url":"https://github.com/dynatechdesigns-coder/dynatech-guardian-atlassian","images":[]},
+    {"id":"dealradar","title":"DealRadar","category":"AI-assisted discovery","summary":"A dashboard for discovering AI offers, free credits and promotions.","features":["Offer discovery and filtering","AI-assisted extraction","Scheduled scanning"],"stack":["React","Supabase"],"url":"https://github.com/dynatechdesigns-coder/dealradar","images":[]},
+    {"id":"social-assistant","title":"DynaTech Social Assistant","category":"Content workflow automation","summary":"A web application for planning content and managing social publishing workflows.","features":["Content creation and scheduling","Social publishing workflows"],"stack":["Next.js"],"url":"https://github.com/dynatechdesigns-coder/social-assistant","images":[]},
     {
       id: "toylad-concept",
       title: "Toylad Concept",
@@ -127,14 +145,17 @@ export const seed: SiteContent = {
   ],
 
   services: [
+    {"title":"Software & Web Development","text":"Responsive, user-focused websites and web applications tailored to client needs.","items":["Business websites","Web applications & dashboards","REST API integration","Database integration & deployment"]},
+    {"title":"Security-Focused Development","text":"Secure coding and application security considerations throughout development.","items":["Security-aware application design","Threat modelling workflows","Vulnerability assessment fundamentals","Debugging & testing"]},
+    {"title":"UI/UX & Product Design","text":"Thoughtful interfaces that make digital products easier to use.","items":["Interface design","Product design","Responsive layouts","Figma prototypes"]},
     {
       title: "Brand & Graphic Design",
       text: "Visuals that make people stop scrolling and remember your name.",
       items: ["Logos & brand identity", "Flyers, posters & billboards", "Social media designs", "Print-ready files"],
     },
     {
-      title: "Web Design & Development",
-      text: "Fast, mobile-first websites you can update yourself.",
+      title: "Website Maintenance & Support",
+      text: "Practical support for existing websites and their content workflows.",
       items: ["Business & church websites", "Booking and contact forms", "Admin dashboards", "Hosting & launch"],
     },
     {
