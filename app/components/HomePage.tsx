@@ -18,7 +18,7 @@ function hostOf(url: string) {
   }
 }
 
-export default function HomePage({ content }: { content: SiteContent }) {
+export default function HomePage({ content, view = "home" }: { content: SiteContent; view?: "home" | "projects" | "creative" | "services" | "about" | "contact" }) {
   const { profile, projects, designs, photos, services } = content;
   const wa = whatsappLink(profile.phone, "Hi Daniel, I found you on Dynatech Labs and I'd like to talk about a project.");
   const year = new Date().getFullYear();
@@ -39,7 +39,8 @@ export default function HomePage({ content }: { content: SiteContent }) {
       <Nav whatsapp={wa} />
       <Reveal />
 
-      <main id="main">
+      <main id="main" style={view === "home" ? undefined : { paddingTop: 100 }}>
+        {view === "home" && <>
         {/* ---------------- HERO ---------------- */}
         <section className="hero" id="top">
           <div className="hero-grid" />
@@ -62,7 +63,7 @@ export default function HomePage({ content }: { content: SiteContent }) {
                 {profile.intro}
               </p>
               <div className="hero-actions">
-                <a className="btn btn-primary" href="#work">
+                <a className="btn btn-primary" href="/projects">
                   Explore my work <ArrowRight />
                 </a>
                 <a className="btn btn-ghost" href={wa} target="_blank" rel="noopener noreferrer">
@@ -110,6 +111,21 @@ export default function HomePage({ content }: { content: SiteContent }) {
           </div>
         </div>
 
+        <section className="section" aria-label="Explore the website">
+          <div className="container">
+            <div className="section-head"><div><span className="eyebrow">Explore</span><h2 className="section-title">Work &amp; <span className="thin">expertise</span></h2></div></div>
+            <div className="services">
+              {[
+                { href: "/projects", title: "Software projects", text: "Security-focused applications, AI tools and client websites." },
+                { href: "/services", title: "Services", text: "Software development, security-aware engineering and design." },
+                { href: "/about", title: "About & credentials", text: "Professional background, technical skills and certifications." },
+                { href: "/creative", title: "Creative portfolio", text: "Graphic design, visual identity and photography." },
+              ].map(item => <a className="service" href={item.href} key={item.href}><h3>{item.title}</h3><p>{item.text}</p><span>Explore <ArrowUpRight /></span></a>)}
+            </div>
+          </div>
+        </section>
+        </>}
+        {view === "projects" && <>
         {/* ---------------- WEB WORK ---------------- */}
         <section className="section" id="work">
           <div className="container">
@@ -180,6 +196,8 @@ export default function HomePage({ content }: { content: SiteContent }) {
           </div>
         </section>
 
+        </>}
+        {view === "creative" && <>
         {/* ---------------- DESIGN ---------------- */}
         <section className="section section-alt" id="design">
           <div className="container">
@@ -233,6 +251,8 @@ export default function HomePage({ content }: { content: SiteContent }) {
           </section>
         )}
 
+        </>}
+        {view === "services" && <>
         {/* ---------------- SERVICES ---------------- */}
         <section className="section section-alt" id="services">
           <div className="container">
@@ -262,6 +282,8 @@ export default function HomePage({ content }: { content: SiteContent }) {
           </div>
         </section>
 
+        </>}
+        {view === "about" && <>
         {/* ---------------- ABOUT ---------------- */}
         <section className="section" id="about">
           <div className="container about">
@@ -324,6 +346,8 @@ export default function HomePage({ content }: { content: SiteContent }) {
           </div>
         </section>
 
+        </>}
+        {view === "contact" && <>
         {/* ---------------- CONTACT ---------------- */}
         <section className="section" id="contact" style={{ paddingTop: 0 }}>
           <div className="container">
@@ -370,6 +394,7 @@ export default function HomePage({ content }: { content: SiteContent }) {
             </div>
           </div>
         </section>
+        </>}
       </main>
 
       <footer className="footer">
