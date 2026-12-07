@@ -6,6 +6,10 @@ import { SESSION_COOKIE, verifySession } from "@/lib/auth";
 // answers {loggedIn:false} itself instead of 401).
 export async function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
+  if (pathname.startsWith("/api/admin/") && !["GET","HEAD","OPTIONS"].includes(req.method)) {
+    const origin = req.headers.get("origin");
+    if (origin && origin !== req.nextUrl.origin) return NextResponse.json({error:"Invalid origin"},{status:403});
+  }
   if (pathname === "/admin/login" || pathname === "/api/admin/login" || pathname === "/api/admin/session") {
     return NextResponse.next();
   }

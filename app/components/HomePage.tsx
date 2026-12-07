@@ -3,6 +3,7 @@ import { img, telLink, whatsappLink } from "@/lib/image";
 import { LogoMark, Wordmark } from "./Logo";
 import Nav from "./Nav";
 import PublicCvs from "./PublicCvs";
+import TechnologyLogo from "./TechnologyLogo";
 import InsightsContent from "./InsightsContent";
 import CybersecurityContent from "./CybersecurityContent";
 import Gallery from "./Gallery";
@@ -162,7 +163,7 @@ export default function HomePage({ content, view = "home", articleId }: { conten
             </article>)}</div>
           </div>
         </section>}
-        {technologies.length>0 && <section className="section home-tools" aria-label="Tools and technologies"><div className="container reveal"><span className="eyebrow">My toolkit</span><h2 className="section-title">Tools &amp; <span className="thin">technologies</span></h2><div className="technology-grid">{technologies.map((t,i)=><span className="technology-tile" key={i}><span className="technology-symbol" aria-hidden="true">{({"React":"⚛","Next.js":"N","Node.js":"JS","Python":"Py","MongoDB":"M","Figma":"Fi","GitHub":"Git"} as Record<string,string>)[t] ?? t.slice(0,2)}</span>{t}</span>)}</div></div></section>}
+        {technologies.length>0 && <section className="section home-tools" aria-label="Tools and technologies"><div className="container reveal"><span className="eyebrow">My toolkit</span><h2 className="section-title">Tools &amp; <span className="thin">technologies</span></h2><div className="technology-grid">{technologies.map((t,i)=><span className="technology-tile" key={i}><TechnologyLogo name={t}/>{t}</span>)}</div></div></section>}
         <section className="section"><div className="container"><span className="eyebrow">Research &amp; insights</span><h2 className="section-title">Notes from the lab.</h2><p>Explore my original security research, software engineering and creative practice.</p><a className="btn btn-ghost" href="/insights">Read insights <ArrowRight/></a></div></section>
         <section className="section home-collaboration"><div className="container"><div className={"collaboration-panel reveal"+(artwork.contact?" has-art":"")}>
           {artwork.contact && <img className="collaboration-art" src={img(artwork.contact,1000)} alt="" loading="lazy"/>}
@@ -331,29 +332,32 @@ export default function HomePage({ content, view = "home", articleId }: { conten
         </>}
         {view === "about" && <>
         {/* ---------------- ABOUT ---------------- */}
-        <section className="section" id="about">
+        <section className="section about-page" id="about">
           <div className="container about">
-            <div className="about-photo about-portrait reveal">
+            <div className={"about-photo about-portrait"+(profile.sectionImages?.about?" about-custom-art":"")}>
               <img src={img(artwork.about, 1000)} alt={`Portrait of ${profile.name}`} loading="lazy" />
-              <div className="about-photo-caption">
+              {!profile.sectionImages?.about && <div className="about-photo-caption">
                 <b>DYNATECH LABS</b>
                 Software · AI · Security
-              </div>
+              </div>}
             </div>
-            <div className="reveal">
-              <span className="eyebrow">About me</span>
-              <h2 className="section-title" style={{ marginBottom: 28 }}>
+            <div className="about-story">
+              <div className="reveal"><span className="eyebrow">About me</span>
+              <h1 className="section-title" style={{ marginBottom: 20 }}>
                 Meet Nathaniel Daniel
-              </h2>
+              </h1>
+              <p className="about-role">{profile.role}</p>
               <div className="about-bio">
                 {profile.bio.map((para, i) => (
                   <p key={i}>{para}</p>
                 ))}
               </div>
 
+              </div>
+              <div className="about-jump"><a href="#about-skills">Skills ↓</a><a href="#certifications">Credentials ↓</a><a href="#about-education">Education ↓</a></div>
               <PublicCvs />
-              <div className="about-block">
-                <h4>Skills</h4>
+              <div className="about-block about-panel reveal" id="about-skills">
+                <h4>Skills & expertise</h4>
                 <div className="chips" style={{ marginTop: 0 }}>
                   {profile.skills.map((s) => (
                     <span className="chip" key={s}>
@@ -363,7 +367,7 @@ export default function HomePage({ content, view = "home", articleId }: { conten
                 </div>
               </div>
 
-              <div className="about-block">
+              <div className="about-block about-panel reveal">
                 <h4 id="certifications" style={{ scrollMarginTop: 110 }}>Certifications</h4>
                 <ul className="cert-list">
                   {profile.certifications.map((c) => (
@@ -379,7 +383,7 @@ export default function HomePage({ content, view = "home", articleId }: { conten
                 </ul>
               </div>
 
-              <div className="about-block">
+              <div className="about-block about-panel reveal" id="about-education">
                 <h4>Education</h4>
                 <div className="cert">
                   <b>{profile.education.degree}</b>
@@ -388,6 +392,7 @@ export default function HomePage({ content, view = "home", articleId }: { conten
                   </span>
                 </div>
               </div>
+              <div className="about-panel reveal"><span className="eyebrow">Next steps</span><h3>Explore my work</h3><div className="hero-actions"><a className="btn btn-ghost" href="/projects">Projects <ArrowUpRight/></a><a className="btn btn-ghost" href="/cybersecurity">Cybersecurity <ArrowUpRight/></a></div></div>
             </div>
           </div>
         </section>

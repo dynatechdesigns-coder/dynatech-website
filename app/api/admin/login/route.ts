@@ -17,9 +17,9 @@ export async function POST(req: Request) {
   }
 
   const body = (await req.json().catch(() => ({}))) as { password?: unknown };
-  const password = typeof body.password === "string" ? body.password : "";
+  const password = typeof body?.password === "string" ? body.password : "";
 
-  if (!password || !(await safeEqual(password, expected))) {
+  if (!password || password.length > 1024 || !(await safeEqual(password, expected))) {
     await new Promise((r) => setTimeout(r, 600)); // slow down guessing
     return NextResponse.json({ error: "Wrong password." }, { status: 401 });
   }

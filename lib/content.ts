@@ -26,7 +26,7 @@ export async function getContent(): Promise<SiteContent> {
       profile.role = seed.profile.role;
     }
     // Refresh legacy profile fields, preserving custom content and existing media.
-    if (profile.bio.some(p => /currently training in cybersecurity|graphic designer and web developer based in Abuja/i.test(p))) profile.bio = seed.profile.bio;
+    if (profile.bio.some(p => /currently training in cybersecurity|graphic designer and web developer based in Abuja|developing DynaTech Threat Modeler/i.test(p))) profile.bio = seed.profile.bio;
     profile.skills = [...new Set([...seed.profile.skills, ...profile.skills])];
     profile.certifications = profile.certifications.filter(c => !/^Google Cybersecurity (Professional )?Certificate$/i.test(c.title));
     profile.certifications.unshift(seed.profile.certifications.find(c => c.title === "Google Cybersecurity Professional Certificate")!);
