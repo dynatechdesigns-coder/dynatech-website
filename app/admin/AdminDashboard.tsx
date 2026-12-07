@@ -1,20 +1,15 @@
 "use client";
 import CvManager from "./CvManager";
+import AnalyticsPanel from "./AnalyticsPanel";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Wordmark } from "@/app/components/Logo";
 import type { Insight, Design, EditableSection, Message, Photo, Profile, Project, Service, SiteContent } from "@/lib/types";
 
-type Tab = EditableSection | "messages";
-const TABS: { id: Tab; label: string }[] = [
-  {id:"insights",label:"Research & insights"},
-  { id: "projects", label: "Web projects" },
-  { id: "designs", label: "Designs" },
-  { id: "photos", label: "Photos" },
-  { id: "services", label: "Services" },
-  { id: "profile", label: "Profile" },
-  { id: "messages", label: "Messages" },
+type Tab = EditableSection | "messages" | "overview" | "analytics" | "artwork" | "cvs";
+const TABS: {id:Tab;label:string}[] = [
+{id:"overview",label:"Overview"},{id:"analytics",label:"Visitor analytics"},{id:"profile",label:"Profile"},{id:"artwork",label:"Website artwork"},{id:"cvs",label:"CV management"},{id:"projects",label:"Software projects"},{id:"insights",label:"Research & insights"},{id:"designs",label:"Graphic design"},{id:"photos",label:"Photography"},{id:"services",label:"Services"},{id:"messages",label:"Messages"}
 ];
 
 const newId = () => Math.random().toString(36).slice(2, 10);
@@ -27,7 +22,7 @@ type EmbedProps = {
 
 export default function AdminDashboard({ onClose, onLoggedOut }: EmbedProps = {}) {
   const router = useRouter();
-  const [tab, setTab] = useState<Tab>("projects");
+  const [tab, setTab] = useState<Tab>("overview");
   const [content, setContent] = useState<SiteContent | null>(null);
   const [saved, setSaved] = useState<string>("");
   const [status, setStatus] = useState({ database: false, uploads: false });
@@ -108,6 +103,7 @@ export default function AdminDashboard({ onClose, onLoggedOut }: EmbedProps = {}
         n.delete(section);
         return n;
       });
+      setSaved(old=>JSON.stringify({...JSON.parse(old),[section]:content[section]}));
       setToast({ kind: "ok", text: "Saved. Your website is updated." });
       router.refresh(); // re-render the page behind the panel with the new content
     } catch (err) {
@@ -144,7 +140,7 @@ export default function AdminDashboard({ onClose, onLoggedOut }: EmbedProps = {}
     return <div className="a-loading">Loading your content…</div>;
   }
 
-  const section = tab === "messages" ? null : (tab as EditableSection);
+  const section = tab === "artwork" ? "profile" : ["overview","analytics","cvs","messages"].includes(tab) ? null : tab as EditableSection;
 
   return (
     <div className="a-shell">
@@ -189,17 +185,23 @@ export default function AdminDashboard({ onClose, onLoggedOut }: EmbedProps = {}
         </div>
       )}
 
-      <nav className="a-tabs" aria-label="Sections">
+      <div className="a-workspace">
+      <nav className="a-tabs a-sidebar" aria-label="Sections">
         {TABS.map((t) => (
-          <button key={t.id} className={`a-tab ${tab === t.id ? "active" : ""}`} onClick={() => setTab(t.id)}>
+          <button key={t.id} className={`a-tab ${tab === t.id ? "active" : ""}`} aria-current={tab===t.id?"page":undefined} onClick={() => setTab(t.id)}>
             {t.label}
-            {t.id !== "messages" && dirty.has(t.id as EditableSection) && <span className="a-dot" title="Unsaved" />}
+            {t.id !== "messages" && dirty.has(t.id==="artwork"?"profile":t.id as EditableSection) && <span className="a-dot" title="Unsaved" />}
             {t.id === "messages" && unread > 0 && <span className="a-count">{unread}</span>}
           </button>
         ))}
       </nav>
 
       <main className="a-main">
+        {tab==="overview" && <section><div className="a-head"><div><h2>Welcome to DynaTech Labs</h2><p className="muted">Your website management workspace.</p></div></div><div className="a-metrics">{[["Software projects",content.projects.length,"projects"],["Published articles",content.insights.filter(a=>a.published).length,"insights"],["Unread messages",unread,"messages"],["Designs & photos",content.designs.length+content.photos.length,"designs"]].map(([label,count,id])=><button key={String(id)} className="a-stat a-stat-button" onClick={()=>setTab(id as Tab)}><span>{label}</span><strong>{count}</strong></button>)}</div><div className="a-card a-chart-card"><h3>Quick actions</h3><div className="a-quick">{([["analytics","View visitor analytics"],["artwork","Update website artwork"],["cvs","Manage CVs"],["insights","Write an article"]] as const).map(([id,label])=><button key={id} className="a-btn" onClick={()=>setTab(id)}>{label}</button>)}</div><p className="muted">Database: {status.database?"Connected":"Not connected"} · Image uploads: {status.uploads?"Enabled":"Disabled"}</p></div></section>}
+        {tab==="analytics" && <AnalyticsPanel/>}
+        {tab==="cvs" && <CvManager/>}
+        {tab==="artwork" && <ArtworkEditor profile={content.profile} uploads={status.uploads} onChange={v=>update("profile",v)}/>}
+
         {tab === "insights" && <ListEditor<Insight> title="Research & insights" hint="Drafts remain private. Publish only original or authorized material." items={content.insights ?? []} onChange={v=>update("insights",v)} blank={()=>({id:crypto.randomUUID(),title:"New article",category:"AI Security",summary:"",body:"",image:"",published:false,date:new Date().toISOString().slice(0,10)})} render={(a,set)=><>
           <Text label="Title" value={a.title} onChange={v=>set({...a,title:v})}/>
           <Text label="Category" value={a.category} onChange={v=>set({...a,category:v})}/>
@@ -297,6 +299,7 @@ export default function AdminDashboard({ onClose, onLoggedOut }: EmbedProps = {}
 
         {tab === "messages" && <Messages messages={messages} reload={loadMessages} database={status.database} />}
       </main>
+      </div>
 
       {section && dirty.has(section) && (
         <div className="a-savebar">
@@ -388,6 +391,9 @@ function ListEditor<T>({
 
 /* ---------------- Profile ---------------- */
 
+function ArtworkEditor({profile:p,uploads,onChange}:{profile:Profile;uploads:boolean;onChange:(p:Profile)=>void}){
+ return <section><h2>Website artwork</h2><p className="muted">Replace section images independently, then save changes.</p><div className="a-artwork-grid">{(["projects","services","about","creative","contact","cybersecurity"] as const).map(key=><div className="a-card a-chart-card" key={key}><h3>{({projects:"Software projects",services:"Services",about:"About me",creative:"Creative portfolio",contact:"Contact",cybersecurity:"Cybersecurity"})[key]}</h3><ImageField value={p.sectionImages?.[key]??""} uploads={uploads} onChange={v=>onChange({...p,sectionImages:{...p.sectionImages,[key]:v}})}/><button className="a-btn" onClick={()=>onChange({...p,sectionImages:{...p.sectionImages,[key]:""}})}>Reset to default</button></div>)}</div></section>;
+}
 function ProfileEditor({ profile: p, projects, uploads, onChange }: { profile: Profile; projects: Project[]; uploads: boolean; onChange: (p: Profile) => void }) {
   const set = (patch: Partial<Profile>) => onChange({ ...p, ...patch });
   return (
@@ -435,16 +441,7 @@ function ProfileEditor({ profile: p, projects, uploads, onChange }: { profile: P
         <Text label="Collaboration heading" value={p.collaborationTitle ?? "Let's build something great."} onChange={v=>set({collaborationTitle:v})} />
         <Area label="Collaboration description" value={p.collaborationText ?? "Open to remote roles, freelance projects and global collaborations."} onChange={v=>set({collaborationText:v})} />
       </div>
-      <h3 className="a-sub">Website artwork</h3>
-      <p className="muted">Replace section images independently of your homepage portrait. Upload an image or paste its HTTPS URL, then save Profile changes.</p>
-      <div className="a-list">
-        {(["projects", "services", "about", "creative", "contact", "cybersecurity"] as const).map(key => <div className="a-card" key={key}>
-          <h3>{({projects:"Software projects",services:"Services",about:"About me",creative:"Creative portfolio",contact:"Contact",cybersecurity:"Cybersecurity"})[key]}</h3>
-          <ImageField value={p.sectionImages?.[key] ?? ""} uploads={uploads} onChange={v => set({sectionImages:{...p.sectionImages,[key]:v}})} />
-          <button type="button" className="a-btn" onClick={() => set({sectionImages:{...p.sectionImages,[key]:""}})}>Reset to default</button>
-        </div>)}
-      </div>
-      <CvManager />
+
       <h3 className="a-sub">Contact</h3>
       <div className="a-card">
         <Row>
