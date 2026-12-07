@@ -1,6 +1,9 @@
 import type { MetadataRoute } from "next";
+import { getContent } from "@/lib/content";
+export const revalidate = 60;
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const {insights} = await getContent();
   return [
     {
       url: "https://dynatech-website-eight.vercel.app/",
@@ -12,10 +15,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.8,
     },
-    ...["projects", "creative", "services", "about", "contact", "cybersecurity"].map((path) => ({
+    ...["projects", "creative", "services", "about", "contact", "cybersecurity", "insights"].map((path) => ({
       url: `https://dynatech-website-eight.vercel.app/${path}`,
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),
+    ...insights.filter(a=>a.published).map(a=>({url:`https://dynatech-website-eight.vercel.app/insights/${a.id}`,lastModified:a.date})),
   ];
 }

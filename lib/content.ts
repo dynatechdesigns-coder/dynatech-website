@@ -34,7 +34,7 @@ export async function getContent(): Promise<SiteContent> {
       profile.socials = { ...profile.socials, linkedin: seed.profile.socials.linkedin };
     }
     const savedProjects = doc.projects ?? seed.projects;
-    const featuredIds = new Set(["dynatech-guardian", "guardian-jira", "dealradar", "social-assistant"]);
+    const featuredIds = new Set(["dynatech-guardian", "guardian-jira", "dealradar", "social-assistant", "jobpilot", "qnx-guardian"]);
     const featured = seed.projects.filter(p => featuredIds.has(p.id)).map(p => savedProjects.find(q => q.id === p.id) ?? p);
     const savedServices = doc.services ?? seed.services;
     const preferredServices = seed.services.slice(0, 3).map(s => savedServices.find(q => q.title === s.title) ?? s);
@@ -44,6 +44,7 @@ export async function getContent(): Promise<SiteContent> {
     }
     return {
       profile,
+      insights: doc.insights ?? [],
       projects: [...featured, ...savedProjects.filter(p => !featuredIds.has(p.id))],
       designs: doc.designs ?? seed.designs,
       photos: doc.photos ?? seed.photos,

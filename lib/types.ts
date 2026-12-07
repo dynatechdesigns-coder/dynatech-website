@@ -12,6 +12,7 @@ export type Profile = {
   socials: { x?: string; linkedin?: string; github?: string; instagram?: string };
   available: boolean;
   availabilityText?: string;
+  cvLinks?: { general?: string; software?: string; design?: string };
   featuredProjectIds?: string[];
   technologyLabels?: string[];
   collaborationTitle?: string;
@@ -53,7 +54,9 @@ export type Service = {
   items: string[];
 };
 
+export type Insight = { id: string; title: string; category: string; summary: string; body: string; image: string; published: boolean; date: string };
 export type SiteContent = {
+  insights: Insight[];
   profile: Profile;
   projects: Project[];
   designs: Design[];
@@ -61,8 +64,8 @@ export type SiteContent = {
   services: Service[];
 };
 
-export type EditableSection = "profile" | "projects" | "designs" | "photos" | "services";
-export const EDITABLE_SECTIONS: EditableSection[] = ["profile", "projects", "designs", "photos", "services"];
+export type EditableSection = "profile" | "projects" | "designs" | "photos" | "services" | "insights";
+export const EDITABLE_SECTIONS: EditableSection[] = ["profile", "projects", "designs", "photos", "services", "insights"];
 
 export type Message = {
   _id?: string;
