@@ -17,6 +17,6 @@ export async function POST(req:NextRequest){
  const day=new Date().toISOString().slice(0,10);
  // Only aggregated counts, no stored IP, user agent, full referrer or visitor ID.
  try{const db=await getDb();const key=[day,page,source,country,device].join("|");
- await db.collection("analytics_daily").updateOne({key},{$setOnInsert:{key,day,page,source,country,device},$inc:{views:1,visits:b?.first===true?1:0}},{upsert:true});}catch{}
+ await db.collection<{_id:string;day:string;page:string;source:string;country:string;device:string;views:number;visits:number}>("analytics_daily").updateOne({_id:key},{$setOnInsert:{day,page,source,country,device},$inc:{views:1,visits:b?.first===true?1:0}},{upsert:true});}catch{}
  return done();
 }
