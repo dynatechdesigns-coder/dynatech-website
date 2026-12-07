@@ -1410,3 +1410,5 @@ html.js .reveal,.reveal { opacity:1; transform:none; }
 @keyframes security-sweep {from{top:0;}to{top:100%;}}
 @media(prefers-reduced-motion:no-preference){.security-code-stream{animation:security-scroll 12s linear infinite;}.security-network circle{animation:security-node 3s ease-in-out infinite;}.security-scan{animation:security-sweep 6s linear infinite;}}
 @media(prefers-reduced-motion:reduce){.security-scan{display:none;}}
+
+.insight-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px}.insight-article{max-width:820px;margin:auto}.insight-article h1{font-size:clamp(30px,5vw,56px);line-height:1.12}.insight-article p{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.85}.insight-article img{width:100%;max-height:500px;object-fit:contain;border-radius:14px}.insight-meta{color:var(--muted);margin:16px 0}.insight-grid .security-card{display:flex;flex-direction:column}.insight-grid .explore-action{margin-top:auto}@media(max-width:1200px){.nav-links{gap:10px}.nav-links a{font-size:12px}}
