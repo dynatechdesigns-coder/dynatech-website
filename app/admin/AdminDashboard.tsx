@@ -1,4 +1,5 @@
 "use client";
+import CvManager from "./CvManager";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -443,7 +444,7 @@ function ProfileEditor({ profile: p, projects, uploads, onChange }: { profile: P
           <button type="button" className="a-btn" onClick={() => set({sectionImages:{...p.sectionImages,[key]:""}})}>Reset to default</button>
         </div>)}
       </div>
-      <h3 className="a-sub">Public CV links</h3><div className="a-card"><p>Use public HTTPS PDF links with personal details removed where appropriate.</p>{(["general","software","design"] as const).map(key=><Text key={key} label={key+" CV URL"} value={p.cvLinks?.[key]??""} onChange={v=>set({cvLinks:{...p.cvLinks,[key]:v}})}/>)}</div>
+      <CvManager />
       <h3 className="a-sub">Contact</h3>
       <div className="a-card">
         <Row>
