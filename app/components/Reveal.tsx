@@ -5,7 +5,7 @@ import { useEffect } from "react";
 /** Fades sections in as they scroll into view. Content stays visible if JS is off. */
 export default function Reveal() {
   useEffect(() => {
-    document.documentElement.classList.add("js");
+    // Never hide content globally; animate only elements as they enter view.
     const els = document.querySelectorAll<HTMLElement>(".reveal");
     if (!("IntersectionObserver" in window)) {
       els.forEach((el) => el.classList.add("in"));
@@ -23,7 +23,7 @@ export default function Reveal() {
       { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
     );
     els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
+    return () => { io.disconnect(); els.forEach(el => el.classList.add("in")); };
   }, []);
   return null;
 }
