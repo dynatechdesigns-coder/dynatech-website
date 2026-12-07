@@ -1351,3 +1351,20 @@ html.js .reveal.in {
 .page-artwork { max-height: 480px; margin: 24px auto 0; overflow: hidden; }
 .page-artwork img { max-height: 480px; object-fit: contain; border-radius: 18px; background: #111318; }
 @media (prefers-reduced-motion: no-preference) { .artwork-frame img { transition: transform .55s ease; } .explore-card:hover .artwork-frame img { transform: scale(1.05); } }
+
+/* Homepage: visible content by default, motion never hides the hero. */
+@keyframes portfolio-enter { from { opacity: 1; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.hero-badge,.hero h1,.hero-intro,.hero-actions,.hero-stats,.hero-visual { opacity: 1; }
+.home-featured,.home-creative,.home-connect { padding: clamp(48px,7vw,88px) 0; }
+.home-feature-grid,.home-art-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr));gap:20px; }
+.home-feature { border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface); }
+.home-feature>img { width:100%;aspect-ratio:16/10;object-fit:cover;display:block; }
+.home-feature>div { padding:24px; }
+.home-feature h3 { margin:12px 0; }
+.home-feature p,.home-connect p { color:var(--muted); }
+.home-feature svg { width:18px;height:18px; }
+.home-art-grid a { border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--surface); }
+.home-art-grid img { display:block;width:100%;aspect-ratio:4/5;object-fit:contain;background:#141519; }
+.home-art-grid span { display:block;padding:14px; }
+.home-connect-inner { display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap; }
+@media(max-width:760px){.home-feature-grid,.home-art-grid{grid-template-columns:1fr;} }
