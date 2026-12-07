@@ -144,7 +144,6 @@ export default function HomePage({ content, view = "home" }: { content: SiteCont
           </div>
         </section>
         </>}
-        {view !== "home" && view !== "about" && artwork[view] && <div className={"container page-artwork page-artwork-" + view}><img src={img(artwork[view], 1200)} alt="" /></div>}
         {view === "projects" && <>
         {/* ---------------- WEB WORK ---------------- */}
         <section className="section" id="work">
