@@ -19,6 +19,7 @@ const groups = [
     { label: "GitHub", detail: "Code & open-source projects", href: "https://github.com/dynatechdesigns-coder", mark: "GH" },
     { label: "Devpost", detail: "Hackathons & project showcases", href: "https://devpost.com/dynatech-labs", mark: "DP" },
     { label: "DynaTech Labs", detail: "Company LinkedIn", href: "https://www.linkedin.com/company/dynatechlabs/", mark: "DL" },
+    { label: "YouTube", detail: "DynaTech Labs project demonstrations & tutorials", href: "https://www.youtube.com/@dynatechlab", mark: "YT" },
     { label: "X / Twitter", detail: "@dynatechlab", href: "https://x.com/dynatechlab", mark: "X" },
   ] },
   { title: "Featured projects", links: [
