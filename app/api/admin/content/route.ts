@@ -62,6 +62,10 @@ function validate(section: EditableSection, value: unknown): string | null {
         if (!["projects","services","about","creative","contact","cybersecurity"].includes(key) || typeof url !== "string" || (url && !isSafeUrl(url))) return "Invalid section image URL.";
       }
     }
+    if (p.cvLinks !== undefined) {
+      if (!p.cvLinks || typeof p.cvLinks !== "object" || Array.isArray(p.cvLinks)) return "Invalid CV links.";
+      for (const [key,v] of Object.entries(p.cvLinks)) if (!["general","software","design"].includes(key) || typeof v !== "string" || (v && !isSafeUrl(v))) return "Invalid CV URL.";
+    }
     const socials = (p.socials ?? {}) as Record<string, unknown>;
     for (const [k, v] of Object.entries(socials)) {
       if (typeof v === "string" && v && !/^https:\/\//i.test(v)) return `The ${k} link must start with https://`;
@@ -69,6 +73,19 @@ function validate(section: EditableSection, value: unknown): string | null {
     return null;
   }
   if (!Array.isArray(value)) return "Expected a list.";
+  if (section === "insights") {
+    const ids = new Set<string>();
+    for (const a of value) {
+      if (!a || typeof a !== "object" || Array.isArray(a)) return "Invalid article.";
+      if (typeof a.id !== "string" || !/^[a-z0-9-]{1,80}$/.test(a.id) || ids.has(a.id)) return "Article IDs must be unique.";
+      ids.add(a.id);
+      for (const key of ["title","category","summary","body","image","date"]) if (typeof a[key] !== "string") return "Invalid article field.";
+      if (!a.title.trim() || typeof a.published !== "boolean" || !/^\d{4}-\d{2}-\d{2}$/.test(a.date) || !Number.isFinite(Date.parse(a.date))) return "Invalid title, status or date.";
+      if (a.published && (!a.summary.trim() || !a.body.trim())) return "Published articles need a summary and body.";
+      if (a.image && !isSafeUrl(a.image)) return "Invalid cover image.";
+    }
+    return null;
+  }
   for (const item of value) {
     if (!item || typeof item !== "object") return "Every item must be an object.";
     const it = item as Record<string, unknown>;
