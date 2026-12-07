@@ -197,7 +197,7 @@ export default function AdminDashboard({ onClose, onLoggedOut }: EmbedProps = {}
       </nav>
 
       <main className="a-main">
-        {tab==="overview" && <section><div className="a-head"><div><h2>Welcome to DynaTech Labs</h2><p className="muted">Your website management workspace.</p></div></div><div className="a-metrics">{[["Software projects",content.projects.length,"projects"],["Published articles",content.insights.filter(a=>a.published).length,"insights"],["Unread messages",unread,"messages"],["Designs & photos",content.designs.length+content.photos.length,"designs"]].map(([label,count,id])=><button key={String(id)} className="a-stat a-stat-button" onClick={()=>setTab(id as Tab)}><span>{label}</span><strong>{count}</strong></button>)}</div><div className="a-card a-chart-card"><h3>Quick actions</h3><div className="a-quick">{([["analytics","View visitor analytics"],["artwork","Update website artwork"],["cvs","Manage CVs"],["insights","Write an article"]] as const).map(([id,label])=><button key={id} className="a-btn" onClick={()=>setTab(id)}>{label}</button>)}</div><p className="muted">Database: {status.database?"Connected":"Not connected"} · Image uploads: {status.uploads?"Enabled":"Disabled"}</p></div></section>}
+        {tab==="overview" && <section><div className="a-head"><div><h2>Welcome to DynaTech Labs</h2><p className="muted">Your website management workspace.</p></div></div><div className="a-metrics">{[["Software projects",content.projects.length,"projects"],["Published articles",(content.insights??[]).filter(a=>a.published).length,"insights"],["Unread messages",unread,"messages"],["Designs & photos",content.designs.length+content.photos.length,"designs"]].map(([label,count,id])=><button key={String(id)} className="a-stat a-stat-button" onClick={()=>setTab(id as Tab)}><span>{label}</span><strong>{count}</strong></button>)}</div><div className="a-card a-chart-card"><h3>Quick actions</h3><div className="a-quick">{([["analytics","View visitor analytics"],["artwork","Update website artwork"],["cvs","Manage CVs"],["insights","Write an article"]] as const).map(([id,label])=><button key={id} className="a-btn" onClick={()=>setTab(id)}>{label}</button>)}</div><p className="muted">Database: {status.database?"Connected":"Not connected"} · Image uploads: {status.uploads?"Enabled":"Disabled"}</p></div></section>}
         {tab==="analytics" && <AnalyticsPanel/>}
         {tab==="cvs" && <CvManager/>}
         {tab==="artwork" && <ArtworkEditor profile={content.profile} uploads={status.uploads} onChange={v=>update("profile",v)}/>}
@@ -303,7 +303,7 @@ export default function AdminDashboard({ onClose, onLoggedOut }: EmbedProps = {}
 
       {section && dirty.has(section) && (
         <div className="a-savebar">
-          <span>You have unsaved changes in {TABS.find((t) => t.id === section)?.label}.</span>
+          <span>You have unsaved changes in {TABS.find((t) => t.id === tab)?.label}.</span>
           <div>
             <button className="a-btn" onClick={discard} disabled={saving}>
               Discard all
