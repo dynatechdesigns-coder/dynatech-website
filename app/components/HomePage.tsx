@@ -29,6 +29,10 @@ function ExploreVisual({ index }: { index: number }) {
   </div>;
 }
 
+function SecurityMotion() {
+  const lines = ["import security.pipeline", "validate(input, schema)", "review(trust_boundary)", "scan_dependencies()", "check_access_policy()", "evaluate(model_response)", "verify(output_integrity)", "return security_report"];
+  return <div className="security-motion" aria-hidden="true"><div className="security-code-window"><div className="security-code-stream">{[...lines,...lines].map((line,i)=><div key={i}><span>{String(i%lines.length+1).padStart(2,"0")}</span> {line}</div>)}</div></div><svg className="security-network" viewBox="0 0 320 200" preserveAspectRatio="none"><g fill="none" stroke="#50e5e5" strokeWidth=".8"><path d="M130 180L177 95 226 135 286 48 312 152 226 135 270 195 130 180 226 135M177 95L286 48"/></g>{[[130,180],[177,95],[226,135],[286,48],[312,152],[270,195]].map(([x,y],i)=><circle key={i} cx={x} cy={y} r="3" fill="#70ffff" style={{animationDelay:i*.37+"s"}}/>)}</svg><div className="security-scan"/></div>;
+}
 function hostOf(url: string) {
   try {
     return new URL(url).host;
@@ -143,7 +147,7 @@ export default function HomePage({ content, view = "home" }: { content: SiteCont
                 { href: "/about", title: "About & credentials", text: "Professional background, technical skills and certifications." },
                 { href: "/creative", title: "Creative portfolio", text: "Graphic design, visual identity and photography." },
                 { href: "/cybersecurity", title: "Cybersecurity & AI security", text: "Threat modelling, application security, AI evaluation and embedded security research." },
-              ].map((item, i) => <div className={"explore-reveal reveal"+(item.href==="/cybersecurity"?" explore-security":"")} key={item.href} style={{ transitionDelay: `${i * 65}ms` }}><a className="explore-card" href={item.href}><div className={"artwork-frame artwork-" + item.href.slice(1)}>{artwork[item.href.slice(1)] ? <img src={img(artwork[item.href.slice(1)], 1000)} alt="" loading="lazy" /> : <ExploreVisual index={item.href==="/cybersecurity"?1:i} />}</div><span className="explore-index">0{i + 1}</span><h3>{item.title}</h3><p>{item.text}</p><span className="explore-action">Explore <ArrowUpRight /></span></a></div>)}
+              ].map((item, i) => <div className={"explore-reveal reveal"+(item.href==="/cybersecurity"?" explore-security":"")} key={item.href} style={{ transitionDelay: `${i * 65}ms` }}><a className="explore-card" href={item.href}><div className={"artwork-frame artwork-" + item.href.slice(1)}>{artwork[item.href.slice(1)] ? <img src={img(artwork[item.href.slice(1)], 1000)} alt="" loading="lazy" /> : <ExploreVisual index={item.href==="/cybersecurity"?1:i} />}{item.href==="/cybersecurity" && <SecurityMotion />}</div><span className="explore-index">0{i + 1}</span><h3>{item.title}</h3><p>{item.text}</p><span className="explore-action">Explore <ArrowUpRight /></span></a></div>)}
             </div>
           </div>
         </section>
