@@ -12,5 +12,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.8,
     },
+    ...["projects", "creative", "services", "about", "contact"].map((path) => ({
+      url: `https://dynatech-website-eight.vercel.app/${path}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
   ];
 }

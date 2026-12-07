@@ -5,11 +5,11 @@ import { Wordmark } from "./Logo";
 import { Close, Menu } from "./Icons";
 
 const LINKS = [
-  { href: "#work", label: "Web" },
-  { href: "#design", label: "Design" },
-  { href: "#photography", label: "Photography" },
-  { href: "#services", label: "Services" },
-  { href: "#about", label: "About" },
+  { href: "/projects", label: "Projects" },
+  { href: "/services", label: "Services" },
+  { href: "/creative", label: "Creative" },
+  { href: "/about", label: "About" },
+  { href: "/links", label: "Links" },
 ];
 
 export default function Nav({ whatsapp }: { whatsapp: string }) {
@@ -30,7 +30,7 @@ export default function Nav({ whatsapp }: { whatsapp: string }) {
   return (
     <header className={`nav ${scrolled || open ? "scrolled" : ""}`}>
       <div className="container nav-inner">
-        <a href="#top" aria-label="Dynatech Labs — back to top" onClick={() => setOpen(false)}>
+        <a href="/" aria-label="Dynatech Labs — back to top" onClick={() => setOpen(false)}>
           <Wordmark size={30} />
         </a>
         <nav aria-label="Main">
@@ -42,7 +42,7 @@ export default function Nav({ whatsapp }: { whatsapp: string }) {
             ))}
           </ul>
         </nav>
-        <a className="btn btn-primary btn-sm nav-cta" href="#contact">
+        <a className="btn btn-primary btn-sm nav-cta" href="/contact">
           Let&apos;s talk
         </a>
         <button
@@ -61,8 +61,8 @@ export default function Nav({ whatsapp }: { whatsapp: string }) {
             {l.label}
           </a>
         ))}
-        <a className="btn btn-primary" href={whatsapp} target="_blank" rel="noopener noreferrer">
-          Chat on WhatsApp
+        <a className="btn btn-primary" href="/contact" onClick={() => setOpen(false)}>
+          Contact me
         </a>
       </div>
     </header>

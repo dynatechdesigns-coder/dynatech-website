@@ -8,7 +8,7 @@ import Reveal from "./Reveal";
 import AdminLauncher from "./AdminLauncher";
 import { ArrowRight, ArrowUpRight, GitHub, Instagram, LinkedIn, Mail, Phone, WhatsApp, XLogo } from "./Icons";
 
-const MARQUEE = ["Brand identity", "Flyers & posters", "Websites", "Admin dashboards", "Social media design", "Photography"];
+const MARQUEE = ["Software engineering", "AI security", "Application security", "Web applications", "UI/UX design", "Brand identity"];
 
 function hostOf(url: string) {
   try {
@@ -18,10 +18,9 @@ function hostOf(url: string) {
   }
 }
 
-export default function HomePage({ content }: { content: SiteContent }) {
+export default function HomePage({ content, view = "home" }: { content: SiteContent; view?: "home" | "projects" | "creative" | "services" | "about" | "contact" }) {
   const { profile, projects, designs, photos, services } = content;
   const wa = whatsappLink(profile.phone, "Hi Daniel, I found you on Dynatech Labs and I'd like to talk about a project.");
-  const firstName = profile.name.split(" ")[0];
   const year = new Date().getFullYear();
 
   const socials = [
@@ -40,7 +39,8 @@ export default function HomePage({ content }: { content: SiteContent }) {
       <Nav whatsapp={wa} />
       <Reveal />
 
-      <main id="main">
+      <main id="main" style={view === "home" ? undefined : { paddingTop: 100 }}>
+        {view === "home" && <>
         {/* ---------------- HERO ---------------- */}
         <section className="hero" id="top">
           <div className="hero-grid" />
@@ -63,7 +63,7 @@ export default function HomePage({ content }: { content: SiteContent }) {
                 {profile.intro}
               </p>
               <div className="hero-actions">
-                <a className="btn btn-primary" href="#work">
+                <a className="btn btn-primary" href="/projects">
                   Explore my work <ArrowRight />
                 </a>
                 <a className="btn btn-ghost" href={wa} target="_blank" rel="noopener noreferrer">
@@ -111,6 +111,21 @@ export default function HomePage({ content }: { content: SiteContent }) {
           </div>
         </div>
 
+        <section className="section" aria-label="Explore the website">
+          <div className="container">
+            <div className="section-head"><div><span className="eyebrow">Explore</span><h2 className="section-title">Work &amp; <span className="thin">expertise</span></h2></div></div>
+            <div className="services">
+              {[
+                { href: "/projects", title: "Software projects", text: "Security-focused applications, AI tools and client websites." },
+                { href: "/services", title: "Services", text: "Software development, security-aware engineering and design." },
+                { href: "/about", title: "About & credentials", text: "Professional background, technical skills and certifications." },
+                { href: "/creative", title: "Creative portfolio", text: "Graphic design, visual identity and photography." },
+              ].map(item => <a className="service" href={item.href} key={item.href}><h3>{item.title}</h3><p>{item.text}</p><span>Explore <ArrowUpRight /></span></a>)}
+            </div>
+          </div>
+        </section>
+        </>}
+        {view === "projects" && <>
         {/* ---------------- WEB WORK ---------------- */}
         <section className="section" id="work">
           <div className="container">
@@ -118,12 +133,11 @@ export default function HomePage({ content }: { content: SiteContent }) {
               <div>
                 <span className="eyebrow">Selected work</span>
                 <h2 className="section-title">
-                  Web <span className="thin">projects</span>
+                  Software <span className="thin">projects</span>
                 </h2>
               </div>
               <p className="section-lead">
-                Live websites and web apps — designed, built and launched by me, with dashboards so owners can run
-                them without a developer.
+                Independent software projects, security-focused development and responsive client websites.
               </p>
             </div>
 
@@ -138,7 +152,7 @@ export default function HomePage({ content }: { content: SiteContent }) {
                         <i />
                         <span className="browser-url">{hostOf(p.url)}</span>
                       </div>
-                      {p.images[0] && <img src={img(p.images[0], 1400)} alt={`${p.title} — homepage`} loading="lazy" />}
+                      {p.images[0] ? <img src={img(p.images[0], 1400)} alt={`${p.title} — project screenshot`} loading="lazy" /> : <div style={{ minHeight: 220, display: "grid", placeItems: "center", padding: 24, textAlign: "center" }}><div><LogoMark size={64} /><h3>{p.title}</h3><p>{p.category}</p></div></div>}
                     </a>
                     {p.images.length > 1 && (
                       <Gallery
@@ -173,7 +187,7 @@ export default function HomePage({ content }: { content: SiteContent }) {
                       </div>
                     )}
                     <a className="btn btn-ghost project-link" href={p.url} target="_blank" rel="noopener noreferrer">
-                      Visit live site <ArrowUpRight />
+                      {hostOf(p.url) === "github.com" ? "View repository" : "Visit live site"} <ArrowUpRight />
                     </a>
                   </div>
                 </article>
@@ -182,6 +196,8 @@ export default function HomePage({ content }: { content: SiteContent }) {
           </div>
         </section>
 
+        </>}
+        {view === "creative" && <>
         {/* ---------------- DESIGN ---------------- */}
         <section className="section section-alt" id="design">
           <div className="container">
@@ -235,6 +251,8 @@ export default function HomePage({ content }: { content: SiteContent }) {
           </section>
         )}
 
+        </>}
+        {view === "services" && <>
         {/* ---------------- SERVICES ---------------- */}
         <section className="section section-alt" id="services">
           <div className="container">
@@ -245,7 +263,7 @@ export default function HomePage({ content }: { content: SiteContent }) {
                   Services
                 </h2>
               </div>
-              <p className="section-lead">From the first sketch to the live website, with one person who cares about every detail.</p>
+              <p className="section-lead">Software development, security-aware engineering and creative design for real-world needs.</p>
             </div>
             <div className="services">
               {services.map((s, i) => (
@@ -264,6 +282,8 @@ export default function HomePage({ content }: { content: SiteContent }) {
           </div>
         </section>
 
+        </>}
+        {view === "about" && <>
         {/* ---------------- ABOUT ---------------- */}
         <section className="section" id="about">
           <div className="container about">
@@ -272,13 +292,13 @@ export default function HomePage({ content }: { content: SiteContent }) {
               <LogoMark size={190} />
               <div className="about-photo-caption">
                 <b>DYNATECH LABS</b>
-                Design · Code · Media
+                Software · AI · Security
               </div>
             </div>
             <div className="reveal">
               <span className="eyebrow">About me</span>
               <h2 className="section-title" style={{ marginBottom: 28 }}>
-                Hi, I&apos;m {firstName}
+                Meet Nathaniel Daniel
               </h2>
               <div className="about-bio">
                 {profile.bio.map((para, i) => (
@@ -298,7 +318,7 @@ export default function HomePage({ content }: { content: SiteContent }) {
               </div>
 
               <div className="about-block">
-                <h4>Certifications</h4>
+                <h4 id="certifications" style={{ scrollMarginTop: 110 }}>Certifications</h4>
                 <ul className="cert-list">
                   {profile.certifications.map((c) => (
                     <li className="cert" key={c.title}>
@@ -306,6 +326,7 @@ export default function HomePage({ content }: { content: SiteContent }) {
                       <span>
                         {c.issuer}
                         {c.year ? ` · ${c.year}` : ""}
+                        {c.title === "Google Cybersecurity Professional Certificate" && <> · <a href="https://www.credly.com/badges/df90510f-faf5-47bc-bebb-0ed3b15ac007" target="_blank" rel="noopener noreferrer">Verify credential</a></>}
                       </span>
                     </li>
                   ))}
@@ -325,6 +346,8 @@ export default function HomePage({ content }: { content: SiteContent }) {
           </div>
         </section>
 
+        </>}
+        {view === "contact" && <>
         {/* ---------------- CONTACT ---------------- */}
         <section className="section" id="contact" style={{ paddingTop: 0 }}>
           <div className="container">
@@ -335,8 +358,7 @@ export default function HomePage({ content }: { content: SiteContent }) {
                   Let&apos;s build <span>something.</span>
                 </h2>
                 <p className="contact-lead">
-                  Need a brand, a website or great photos? Send a message and I&apos;ll reply as soon as I can. WhatsApp
-                  is the fastest way to reach me.
+                  Looking for a software developer, a web application or a creative partner? I welcome project enquiries, career opportunities and collaboration. WhatsApp is the fastest way to reach me.
                 </p>
                 <div className="contact-methods">
                   <a className="contact-method" href={wa} target="_blank" rel="noopener noreferrer">
@@ -372,6 +394,7 @@ export default function HomePage({ content }: { content: SiteContent }) {
             </div>
           </div>
         </section>
+        </>}
       </main>
 
       <footer className="footer">
