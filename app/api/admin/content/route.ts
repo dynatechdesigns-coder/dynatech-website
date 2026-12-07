@@ -39,7 +39,7 @@ export async function PUT(req: Request) {
   }
 
   await saveSection(section, body!.value);
-  revalidatePath("/");
+  revalidatePath("/", "layout");
   return NextResponse.json({ ok: true });
 }
 
@@ -49,6 +49,12 @@ function validate(section: EditableSection, value: unknown): string | null {
     const p = value as Record<string, unknown>;
     if (typeof p.name !== "string" || !p.name.trim()) return "Name is required.";
     if (typeof p.photo === "string" && p.photo && !isSafeUrl(p.photo)) return "Photo must be an https:// link or a /brand/... path.";
+    if (p.sectionImages !== undefined) {
+      if (!p.sectionImages || typeof p.sectionImages !== "object" || Array.isArray(p.sectionImages)) return "Invalid section images.";
+      for (const [key, url] of Object.entries(p.sectionImages)) {
+        if (!["projects","services","about","creative","contact"].includes(key) || typeof url !== "string" || (url && !isSafeUrl(url))) return "Invalid section image URL.";
+      }
+    }
     const socials = (p.socials ?? {}) as Record<string, unknown>;
     for (const [k, v] of Object.entries(socials)) {
       if (typeof v === "string" && v && !/^https:\/\//i.test(v)) return `The ${k} link must start with https://`;

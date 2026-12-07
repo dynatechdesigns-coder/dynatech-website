@@ -6,6 +6,7 @@ export type Profile = {
   intro: string;
   bio: string[];
   photo: string;
+  sectionImages?: Partial<Record<"projects" | "services" | "about" | "creative" | "contact", string>>;
   email: string;
   phone: string; // local format, e.g. 08053801610
   socials: { x?: string; linkedin?: string; github?: string; instagram?: string };

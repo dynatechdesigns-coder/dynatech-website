@@ -1,10 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { Wordmark } from "./Logo";
 import { Close, Menu } from "./Icons";
 
 const LINKS = [
+  { href: "/", label: "Home" },
   { href: "/projects", label: "Projects" },
   { href: "/services", label: "Services" },
   { href: "/creative", label: "Creative" },
@@ -12,7 +14,8 @@ const LINKS = [
   { href: "/links", label: "Links" },
 ];
 
-export default function Nav({ whatsapp }: { whatsapp: string }) {
+export default function Nav() {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -25,6 +28,7 @@ export default function Nav({ whatsapp }: { whatsapp: string }) {
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
+    return () => { document.body.style.overflow = ""; };
   }, [open]);
 
   return (
@@ -37,12 +41,12 @@ export default function Nav({ whatsapp }: { whatsapp: string }) {
           <ul className="nav-links">
             {LINKS.map((l) => (
               <li key={l.href}>
-                <a href={l.href}>{l.label}</a>
+                <a href={l.href} aria-current={pathname === l.href ? "page" : undefined}>{l.label}</a>
               </li>
             ))}
           </ul>
         </nav>
-        <a className="btn btn-primary btn-sm nav-cta" href="/contact">
+        <a className="btn btn-primary btn-sm nav-cta" href="/contact" aria-current={pathname === "/contact" ? "page" : undefined}>
           Let&apos;s talk
         </a>
         <button
@@ -57,7 +61,7 @@ export default function Nav({ whatsapp }: { whatsapp: string }) {
       </div>
       <div id="mobile-menu" className={`mobile-menu ${open ? "open" : ""}`}>
         {LINKS.map((l) => (
-          <a key={l.href} href={l.href} onClick={() => setOpen(false)}>
+          <a key={l.href} href={l.href} aria-current={pathname === l.href ? "page" : undefined} onClick={() => setOpen(false)}>
             {l.label}
           </a>
         ))}

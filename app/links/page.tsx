@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import styles from "./links.module.css";
+import Nav from "../components/Nav";
 
 const url = "https://dynatech-website-eight.vercel.app/links";
 const description = "Official links for Nathaniel Daniel, founder of DynaTech Labs and full-stack developer focused on AI and application security.";
@@ -42,7 +43,9 @@ export default function LinksPage() {
     mainEntity: { "@id": "https://dynatech-website-eight.vercel.app/#person" },
   };
   return (
-    <main className={styles.page}>
+    <>
+    <Nav />
+    <main className={styles.page} style={{ paddingTop: 112 }}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
       <div className={styles.shell}>
         <header className={styles.header}>
@@ -72,5 +75,6 @@ export default function LinksPage() {
         <footer className={styles.footer}><a href="/">DynaTech Labs · Official website</a><br />Design it. Build it. Make it secure.</footer>
       </div>
     </main>
+    </>
   );
 }

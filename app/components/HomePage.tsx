@@ -10,6 +10,24 @@ import { ArrowRight, ArrowUpRight, GitHub, Instagram, LinkedIn, Mail, Phone, Wha
 
 const MARQUEE = ["Software engineering", "AI security", "Application security", "Web applications", "UI/UX design", "Brand identity"];
 
+function ExploreVisual({ index }: { index: number }) {
+  return <div className="explore-visual" aria-hidden="true">
+    <svg viewBox="0 0 320 126" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g stroke="currentColor" strokeOpacity=".12">{[32,64,96].map(y=><path key={y} d={`M0 ${y}H320`}/>)}{[40,80,120,160,200,240,280].map(x=><path key={x} d={`M${x} 0V126`}/>)}</g>
+      {index === 0 && <g stroke="currentColor" strokeWidth="1.5">
+        <rect x="48" y="19" width="224" height="88" rx="8" fill="#0a1425"/><path d="M48 39H272M115 39V107" opacity=".5"/>
+        <circle cx="60" cy="29" r="2" fill="currentColor"/><circle cx="69" cy="29" r="2"/><circle cx="78" cy="29" r="2"/>
+        <path d="M62 53H99M62 65H90M62 77H102M62 89H82" opacity=".6"/>
+        <path className="visual-trace" d="M134 89L154 73 174 81 194 51 214 65 250 46" strokeWidth="2.5"/>
+        <path d="M134 95H250" opacity=".35"/>
+      </g>}
+      {index === 1 && <g stroke="currentColor" strokeWidth="1.5"><circle cx="160" cy="63" r="49" opacity=".25" strokeDasharray="4 7" className="visual-orbit"/><path d="M160 25L190 36V61C190 80 177 92 160 101C143 92 130 80 130 61V36Z" fill="#112440"/><path d="M147 63L156 72L175 51" strokeWidth="3"/><path d="M130 47H87L72 33M190 47H233L248 33M130 79H87L72 94M190 79H233L248 94" opacity=".5"/>{[[72,33],[248,33],[72,94],[248,94]].map(([x,y])=><circle key={x+','+y} cx={x} cy={y} r="4" className="visual-node" fill="currentColor"/>)}</g>}
+      {index === 2 && <g stroke="currentColor" strokeWidth="1.5"><rect x="91" y="16" width="138" height="91" rx="8" fill="#0e1c32"/><path d="M107 35H213M107 47H180M107 60H195" opacity=".5"/><circle cx="195" cy="78" r="16" fill="#17365d" className="visual-node"/><path d="M187 78L193 84L203 72" strokeWidth="2.5"/><path d="M183 91L180 111L195 102L210 111L207 91" opacity=".7"/><path d="M107 84H153M107 92H140" opacity=".6"/></g>}
+      {index === 3 && <g stroke="currentColor" strokeWidth="1.5"><rect x="69" y="22" width="118" height="82" rx="7" fill="#10213b" transform="rotate(-6 128 63)"/><rect x="142" y="19" width="107" height="88" rx="7" fill="#0b1628"/><circle cx="220" cy="43" r="9" fill="#254e84"/><path d="M151 95L179 61L195 77L210 58L240 95Z" fill="#17365d"/><path d="M87 44H131M87 55H119M87 68H129" opacity=".7"/><path className="visual-trace" d="M80 111H246" strokeWidth="2"/></g>}
+    </svg>
+  </div>;
+}
+
 function hostOf(url: string) {
   try {
     return new URL(url).host;
@@ -20,6 +38,7 @@ function hostOf(url: string) {
 
 export default function HomePage({ content, view = "home" }: { content: SiteContent; view?: "home" | "projects" | "creative" | "services" | "about" | "contact" }) {
   const { profile, projects, designs, photos, services } = content;
+  const artwork = { projects: projects.find(p => p.images[0])?.images[0] || "/work/web/profitpocket-landing.webp", services: "/work/web/toylad-home.webp", about: profile.photo, creative: designs[0]?.image || "/work/design/tehila-concert.webp", contact: "", ...Object.fromEntries(Object.entries(profile.sectionImages ?? {}).filter(([,v])=>Boolean(v))) } as Record<string,string>;
   const wa = whatsappLink(profile.phone, "Hi Daniel, I found you on Dynatech Labs and I'd like to talk about a project.");
   const year = new Date().getFullYear();
 
@@ -36,10 +55,10 @@ export default function HomePage({ content, view = "home" }: { content: SiteCont
       <a className="skip-link" href="#main">
         Skip to content
       </a>
-      <Nav whatsapp={wa} />
+      <Nav />
       <Reveal />
 
-      <main id="main" style={view === "home" ? undefined : { paddingTop: 100 }}>
+      <main id="main" className={view === "home" ? "home-main" : "inner-page"} style={view === "home" ? undefined : { paddingTop: 100 }}>
         {view === "home" && <>
         {/* ---------------- HERO ---------------- */}
         <section className="hero" id="top">
@@ -113,18 +132,19 @@ export default function HomePage({ content, view = "home" }: { content: SiteCont
 
         <section className="section" aria-label="Explore the website">
           <div className="container">
-            <div className="section-head"><div><span className="eyebrow">Explore</span><h2 className="section-title">Work &amp; <span className="thin">expertise</span></h2></div></div>
-            <div className="services">
+            <div className="section-head reveal"><div><span className="eyebrow">Explore</span><h2 className="section-title">Work &amp; <span className="thin">expertise</span></h2></div></div>
+            <div className="explore-grid">
               {[
                 { href: "/projects", title: "Software projects", text: "Security-focused applications, AI tools and client websites." },
                 { href: "/services", title: "Services", text: "Software development, security-aware engineering and design." },
                 { href: "/about", title: "About & credentials", text: "Professional background, technical skills and certifications." },
                 { href: "/creative", title: "Creative portfolio", text: "Graphic design, visual identity and photography." },
-              ].map(item => <a className="service" href={item.href} key={item.href}><h3>{item.title}</h3><p>{item.text}</p><span>Explore <ArrowUpRight /></span></a>)}
+              ].map((item, i) => <div className="explore-reveal reveal" key={item.href} style={{ transitionDelay: `${i * 65}ms` }}><a className="explore-card" href={item.href}><div className={"artwork-frame artwork-" + item.href.slice(1)}>{artwork[item.href.slice(1)] ? <img src={img(artwork[item.href.slice(1)], 1000)} alt="" loading="lazy" /> : <ExploreVisual index={i} />}</div><span className="explore-index">0{i + 1}</span><h3>{item.title}</h3><p>{item.text}</p><span className="explore-action">Explore <ArrowUpRight /></span></a></div>)}
             </div>
           </div>
         </section>
         </>}
+        {view !== "home" && view !== "about" && artwork[view] && <div className={"container page-artwork page-artwork-" + view}><img src={img(artwork[view], 1200)} alt="" /></div>}
         {view === "projects" && <>
         {/* ---------------- WEB WORK ---------------- */}
         <section className="section" id="work">
@@ -287,9 +307,8 @@ export default function HomePage({ content, view = "home" }: { content: SiteCont
         {/* ---------------- ABOUT ---------------- */}
         <section className="section" id="about">
           <div className="container about">
-            <div className="about-photo about-brand reveal" aria-hidden="true">
-              <div className="hero-grid" />
-              <LogoMark size={190} />
+            <div className="about-photo about-portrait reveal">
+              <img src={img(artwork.about, 1000)} alt={`Portrait of ${profile.name}`} loading="lazy" />
               <div className="about-photo-caption">
                 <b>DYNATECH LABS</b>
                 Software · AI · Security
