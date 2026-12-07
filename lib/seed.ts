@@ -3,6 +3,7 @@ import type { SiteContent } from "./types";
 // Starter content. The site shows this until you save changes from /admin
 // (after that, MongoDB is the source of truth).
 export const seed: SiteContent = {
+  insights: [],
   profile: {
     name: "Daniel Nathaniel Ayomide",
     role: "Software Developer | AI Security | Application Security",
@@ -69,6 +70,8 @@ export const seed: SiteContent = {
   },
 
   projects: [
+    {id:"jobpilot",title:"DynaTech JobPilot",category:"Career workflow automation · Independent project",summary:"A job discovery and application-support tool with eligibility filters and alerts.",features:["Job discovery","Application review workflows","Telegram alerts"],stack:["Node.js","Linux"],url:"https://dynatech-jobpilot.duckdns.org",images:[]},
+    {id:"qnx-guardian",title:"QNX Guardian",category:"Embedded security · In development",summary:"Static security rules for QNX C/C++ software.",features:["Shell execution checks","Privileged I/O checks"],stack:["C/C++ analysis","JavaScript"],url:"https://github.com/dynatechdesigns-coder/threat-modeler/tree/feature/qnx-guardian",images:[]},
     {"id":"dynatech-guardian","title":"DynaTech Guardian","category":"Application security · Independent software project","summary":"A cybersecurity web application for threat modelling and security scanning of software projects.","features":["Source and file scanning workflows","Frontend and backend scan processing","Security findings and report handling"],"stack":["JavaScript","REST APIs","Static analysis"],"url":"https://github.com/dynatechdesigns-coder/threat-modeler","images":[]},
     {"id":"guardian-jira","title":"Guardian for Jira","category":"Application security · In development","summary":"A Jira integration exploring security findings within issue workflows.","features":["Jira issue panel","Atlassian Forge integration"],"stack":["Atlassian Forge","Node.js"],"url":"https://github.com/dynatechdesigns-coder/dynatech-guardian-atlassian","images":[]},
     {"id":"dealradar","title":"DealRadar","category":"AI-assisted discovery","summary":"A dashboard for discovering AI offers, free credits and promotions.","features":["Offer discovery and filtering","AI-assisted extraction","Scheduled scanning"],"stack":["React","Supabase"],"url":"https://github.com/dynatechdesigns-coder/dealradar","images":[]},
