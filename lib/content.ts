@@ -25,16 +25,29 @@ export async function getContent(): Promise<SiteContent> {
     if (profile.role === "Graphic Designer & Web Developer") {
       profile.role = seed.profile.role;
     }
+    // Refresh legacy profile fields, preserving custom content and existing media.
+    if (profile.bio.some(p => /currently training in cybersecurity|graphic designer and web developer based in Abuja/i.test(p))) profile.bio = seed.profile.bio;
+    profile.skills = [...new Set([...seed.profile.skills, ...profile.skills])];
+    profile.certifications = profile.certifications.filter(c => !/^Google Cybersecurity (Professional )?Certificate$/i.test(c.title));
+    profile.certifications.unshift(seed.profile.certifications.find(c => c.title === "Google Cybersecurity Professional Certificate")!);
+    if (/linkedin\.com\/in\/(nathaniel-daniel-652307381|dynatechlabs5552)\/?$/i.test(profile.socials?.linkedin ?? "")) {
+      profile.socials = { ...profile.socials, linkedin: seed.profile.socials.linkedin };
+    }
+    const savedProjects = doc.projects ?? seed.projects;
+    const featuredIds = new Set(["dynatech-guardian", "guardian-jira", "dealradar", "social-assistant"]);
+    const featured = seed.projects.filter(p => featuredIds.has(p.id)).map(p => savedProjects.find(q => q.id === p.id) ?? p);
+    const savedServices = doc.services ?? seed.services;
+    const preferredServices = seed.services.slice(0, 3).map(s => savedServices.find(q => q.title === s.title) ?? s);
     // Normalize the former X handle in saved content without changing other profile fields.
     if (/^https?:\/\/(?:www\.)?(?:x\.com|twitter\.com)\/dynatechdesign\/?$/i.test(profile.socials?.x ?? "")) {
       profile.socials = { ...profile.socials, x: seed.profile.socials.x };
     }
     return {
       profile,
-      projects: doc.projects ?? seed.projects,
+      projects: [...featured, ...savedProjects.filter(p => !featuredIds.has(p.id))],
       designs: doc.designs ?? seed.designs,
       photos: doc.photos ?? seed.photos,
-      services: doc.services ?? seed.services,
+      services: [...preferredServices, ...savedServices.filter(s => !preferredServices.some(p => p.title === s.title))],
     };
   } catch (err) {
     console.error("getContent: falling back to seed content", err);
