@@ -38,6 +38,7 @@ function hostOf(url: string) {
 
 export default function HomePage({ content, view = "home" }: { content: SiteContent; view?: "home" | "projects" | "creative" | "services" | "about" | "contact" }) {
   const { profile, projects, designs, photos, services } = content;
+  const artwork = { projects: projects.find(p => p.images[0])?.images[0] || "/work/web/profitpocket-landing.webp", services: "/work/web/toylad-home.webp", about: profile.photo, creative: designs[0]?.image || "/work/design/tehila-concert.webp", contact: "", ...Object.fromEntries(Object.entries(profile.sectionImages ?? {}).filter(([,v])=>Boolean(v))) } as Record<string,string>;
   const wa = whatsappLink(profile.phone, "Hi Daniel, I found you on Dynatech Labs and I'd like to talk about a project.");
   const year = new Date().getFullYear();
 
@@ -138,11 +139,12 @@ export default function HomePage({ content, view = "home" }: { content: SiteCont
                 { href: "/services", title: "Services", text: "Software development, security-aware engineering and design." },
                 { href: "/about", title: "About & credentials", text: "Professional background, technical skills and certifications." },
                 { href: "/creative", title: "Creative portfolio", text: "Graphic design, visual identity and photography." },
-              ].map((item, i) => <div className="explore-reveal reveal" key={item.href} style={{ transitionDelay: `${i * 65}ms` }}><a className="explore-card" href={item.href}><ExploreVisual index={i} /><span className="explore-index">0{i + 1}</span><h3>{item.title}</h3><p>{item.text}</p><span className="explore-action">Explore <ArrowUpRight /></span></a></div>)}
+              ].map((item, i) => <div className="explore-reveal reveal" key={item.href} style={{ transitionDelay: `${i * 65}ms` }}><a className="explore-card" href={item.href}><div className={"artwork-frame artwork-" + item.href.slice(1)}>{artwork[item.href.slice(1)] ? <img src={img(artwork[item.href.slice(1)], 1000)} alt="" loading="lazy" /> : <ExploreVisual index={i} />}</div><span className="explore-index">0{i + 1}</span><h3>{item.title}</h3><p>{item.text}</p><span className="explore-action">Explore <ArrowUpRight /></span></a></div>)}
             </div>
           </div>
         </section>
         </>}
+        {view !== "home" && view !== "about" && artwork[view] && <div className={"container page-artwork page-artwork-" + view}><img src={img(artwork[view], 1200)} alt="" /></div>}
         {view === "projects" && <>
         {/* ---------------- WEB WORK ---------------- */}
         <section className="section" id="work">
@@ -305,9 +307,8 @@ export default function HomePage({ content, view = "home" }: { content: SiteCont
         {/* ---------------- ABOUT ---------------- */}
         <section className="section" id="about">
           <div className="container about">
-            <div className="about-photo about-brand reveal" aria-hidden="true">
-              <div className="hero-grid" />
-              <LogoMark size={190} />
+            <div className="about-photo about-portrait reveal">
+              <img src={img(artwork.about, 1000)} alt={`Portrait of ${profile.name}`} loading="lazy" />
               <div className="about-photo-caption">
                 <b>DYNATECH LABS</b>
                 Software · AI · Security
