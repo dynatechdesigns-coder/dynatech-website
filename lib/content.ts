@@ -14,6 +14,17 @@ export async function getContent(): Promise<SiteContent> {
     const doc = await db.collection<ContentDoc>("content").findOne({ _id: DOC_ID });
     if (!doc) return seed;
     const profile = { ...seed.profile, ...(doc.profile ?? {}) };
+    // Upgrade the legacy hero copy without overriding future custom admin edits.
+    if (profile.headline.trim().toLowerCase() === "design that speaks. websites that work.") {
+      profile.headline = seed.profile.headline;
+    }
+    if (profile.intro.startsWith("I'm Daniel, the creative mind and developer behind DynaTech Labs") ||
+        profile.intro.startsWith("I'm Daniel, the designer and developer behind Dynatech Labs")) {
+      profile.intro = seed.profile.intro;
+    }
+    if (profile.role === "Graphic Designer & Web Developer") {
+      profile.role = seed.profile.role;
+    }
     // Normalize the former X handle in saved content without changing other profile fields.
     if (/^https?:\/\/(?:www\.)?(?:x\.com|twitter\.com)\/dynatechdesign\/?$/i.test(profile.socials?.x ?? "")) {
       profile.socials = { ...profile.socials, x: seed.profile.socials.x };
