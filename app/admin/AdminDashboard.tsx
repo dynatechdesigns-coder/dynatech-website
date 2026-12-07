@@ -282,7 +282,7 @@ export default function AdminDashboard({ onClose, onLoggedOut }: EmbedProps = {}
           />
         )}
 
-        {tab === "profile" && <ProfileEditor profile={content.profile} uploads={status.uploads} onChange={(v) => update("profile", v)} />}
+        {tab === "profile" && <ProfileEditor profile={content.profile} projects={content.projects} uploads={status.uploads} onChange={(v) => update("profile", v)} />}
 
         {tab === "messages" && <Messages messages={messages} reload={loadMessages} database={status.database} />}
       </main>
@@ -377,7 +377,7 @@ function ListEditor<T>({
 
 /* ---------------- Profile ---------------- */
 
-function ProfileEditor({ profile: p, uploads, onChange }: { profile: Profile; uploads: boolean; onChange: (p: Profile) => void }) {
+function ProfileEditor({ profile: p, projects, uploads, onChange }: { profile: Profile; projects: Project[]; uploads: boolean; onChange: (p: Profile) => void }) {
   const set = (patch: Partial<Profile>) => onChange({ ...p, ...patch });
   return (
     <section>
@@ -404,6 +404,7 @@ function ProfileEditor({ profile: p, uploads, onChange }: { profile: Profile; up
             </Row>
           </div>
         </div>
+        <Text label="Availability badge" value={p.availabilityText ?? "Available for remote work · Worldwide"} onChange={v=>set({availabilityText:v})} />
         <Text label="Headline (two sentences → two lines)" value={p.headline} onChange={(v) => set({ headline: v })} />
         <Area label="Intro (under the headline)" value={p.intro} onChange={(v) => set({ intro: v })} />
         <Area
@@ -415,6 +416,14 @@ function ProfileEditor({ profile: p, uploads, onChange }: { profile: Profile; up
         <Lines label="Skills (one per line)" value={p.skills} onChange={(v) => set({ skills: v })} />
       </div>
 
+      <h3 className="a-sub">Homepage highlights</h3>
+      <div className="a-card">
+        <p>Choose up to three featured projects. Screenshots are managed in Web projects.</p>
+        {projects.map(project => { const selected = p.featuredProjectIds ?? projects.slice(0,3).map(x=>x.id); return <label className="a-check" key={project.id}><input type="checkbox" checked={selected.includes(project.id)} disabled={!selected.includes(project.id) && selected.length >= 3} onChange={e=>set({featuredProjectIds:e.target.checked ? [...selected,project.id] : selected.filter(id=>id!==project.id)})}/>{project.title}</label>; })}
+        <Lines label="Technology labels (one per line)" value={p.technologyLabels ?? ["React","Next.js","Node.js","Python","MongoDB","Figma","GitHub"]} onChange={v=>set({technologyLabels:v})} />
+        <Text label="Collaboration heading" value={p.collaborationTitle ?? "Let's build something great."} onChange={v=>set({collaborationTitle:v})} />
+        <Area label="Collaboration description" value={p.collaborationText ?? "Open to remote roles, freelance projects and global collaborations."} onChange={v=>set({collaborationText:v})} />
+      </div>
       <h3 className="a-sub">Website artwork</h3>
       <p className="muted">Replace section images independently of your homepage portrait. Upload an image or paste its HTTPS URL, then save Profile changes.</p>
       <div className="a-list">

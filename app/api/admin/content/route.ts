@@ -49,6 +49,13 @@ function validate(section: EditableSection, value: unknown): string | null {
     const p = value as Record<string, unknown>;
     if (typeof p.name !== "string" || !p.name.trim()) return "Name is required.";
     if (typeof p.photo === "string" && p.photo && !isSafeUrl(p.photo)) return "Photo must be an https:// link or a /brand/... path.";
+    for (const key of ["availabilityText","collaborationTitle","collaborationText"]) {
+      if (p[key] !== undefined && (typeof p[key] !== "string" || (p[key] as string).length > 1000)) return "Invalid homepage text.";
+    }
+    for (const [key, limit] of [["featuredProjectIds",3],["technologyLabels",20]] as const) {
+      const list = p[key];
+      if (list !== undefined && (!Array.isArray(list) || list.length > limit || list.some(v=>typeof v !== "string" || v.length > 100))) return "Invalid homepage list.";
+    }
     if (p.sectionImages !== undefined) {
       if (!p.sectionImages || typeof p.sectionImages !== "object" || Array.isArray(p.sectionImages)) return "Invalid section images.";
       for (const [key, url] of Object.entries(p.sectionImages)) {

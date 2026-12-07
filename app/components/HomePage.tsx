@@ -41,6 +41,8 @@ export default function HomePage({ content, view = "home" }: { content: SiteCont
   const artwork = { projects: projects.find(p => p.images[0])?.images[0] || "/work/web/profitpocket-landing.webp", services: "/work/web/toylad-home.webp", about: profile.photo, creative: designs[0]?.image || "/work/design/tehila-concert.webp", contact: "", ...Object.fromEntries(Object.entries(profile.sectionImages ?? {}).filter(([,v])=>Boolean(v))) } as Record<string,string>;
   const wa = whatsappLink(profile.phone, "Hi Daniel, I found you on Dynatech Labs and I'd like to talk about a project.");
   const year = new Date().getFullYear();
+  const featured = profile.featuredProjectIds ? profile.featuredProjectIds.map(id=>projects.find(p=>p.id===id)).filter((p): p is (typeof projects)[number]=>Boolean(p)).slice(0,3) : [...projects].sort((a,b)=>Number(Boolean(b.images[0]))-Number(Boolean(a.images[0]))).slice(0,3);
+  const technologies = profile.technologyLabels ?? ["React","Next.js","Node.js","Python","MongoDB","Figma","GitHub"];
 
   const socials = [
     profile.socials.x && { href: profile.socials.x, label: "X (Twitter)", icon: <XLogo /> },
@@ -68,7 +70,7 @@ export default function HomePage({ content, view = "home" }: { content: SiteCont
             <div>
               {profile.available && (
                 <span className="hero-badge">
-                  <span className="dot" /> Available for new projects · {profile.location}
+                  <span className="dot" /> {profile.availabilityText || "Available for remote work · Worldwide"}
                 </span>
               )}
               <h1>
@@ -143,6 +145,20 @@ export default function HomePage({ content, view = "home" }: { content: SiteCont
             </div>
           </div>
         </section>
+        {featured.length > 0 && <section className="section home-highlight" aria-label="Featured projects">
+          <div className="container">
+            <div className="section-head reveal"><div><span className="eyebrow">Selected work</span><h2 className="section-title">Built <span className="thin">to make a difference.</span></h2></div><a className="btn btn-ghost" href="/projects">All projects <ArrowRight /></a></div>
+            <div className="featured-grid">{featured.map(p=><article className="featured-card reveal" key={p.id}>
+              <a href={"/projects#project-"+p.id} className="featured-media">{p.images[0]?<img src={img(p.images[0],900)} alt={p.title+" screenshot"} loading="lazy"/>:<div className="featured-fallback"><LogoMark size={58}/><span>{p.category}</span></div>}</a>
+              <div className="featured-copy"><span className="eyebrow">{p.category}</span><h3>{p.title}</h3><p>{p.summary}</p><a className="explore-action" href={"/projects#project-"+p.id}>View project <ArrowUpRight/></a></div>
+            </article>)}</div>
+          </div>
+        </section>}
+        {technologies.length>0 && <section className="section home-tools" aria-label="Tools and technologies"><div className="container reveal"><span className="eyebrow">My toolkit</span><h2 className="section-title">Tools &amp; <span className="thin">technologies</span></h2><div className="technology-grid">{technologies.map((t,i)=><span className="technology-tile" key={i}><span className="technology-symbol" aria-hidden="true">{({"React":"⚛","Next.js":"N","Node.js":"JS","Python":"Py","MongoDB":"M","Figma":"Fi","GitHub":"Git"} as Record<string,string>)[t] ?? t.slice(0,2)}</span>{t}</span>)}</div></div></section>}
+        <section className="section home-collaboration"><div className="container"><div className={"collaboration-panel reveal"+(artwork.contact?" has-art":"")}>
+          {artwork.contact && <img className="collaboration-art" src={img(artwork.contact,1000)} alt="" loading="lazy"/>}
+          <div className="collaboration-copy"><span className="eyebrow">Work with me</span><h2>{profile.collaborationTitle || "Let's build something great."}</h2><p>{profile.collaborationText || "Open to remote roles, freelance projects and global collaborations."}</p><div className="hero-actions"><a className="btn btn-primary" href="/contact">Let's talk <ArrowRight/></a><a className="btn btn-ghost" href={wa} target="_blank" rel="noopener noreferrer"><WhatsApp/> WhatsApp</a></div></div>
+        </div></div></section>
         </>}
         {view === "projects" && <>
         {/* ---------------- WEB WORK ---------------- */}
@@ -162,7 +178,7 @@ export default function HomePage({ content, view = "home" }: { content: SiteCont
 
             <div className="projects">
               {projects.map((p, i) => (
-                <article className="project reveal" key={p.id}>
+                <article className="project reveal" id={"project-"+p.id} key={p.id}>
                   <div className="project-media">
                     <a className="browser" href={p.url} target="_blank" rel="noopener noreferrer" style={{ display: "block" }}>
                       <div className="browser-bar">
@@ -427,6 +443,7 @@ export default function HomePage({ content, view = "home" }: { content: SiteCont
               ))}
             </div>
           </div>
+          <div className="footer-directory"><div><b>Build. Secure. Design.</b><p>Software engineering, cybersecurity and visual creativity.</p></div><nav aria-label="Footer navigation">{[["Home","/"],["Projects","/projects"],["Services","/services"],["Creative","/creative"],["About","/about"],["Contact","/contact"],["Official links","/links"]].map(([label,href])=><a key={href} href={href}>{label}</a>)}</nav><div><b>Connect</b><a href={`mailto:${profile.email}`}>{profile.email}</a><span>Based in Nigeria · Working worldwide</span></div></div>
           <div className="footer-bottom">
             <span>
               © {year} DynaTech Labs · {profile.name} · <a href="/links">Official profile links</a>
