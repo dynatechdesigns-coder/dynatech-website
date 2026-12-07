@@ -8,6 +8,7 @@ import { Close, Menu } from "./Icons";
 const LINKS = [
   { href: "/", label: "Home" },
   { href: "/projects", label: "Projects" },
+  { href: "/cybersecurity", label: "Cybersecurity" },
   { href: "/services", label: "Services" },
   { href: "/creative", label: "Creative" },
   { href: "/about", label: "About" },
