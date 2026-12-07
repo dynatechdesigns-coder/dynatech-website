@@ -36,10 +36,10 @@ export default function HomePage({ content, view = "home" }: { content: SiteCont
       <a className="skip-link" href="#main">
         Skip to content
       </a>
-      <Nav whatsapp={wa} />
+      <Nav />
       <Reveal />
 
-      <main id="main" style={view === "home" ? undefined : { paddingTop: 100 }}>
+      <main id="main" className={view === "home" ? "home-main" : "inner-page"} style={view === "home" ? undefined : { paddingTop: 100 }}>
         {view === "home" && <>
         {/* ---------------- HERO ---------------- */}
         <section className="hero" id="top">
@@ -113,14 +113,14 @@ export default function HomePage({ content, view = "home" }: { content: SiteCont
 
         <section className="section" aria-label="Explore the website">
           <div className="container">
-            <div className="section-head"><div><span className="eyebrow">Explore</span><h2 className="section-title">Work &amp; <span className="thin">expertise</span></h2></div></div>
-            <div className="services">
+            <div className="section-head reveal"><div><span className="eyebrow">Explore</span><h2 className="section-title">Work &amp; <span className="thin">expertise</span></h2></div></div>
+            <div className="explore-grid">
               {[
                 { href: "/projects", title: "Software projects", text: "Security-focused applications, AI tools and client websites." },
                 { href: "/services", title: "Services", text: "Software development, security-aware engineering and design." },
                 { href: "/about", title: "About & credentials", text: "Professional background, technical skills and certifications." },
                 { href: "/creative", title: "Creative portfolio", text: "Graphic design, visual identity and photography." },
-              ].map(item => <a className="service" href={item.href} key={item.href}><h3>{item.title}</h3><p>{item.text}</p><span>Explore <ArrowUpRight /></span></a>)}
+              ].map((item, i) => <div className="explore-reveal reveal" key={item.href} style={{ transitionDelay: `${i * 65}ms` }}><a className="explore-card" href={item.href}><span className="explore-index">0{i + 1}</span><h3>{item.title}</h3><p>{item.text}</p><span className="explore-action">Explore <ArrowUpRight /></span></a></div>)}
             </div>
           </div>
         </section>
