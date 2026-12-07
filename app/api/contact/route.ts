@@ -12,6 +12,8 @@ export async function POST(req: Request) {
 
   const body = (await req.json().catch(() => ({}))) as Record<string, unknown>;
 
+  if (!body || typeof body !== "object" || Array.isArray(body)) return NextResponse.json({error:"Invalid request."},{status:400});
+
   // Honeypot field filled → almost certainly a bot. Pretend it worked.
   if (clean(body.company, 200)) return NextResponse.json({ ok: true });
 
