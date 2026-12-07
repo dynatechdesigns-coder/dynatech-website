@@ -549,3 +549,25 @@ section > .a-card {
     animation: none;
   }
 }
+
+/* Central admin workspace */
+.a-shell{max-width:1440px;padding-inline:clamp(12px,3vw,36px)}
+.a-workspace{display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px;align-items:start;padding-top:24px}
+.a-sidebar{position:sticky;top:20px;display:flex;flex-direction:column;gap:5px;overflow:visible;margin:0;padding:8px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.a-sidebar .a-tab{display:flex;text-align:left;white-space:normal;margin:0;border:0;border-radius:9px;font-size:14px;padding:12px}
+.a-sidebar .a-tab.active{background:rgba(47,123,255,.16);color:var(--accent-2)}
+.a-sidebar .a-tab:hover{background:rgba(255,255,255,.05)}
+.a-workspace .a-main{min-width:0;padding-top:0}
+.a-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:20px 0}
+.a-stat{padding:20px;background:var(--surface);border:1px solid var(--line);border-radius:14px;display:grid;gap:12px;text-align:left;color:var(--text);font:inherit}
+.a-stat span{color:var(--muted);font-size:13px}.a-stat strong{font-size:30px;line-height:1}
+.a-stat-button{cursor:pointer}.a-stat-button:hover{border-color:var(--accent)}
+.a-quick,.a-inline{flex-wrap:wrap}.a-quick{display:flex;gap:10px}
+.a-chart-card{padding:20px;margin-bottom:14px}.a-chart-card h3{margin:0}
+.a-analytics-grid,.a-artwork-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.a-chart{display:flex;align-items:stretch;height:150px;gap:4px;margin-top:12px;border-bottom:1px solid var(--line)}
+.a-chart-col{flex:1;min-width:0;display:flex;align-items:flex-end}.a-chart-bar{width:100%;background:var(--accent);border-radius:3px 3px 0 0}
+.a-chart-label,.a-breakdown>div:first-child{display:flex;justify-content:space-between;gap:10px;font-size:13px;overflow-wrap:anywhere}
+.a-chart-label{color:var(--muted)}.a-meter{height:6px;background:var(--line);border-radius:8px;overflow:hidden;margin-top:6px}.a-meter span{display:block;height:100%;background:var(--accent);border-radius:8px}
+.a-artwork-grid .a-image{width:100%;max-width:none}.a-artwork-grid .a-thumb{aspect-ratio:16/10}
+@media(max-width:800px){.a-workspace{grid-template-columns:1fr;gap:14px;padding-top:14px}.a-sidebar{position:static;flex-direction:row;overflow-x:auto;max-width:100%;padding:6px}.a-sidebar .a-tab{white-space:nowrap;flex:none}.a-analytics-grid,.a-artwork-grid{grid-template-columns:1fr}}

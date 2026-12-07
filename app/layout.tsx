@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Oxanium } from "next/font/google";
 import "./globals.css";
+import VisitorTracker from "./components/VisitorTracker";
 
 const display = Oxanium({
   subsets: ["latin"],
@@ -191,6 +192,7 @@ export default function RootLayout({
           }}
         />
         {children}
+        <VisitorTracker/>
         {process.env.NEXT_PUBLIC_VERCEL_ANALYTICS === "1" && <script defer src="/_vercel/insights/script.js" data-sdkn="dynatech-portfolio" data-sdkv="1.0.0" />}
       </body>
     </html>
