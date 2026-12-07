@@ -31,16 +31,6 @@ export default function HomePage({ content }: { content: SiteContent }) {
     profile.socials.instagram && { href: profile.socials.instagram, label: "Instagram", icon: <Instagram /> },
   ].filter(Boolean) as { href: string; label: string; icon: React.ReactNode }[];
 
-  const personJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    name: profile.name,
-    jobTitle: profile.role,
-    email: `mailto:${profile.email}`,
-    address: { "@type": "PostalAddress", addressLocality: "Abuja", addressCountry: "NG" },
-    worksFor: { "@type": "Organization", name: "Dynatech Labs" },
-    sameAs: socials.map((s) => s.href),
-  };
 
   return (
     <>
@@ -49,7 +39,6 @@ export default function HomePage({ content }: { content: SiteContent }) {
       </a>
       <Nav whatsapp={wa} />
       <Reveal />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
 
       <main id="main">
         {/* ---------------- HERO ---------------- */}
@@ -399,7 +388,7 @@ export default function HomePage({ content }: { content: SiteContent }) {
           </div>
           <div className="footer-bottom">
             <span>
-              © {year} Dynatech Labs · {profile.name}
+              © {year} DynaTech Labs · {profile.name} · <a href="/links">Official profile links</a>
             </span>
             <span>
               Designed &amp; built in {profile.location} · <AdminLauncher />
