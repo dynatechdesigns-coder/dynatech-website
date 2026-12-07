@@ -3,10 +3,11 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Wordmark } from "@/app/components/Logo";
-import type { Design, EditableSection, Message, Photo, Profile, Project, Service, SiteContent } from "@/lib/types";
+import type { Insight, Design, EditableSection, Message, Photo, Profile, Project, Service, SiteContent } from "@/lib/types";
 
 type Tab = EditableSection | "messages";
 const TABS: { id: Tab; label: string }[] = [
+  {id:"insights",label:"Research & insights"},
   { id: "projects", label: "Web projects" },
   { id: "designs", label: "Designs" },
   { id: "photos", label: "Photos" },
@@ -198,6 +199,15 @@ export default function AdminDashboard({ onClose, onLoggedOut }: EmbedProps = {}
       </nav>
 
       <main className="a-main">
+        {tab === "insights" && <ListEditor<Insight> title="Research & insights" hint="Drafts remain private. Publish only original or authorized material." items={content.insights ?? []} onChange={v=>update("insights",v)} blank={()=>({id:crypto.randomUUID(),title:"New article",category:"AI Security",summary:"",body:"",image:"",published:false,date:new Date().toISOString().slice(0,10)})} render={(a,set)=><>
+          <Text label="Title" value={a.title} onChange={v=>set({...a,title:v})}/>
+          <Text label="Category" value={a.category} onChange={v=>set({...a,category:v})}/>
+          <Text label="Date (YYYY-MM-DD)" value={a.date} onChange={v=>set({...a,date:v})}/>
+          <Area label="Summary" value={a.summary} onChange={v=>set({...a,summary:v})}/>
+          <Area label="Article body (plain text; blank lines separate paragraphs)" rows={14} value={a.body} onChange={v=>set({...a,body:v})}/>
+          <ImageField value={a.image} uploads={status.uploads} onChange={v=>set({...a,image:v})}/>
+          <label className="a-check"><input type="checkbox" checked={a.published} onChange={e=>set({...a,published:e.target.checked})}/> Published (visible after saving)</label>
+        </>}/>}
         {tab === "projects" && (
           <ListEditor<Project>
             title="Web projects"
@@ -433,6 +443,7 @@ function ProfileEditor({ profile: p, projects, uploads, onChange }: { profile: P
           <button type="button" className="a-btn" onClick={() => set({sectionImages:{...p.sectionImages,[key]:""}})}>Reset to default</button>
         </div>)}
       </div>
+      <h3 className="a-sub">Public CV links</h3><div className="a-card"><p>Use public HTTPS PDF links with personal details removed where appropriate.</p>{(["general","software","design"] as const).map(key=><Text key={key} label={key+" CV URL"} value={p.cvLinks?.[key]??""} onChange={v=>set({cvLinks:{...p.cvLinks,[key]:v}})}/>)}</div>
       <h3 className="a-sub">Contact</h3>
       <div className="a-card">
         <Row>
