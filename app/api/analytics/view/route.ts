@@ -3,6 +3,7 @@ import {getDb,hasDatabase} from "@/lib/db";
 import {SESSION_COOKIE,verifySession,rateLimit,clientIp} from "@/lib/auth";
 import {createHmac} from "node:crypto";
 import {pageBucket} from "@/lib/analytics";
+let indexes:Promise<unknown>|undefined;
 export const runtime="nodejs";
 export const dynamic="force-dynamic";
 export async function POST(req:NextRequest){
@@ -23,8 +24,8 @@ export async function POST(req:NextRequest){
  if(secret&&typeof b?.visitorId==="string"&&/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i.test(b.visitorId)){
  const visitor=createHmac("sha256",secret).update("portfolio-analytics:"+b.visitorId).digest("hex");
  const col=db.collection<{_id:string;visitor:string;day:string;expiresAt:Date}>("analytics_visitors");
- await col.createIndex({expiresAt:1},{expireAfterSeconds:0});
- await col.createIndex({day:1});
+ indexes??=Promise.all([col.createIndex({expiresAt:1},{expireAfterSeconds:0}),col.createIndex({day:1})]).catch(e=>{indexes=undefined;throw e;});
+ await indexes;
  await col.updateOne({_id:day+"|"+visitor},{$setOnInsert:{visitor,day,expiresAt:new Date(Date.now()+60*86400000)}},{upsert:true});
  }
  }catch{}
