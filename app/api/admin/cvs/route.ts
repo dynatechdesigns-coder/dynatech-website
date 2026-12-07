@@ -14,7 +14,7 @@ export async function POST(req:NextRequest){
  const form=await req.formData().catch(()=>null);const id=form?.get("id"),file=form?.get("file");
  if(!isCvId(id)||!(file instanceof File)||file.type!=="application/pdf"||file.size===0||file.size>MAX_CV_BYTES)return reply({error:"Choose a PDF up to 4 MB."},400);
  const data=Buffer.from(await file.arrayBuffer());if(data.subarray(0,5).toString()!=="%PDF-")return reply({error:"Invalid PDF signature."},400);
- await (await cvCollection()).replaceOne({_id:id},{_id:id,published:false,source:"pdf",size:data.length,data:new Binary(data),updatedAt:new Date().toISOString()},{upsert:true});
+ await (await cvCollection()).replaceOne({_id:id},{published:false,source:"pdf",size:data.length,data:new Binary(data),updatedAt:new Date().toISOString()},{upsert:true});
  return reply({items:await listCvs()});
 }
 export async function PATCH(req:NextRequest){
@@ -22,7 +22,7 @@ export async function PATCH(req:NextRequest){
  const b=await req.json().catch(()=>null);if(!isCvId(b?.id))return reply({error:"Invalid CV slot"},400);
  const col=await cvCollection();
  if(typeof b.url==="string"){let u:URL;try{u=new URL(b.url);if(u.protocol!=="https:"||u.username||u.password||b.url.length>2048)throw Error();}catch{return reply({error:"Use a valid HTTPS link."},400);}
- await col.replaceOne({_id:b.id},{_id:b.id,published:false,source:"link",url:u.href,updatedAt:new Date().toISOString()},{upsert:true});
+ await col.replaceOne({_id:b.id},{published:false,source:"link",url:u.href,updatedAt:new Date().toISOString()},{upsert:true});
  }else if(typeof b.published==="boolean"){const r=await col.updateOne({_id:b.id},{$set:{published:b.published,updatedAt:new Date().toISOString()}});if(!r.matchedCount)return reply({error:"Upload a CV first"},404);}else return reply({error:"Invalid request"},400);
  return reply({items:await listCvs()});
 }
