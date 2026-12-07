@@ -1432,3 +1432,5 @@ html.js .reveal,.reveal { opacity:1; transform:none; }
 @media(max-width:1050px){.nav-links,.nav-cta{display:none}.nav-toggle{display:inline-flex}.mobile-menu.open{display:flex;flex-direction:column}}
 @media(max-width:900px){.about-page .about{grid-template-columns:1fr}.about-page .about-photo{position:relative;top:auto;max-width:100%;width:100%}.about-page .about-photo:not(.about-custom-art){max-width:380px}}
 @media(prefers-reduced-motion:no-preference){.about-panel.in{animation:safe-reveal .55s ease-out}}
+
+.public-cv-list{display:grid;gap:12px}.public-cv-card{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:16px}.public-cv-card strong{display:block;font-size:15px}.public-cv-card span{display:block;color:var(--muted);font-size:12px;margin-top:4px}.public-cv-actions{display:flex;gap:8px;flex-wrap:wrap}.public-cv-actions .btn{font-size:13px;min-height:38px;padding:8px 14px}
