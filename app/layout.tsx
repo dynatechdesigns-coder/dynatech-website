@@ -116,6 +116,7 @@ const structuredData = {
         "https://www.linkedin.com/in/danielnathaniel/",
         "https://github.com/dynatechdesigns-coder",
         "https://devpost.com/dynatech-labs",
+        "https://www.behance.net/nathanieldaniel3",
         "https://x.com/dynatechlab",
       ],
 
