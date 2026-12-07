@@ -2,6 +2,7 @@ import type { SiteContent } from "@/lib/types";
 import { img, telLink, whatsappLink } from "@/lib/image";
 import { LogoMark, Wordmark } from "./Logo";
 import Nav from "./Nav";
+import CybersecurityContent from "./CybersecurityContent";
 import Gallery from "./Gallery";
 import ContactForm from "./ContactForm";
 import Reveal from "./Reveal";
@@ -36,9 +37,9 @@ function hostOf(url: string) {
   }
 }
 
-export default function HomePage({ content, view = "home" }: { content: SiteContent; view?: "home" | "projects" | "creative" | "services" | "about" | "contact" }) {
+export default function HomePage({ content, view = "home" }: { content: SiteContent; view?: "home" | "projects" | "creative" | "services" | "about" | "contact" | "cybersecurity" }) {
   const { profile, projects, designs, photos, services } = content;
-  const artwork = { projects: projects.find(p => p.images[0])?.images[0] || "/work/web/profitpocket-landing.webp", services: "/work/web/toylad-home.webp", about: profile.photo, creative: designs[0]?.image || "/work/design/tehila-concert.webp", contact: "", ...Object.fromEntries(Object.entries(profile.sectionImages ?? {}).filter(([,v])=>Boolean(v))) } as Record<string,string>;
+  const artwork = { projects: projects.find(p => p.images[0])?.images[0] || "/work/web/profitpocket-landing.webp", services: "/work/web/toylad-home.webp", about: profile.photo, creative: designs[0]?.image || "/work/design/tehila-concert.webp", contact: "", cybersecurity: "", ...Object.fromEntries(Object.entries(profile.sectionImages ?? {}).filter(([,v])=>Boolean(v))) } as Record<string,string>;
   const wa = whatsappLink(profile.phone, "Hi Daniel, I found you on Dynatech Labs and I'd like to talk about a project.");
   const year = new Date().getFullYear();
   const featured = profile.featuredProjectIds ? profile.featuredProjectIds.map(id=>projects.find(p=>p.id===id)).filter((p): p is (typeof projects)[number]=>Boolean(p)).slice(0,3) : [...projects].sort((a,b)=>Number(Boolean(b.images[0]))-Number(Boolean(a.images[0]))).slice(0,3);
@@ -141,7 +142,8 @@ export default function HomePage({ content, view = "home" }: { content: SiteCont
                 { href: "/services", title: "Services", text: "Software development, security-aware engineering and design." },
                 { href: "/about", title: "About & credentials", text: "Professional background, technical skills and certifications." },
                 { href: "/creative", title: "Creative portfolio", text: "Graphic design, visual identity and photography." },
-              ].map((item, i) => <div className="explore-reveal reveal" key={item.href} style={{ transitionDelay: `${i * 65}ms` }}><a className="explore-card" href={item.href}><div className={"artwork-frame artwork-" + item.href.slice(1)}>{artwork[item.href.slice(1)] ? <img src={img(artwork[item.href.slice(1)], 1000)} alt="" loading="lazy" /> : <ExploreVisual index={i} />}</div><span className="explore-index">0{i + 1}</span><h3>{item.title}</h3><p>{item.text}</p><span className="explore-action">Explore <ArrowUpRight /></span></a></div>)}
+                { href: "/cybersecurity", title: "Cybersecurity & AI security", text: "Threat modelling, application security, AI evaluation and embedded security research." },
+              ].map((item, i) => <div className={"explore-reveal reveal"+(item.href==="/cybersecurity"?" explore-security":"")} key={item.href} style={{ transitionDelay: `${i * 65}ms` }}><a className="explore-card" href={item.href}><div className={"artwork-frame artwork-" + item.href.slice(1)}>{artwork[item.href.slice(1)] ? <img src={img(artwork[item.href.slice(1)], 1000)} alt="" loading="lazy" /> : <ExploreVisual index={item.href==="/cybersecurity"?1:i} />}</div><span className="explore-index">0{i + 1}</span><h3>{item.title}</h3><p>{item.text}</p><span className="explore-action">Explore <ArrowUpRight /></span></a></div>)}
             </div>
           </div>
         </section>
@@ -160,6 +162,7 @@ export default function HomePage({ content, view = "home" }: { content: SiteCont
           <div className="collaboration-copy"><span className="eyebrow">Work with me</span><h2>{profile.collaborationTitle || "Let's build something great."}</h2><p>{profile.collaborationText || "Open to remote roles, freelance projects and global collaborations."}</p><div className="hero-actions"><a className="btn btn-primary" href="/contact">Let's talk <ArrowRight/></a><a className="btn btn-ghost" href={wa} target="_blank" rel="noopener noreferrer"><WhatsApp/> WhatsApp</a></div></div>
         </div></div></section>
         </>}
+        {view === "cybersecurity" && <CybersecurityContent content={content} />}
         {view === "projects" && <>
         {/* ---------------- WEB WORK ---------------- */}
         <section className="section" id="work">
@@ -443,7 +446,7 @@ export default function HomePage({ content, view = "home" }: { content: SiteCont
               ))}
             </div>
           </div>
-          <div className="footer-directory"><div><b>Build. Secure. Design.</b><p>Software engineering, cybersecurity and visual creativity.</p></div><nav aria-label="Footer navigation">{[["Home","/"],["Projects","/projects"],["Services","/services"],["Creative","/creative"],["About","/about"],["Contact","/contact"],["Official links","/links"]].map(([label,href])=><a key={href} href={href}>{label}</a>)}</nav><div><b>Connect</b><a href={`mailto:${profile.email}`}>{profile.email}</a><span>Based in Nigeria · Working worldwide</span></div></div>
+          <div className="footer-directory"><div><b>Build. Secure. Design.</b><p>Software engineering, cybersecurity and visual creativity.</p></div><nav aria-label="Footer navigation">{[["Home","/"],["Projects","/projects"],["Cybersecurity","/cybersecurity"],["Services","/services"],["Creative","/creative"],["About","/about"],["Contact","/contact"],["Official links","/links"]].map(([label,href])=><a key={href} href={href}>{label}</a>)}</nav><div><b>Connect</b><a href={`mailto:${profile.email}`}>{profile.email}</a><span>Based in Nigeria · Working worldwide</span></div></div>
           <div className="footer-bottom">
             <span>
               © {year} DynaTech Labs · {profile.name} · <a href="/links">Official profile links</a>

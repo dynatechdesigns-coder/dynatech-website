@@ -59,7 +59,7 @@ function validate(section: EditableSection, value: unknown): string | null {
     if (p.sectionImages !== undefined) {
       if (!p.sectionImages || typeof p.sectionImages !== "object" || Array.isArray(p.sectionImages)) return "Invalid section images.";
       for (const [key, url] of Object.entries(p.sectionImages)) {
-        if (!["projects","services","about","creative","contact"].includes(key) || typeof url !== "string" || (url && !isSafeUrl(url))) return "Invalid section image URL.";
+        if (!["projects","services","about","creative","contact","cybersecurity"].includes(key) || typeof url !== "string" || (url && !isSafeUrl(url))) return "Invalid section image URL.";
       }
     }
     const socials = (p.socials ?? {}) as Record<string, unknown>;
