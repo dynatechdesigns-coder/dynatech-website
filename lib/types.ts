@@ -11,6 +11,7 @@ export type Profile = {
   phone: string; // local format, e.g. 08053801610
   socials: { x?: string; linkedin?: string; github?: string; instagram?: string };
   available: boolean;
+  availabilityText?: string;
   stats: { value: string; label: string }[];
   skills: string[];
   certifications: { title: string; issuer: string; year?: string }[];

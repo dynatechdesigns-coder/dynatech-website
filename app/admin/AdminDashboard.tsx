@@ -404,6 +404,7 @@ function ProfileEditor({ profile: p, uploads, onChange }: { profile: Profile; up
             </Row>
           </div>
         </div>
+        <Text label="Availability badge" value={p.availabilityText ?? "Available for remote work · Worldwide"} onChange={(v) => set({ availabilityText: v })} />
         <Text label="Headline (two sentences → two lines)" value={p.headline} onChange={(v) => set({ headline: v })} />
         <Area label="Intro (under the headline)" value={p.intro} onChange={(v) => set({ intro: v })} />
         <Area

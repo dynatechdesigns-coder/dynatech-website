@@ -68,7 +68,7 @@ export default function HomePage({ content, view = "home" }: { content: SiteCont
             <div>
               {profile.available && (
                 <span className="hero-badge">
-                  <span className="dot" /> Available for new projects · {profile.location}
+                  <span className="dot" /> {profile.availabilityText || "Available for remote work · Worldwide"}
                 </span>
               )}
               <h1>
@@ -143,6 +143,17 @@ export default function HomePage({ content, view = "home" }: { content: SiteCont
             </div>
           </div>
         </section>
+        <section className="section home-featured" aria-label="Featured work">
+          <div className="container">
+            <div className="section-head"><div><span className="eyebrow">Selected work</span><h2 className="section-title">Built with <span className="thin">purpose.</span></h2></div><a className="btn btn-ghost" href="/projects">All projects <ArrowRight /></a></div>
+            <div className="home-feature-grid">{projects.slice(0,3).map(p => <article className="home-feature" key={p.id}>{p.images[0] && <img src={img(p.images[0],800)} alt={p.title+" screenshot"} loading="lazy" />}<div><span className="eyebrow">{p.category}</span><h3>{p.title}</h3><p>{p.summary}</p><a href="/projects" className="explore-action">Explore projects <ArrowUpRight /></a></div></article>)}</div>
+          </div>
+        </section>
+        <section className="section home-creative" aria-label="Selected creative work">
+          <div className="container"><div className="section-head"><div><span className="eyebrow">Visual artist</span><h2 className="section-title">Design beyond <span className="thin">code.</span></h2></div><a className="btn btn-ghost" href="/creative">Creative portfolio <ArrowRight /></a></div>
+          <div className="home-art-grid">{designs.slice(0,3).map(d=><a href="/creative" key={d.id}><img src={img(d.image,800)} alt={d.title} loading="lazy"/><span>{d.title}</span></a>)}</div></div>
+        </section>
+        <section className="section home-connect"><div className="container home-connect-inner"><div><span className="eyebrow">Worldwide collaboration</span><h2 className="section-title">Let's build something.</h2><p>Open to remote opportunities, creative projects and software collaborations.</p></div><a className="btn btn-primary" href="/contact">Get in touch <ArrowRight /></a></div></section>
         </>}
         {view === "projects" && <>
         {/* ---------------- WEB WORK ---------------- */}
