@@ -1343,3 +1343,11 @@ html.js .reveal.in {
   .visual-orbit { animation: visual-flow 12s linear infinite; }
 }
 @media (prefers-reduced-motion: reduce) { .explore-visual svg { transition: none; } .explore-card:hover .explore-visual svg { transform: none; } }
+
+/* Replaceable artwork — restrained color, original portrait preserved. */
+.artwork-frame { aspect-ratio: 16/10; overflow: hidden; border-radius: 12px; margin-bottom: 20px; background: #15171b; }
+.artwork-frame img, .page-artwork img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.artwork-about img, .about-portrait img { filter: grayscale(1); object-position: center 32%; }
+.page-artwork { max-height: 480px; margin: 24px auto 0; overflow: hidden; }
+.page-artwork img { max-height: 480px; object-fit: contain; border-radius: 18px; background: #111318; }
+@media (prefers-reduced-motion: no-preference) { .artwork-frame img { transition: transform .55s ease; } .explore-card:hover .artwork-frame img { transform: scale(1.05); } }
