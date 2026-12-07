@@ -16,7 +16,7 @@ const body = Inter({
 const siteUrl = "https://dynatech-website-eight.vercel.app";
 
 const description =
-  "Official portfolio of Daniel Nathaniel Ayomide, founder of DynaTech Labs, full-stack software developer, AI and application security builder, and multidisciplinary designer based in Nigeria.";
+  "Official portfolio of Nathaniel Daniel (Daniel Nathaniel Ayomide), founder of DynaTech Labs, full-stack software developer, AI and application security builder, and multidisciplinary designer based in Nigeria.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -106,6 +106,7 @@ const structuredData = {
       "@id": `${siteUrl}/#person`,
       name: "Nathaniel Daniel", alternateName: "Daniel Nathaniel Ayomide",
       url: siteUrl,
+      image: `${siteUrl}/brand/daniel.webp`,
       jobTitle: "Full-Stack Software Developer and AI Security Builder",
 
       description:
@@ -140,7 +141,7 @@ const structuredData = {
       name: "DynaTech Labs",
       url: siteUrl,
 
-      sameAs: ["https://www.linkedin.com/company/dynatechlabs/"],
+      sameAs: ["https://www.linkedin.com/company/dynatechlabs/", "https://www.youtube.com/@dynatechlab"],
       founder: {
         "@id": `${siteUrl}/#person`,
       },
