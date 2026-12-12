@@ -8,8 +8,8 @@ export const metadata: Metadata = {
   title: "Creative Portfolio",
   description: "Graphic design, visual identity and photography by Nathaniel Daniel.",
   alternates: { canonical: url },
-  openGraph: { type: "website", url, title: "Creative Portfolio | DynaTech Labs", description: "Graphic design, visual identity and photography by Nathaniel Daniel.", images: ["/brand/og.png"] },
-  twitter: { card: "summary_large_image", title: "Creative Portfolio | DynaTech Labs", description: "Graphic design, visual identity and photography by Nathaniel Daniel.", images: ["/brand/og.png"] },
+  openGraph: { type: "website", url, title: "Creative Portfolio | Dynatech labs", description: "Graphic design, visual identity and photography by Nathaniel Daniel.", images: ["/brand/og.png"] },
+  twitter: { card: "summary_large_image", title: "Creative Portfolio | Dynatech labs", description: "Graphic design, visual identity and photography by Nathaniel Daniel.", images: ["/brand/og.png"] },
 };
 export default async function Page() {
   return <HomePage content={await getContent()} view="creative" />;

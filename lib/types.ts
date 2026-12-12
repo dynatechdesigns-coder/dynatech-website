@@ -2,6 +2,7 @@ export type Profile = {
   name: string;
   role: string;
   location: string;
+  businessAddress?: string;
   headline: string;
   intro: string;
   bio: string[];
@@ -75,4 +76,6 @@ export type Message = {
   message: string;
   createdAt: string;
   read: boolean;
+  retentionHold?: boolean;
+  retention?: { category: "enquiry" | "project"; closedOn: string; dueAt: string };
 };

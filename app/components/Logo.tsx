@@ -33,8 +33,8 @@ export function Wordmark({ size = 34, showName = false }: { size?: number; showN
       <LogoMark size={size} />
       <span className="wordmark-text">
         <span className="wordmark-line">
-          <span className="wordmark-main">DYNATECH</span>
-          <span className="wordmark-sub">LABS</span>
+          <span className="wordmark-main">Dynatech</span>{" "}
+          <span className="wordmark-sub">labs</span>
         </span>
         {showName && <span className="wordmark-name">by Daniel Nathaniel Ayomide</span>}
       </span>

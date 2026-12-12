@@ -10,9 +10,9 @@ export const seed: SiteContent = {
     location: "Abuja, Nigeria",
     headline: "Intelligent software. Security by design.",
     intro:
-      "I'm Nathaniel Daniel, founder of DynaTech Labs. I build secure, intelligent digital solutions at the intersection of software engineering, AI security and application security, combining technical expertise with thoughtful design.",
+      "I'm Nathaniel Daniel, founder of Dynatech labs. I build secure, intelligent digital solutions at the intersection of software engineering, AI security and application security, combining technical expertise with thoughtful design.",
     bio: [
-      "I'm Nathaniel Daniel, a software developer and founder of DynaTech Labs, based in Abuja, Nigeria. My focus is building secure web applications and developing my expertise in AI security and application security.",
+      "I'm Nathaniel Daniel, a software developer and founder of Dynatech labs, based in Abuja, Nigeria. My focus is building secure web applications and developing my expertise in AI security and application security.",
       "My hands-on work includes DynaTech Guardian, ProfitPocket and client websites, with experience in REST APIs, database integration, debugging and secure coding. I also bring more than four years of professional experience in branding, digital and print design.",
       "I hold the Google Cybersecurity Professional Certificate and a B.Sc. in Sociology (Second Class Upper). I combine research, analytical thinking and user-focused design, and I'm open to software development, application security and eligible international remote opportunities."
     ],

@@ -210,6 +210,7 @@ h4 {
   display: inline-flex;
   align-items: baseline;
   gap: 6px;
+  text-transform: uppercase;
 }
 .wordmark-main {
   font-family: var(--font-display);
@@ -1015,6 +1016,7 @@ h4 {
   font-size: 18px;
   color: var(--text);
   letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 .about-bio p {
   font-size: clamp(16px, 1.5vw, 18px);
@@ -1248,6 +1250,135 @@ h4 {
   flex-wrap: wrap;
   font-size: 13px;
   color: var(--dim);
+}
+
+.legal-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 14px;
+}
+
+.business-contact {
+  display: grid;
+  gap: 4px;
+  font-style: normal;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.business-contact strong {
+  color: var(--text);
+}
+
+.legal-links a,
+.footer-directory .business-contact a,
+.contact-privacy a,
+.legal-content a {
+  color: var(--accent-2);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.legal-links a {
+  display: inline-block;
+  padding-block: 4px;
+}
+
+.analytics-consent {
+  position: fixed;
+  z-index: 70;
+  inset-inline-end: var(--gutter);
+  bottom: max(16px, env(safe-area-inset-bottom));
+  width: min(34rem, calc(100% - 2 * var(--gutter)));
+  max-height: 75dvh;
+  overflow: auto;
+  padding: clamp(16px, 4vw, 24px);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: 0 12px 36px rgb(0 0 0 / 45%);
+}
+
+.analytics-consent h2 {
+  font-size: 20px;
+}
+
+.analytics-consent p {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.analytics-consent a,
+.analytics-consent-close {
+  color: var(--accent-2);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.analytics-consent-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.analytics-consent-actions .btn {
+  min-height: 44px;
+}
+
+.analytics-consent-close {
+  grid-column: 1 / -1;
+  justify-self: center;
+  padding: 6px 12px;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+.contact-privacy {
+  margin: 0;
+  color: var(--muted);
+}
+
+.legal-header {
+  padding-block: 24px;
+}
+
+.legal-content {
+  max-width: 840px;
+  padding-top: clamp(28px, 6vw, 72px);
+  overflow-wrap: anywhere;
+}
+
+.legal-content section {
+  margin-top: 32px;
+}
+
+.legal-content h2 {
+  font-size: clamp(20px, 3vw, 26px);
+}
+
+.legal-content p,
+.legal-content ul {
+  color: var(--muted);
+}
+
+.legal-content ul {
+  padding-inline-start: 24px;
+}
+
+.legal-content li + li {
+  margin-top: 10px;
+}
+
+.legal-content .business-contact {
+  margin-top: 12px;
 }
 
 /* ---------- Reveal on scroll (only when JS is running) ---------- */

@@ -1,5 +1,6 @@
 import type { SiteContent } from "@/lib/types";
 import { img, telLink, whatsappLink } from "@/lib/image";
+import { brandName, businessName } from "@/lib/site";
 import { LogoMark, Wordmark } from "./Logo";
 import Nav from "./Nav";
 import PublicCvs from "./PublicCvs";
@@ -10,6 +11,8 @@ import Gallery from "./Gallery";
 import ContactForm from "./ContactForm";
 import Reveal from "./Reveal";
 import AdminLauncher from "./AdminLauncher";
+import BusinessContact from "./BusinessContact";
+import LegalLinks from "./LegalLinks";
 import { ArrowRight, ArrowUpRight, GitHub, Instagram, LinkedIn, Mail, Phone, WhatsApp, XLogo } from "./Icons";
 
 const MARQUEE = ["Software engineering", "AI security", "Application security", "Web applications", "UI/UX design", "Brand identity"];
@@ -47,7 +50,7 @@ function hostOf(url: string) {
 export default function HomePage({ content, view = "home", articleId }: { content: SiteContent; articleId?: string; view?: "insights" | "home" | "projects" | "creative" | "services" | "about" | "contact" | "cybersecurity" }) {
   const { profile, projects, designs, photos, services } = content;
   const artwork = { projects: projects.find(p => p.images[0])?.images[0] || "/work/web/profitpocket-landing.webp", services: "/work/web/toylad-home.webp", about: profile.photo, creative: designs[0]?.image || "/work/design/tehila-concert.webp", contact: "", cybersecurity: "", ...Object.fromEntries(Object.entries(profile.sectionImages ?? {}).filter(([,v])=>Boolean(v))) } as Record<string,string>;
-  const wa = whatsappLink(profile.phone, "Hi Daniel, I found you on Dynatech Labs and I'd like to talk about a project.");
+  const wa = whatsappLink(profile.phone, "Hi Daniel, I found you on Dynatech labs and I'd like to talk about a project.");
   const year = new Date().getFullYear();
   const featured = profile.featuredProjectIds ? profile.featuredProjectIds.map(id=>projects.find(p=>p.id===id)).filter((p): p is (typeof projects)[number]=>Boolean(p)).slice(0,3) : [...projects].sort((a,b)=>Number(Boolean(b.images[0]))-Number(Boolean(a.images[0]))).slice(0,3);
   const technologies = profile.technologyLabels ?? ["React","Next.js","Node.js","Python","MongoDB","Figma","GitHub"];
@@ -89,7 +92,7 @@ export default function HomePage({ content, view = "home", articleId }: { conten
                 ))}
               </h1>
               <p className="hero-intro">
-                {profile.intro}
+                {profile.intro.replace(/\bDynatech labs\b/gi, brandName)}
               </p>
               <div className="hero-actions">
                 <a className="btn btn-primary" href="/projects">
@@ -116,7 +119,7 @@ export default function HomePage({ content, view = "home", articleId }: { conten
                 <img src={img(profile.photo, 800)} alt={`Portrait of ${profile.name}`} fetchPriority="high" />
                 <div className="portrait-caption">
                   <b>{profile.name}</b>
-                  <span>Founder, DynaTech Labs</span>
+                  <span>Founder, Dynatech labs</span>
                 </div>
               </div>
               <div className="hero-mark">
@@ -167,7 +170,7 @@ export default function HomePage({ content, view = "home", articleId }: { conten
         <section className="section"><div className="container"><span className="eyebrow">Research &amp; insights</span><h2 className="section-title">Notes from the lab.</h2><p>Explore my original security research, software engineering and creative practice.</p><a className="btn btn-ghost" href="/insights">Read insights <ArrowRight/></a></div></section>
         <section className="section home-collaboration"><div className="container"><div className={"collaboration-panel reveal"+(artwork.contact?" has-art":"")}>
           {artwork.contact && <img className="collaboration-art" src={img(artwork.contact,1000)} alt="" loading="lazy"/>}
-          <div className="collaboration-copy"><span className="eyebrow">Work with me</span><h2>{profile.collaborationTitle || "Let's build something great."}</h2><p>{profile.collaborationText || "Open to remote roles, freelance projects and global collaborations."}</p><div className="hero-actions"><a className="btn btn-primary" href="/contact">Let's talk <ArrowRight/></a><a className="btn btn-ghost" href={wa} target="_blank" rel="noopener noreferrer"><WhatsApp/> WhatsApp</a></div></div>
+          <div className="collaboration-copy"><span className="eyebrow">Work with me</span><h2>{profile.collaborationTitle || "Let's build something great."}</h2><p>{profile.collaborationText || "Open to remote roles, freelance projects and global collaborations."}</p><div className="hero-actions"><a className="btn btn-primary" href="/contact">Let&apos;s talk <ArrowRight/></a><a className="btn btn-ghost" href={wa} target="_blank" rel="noopener noreferrer"><WhatsApp/> WhatsApp</a></div></div>
         </div></div></section>
         </>}
         {view === "insights" && <InsightsContent articles={content.insights} articleId={articleId} author={profile.name}/>}
@@ -337,19 +340,26 @@ export default function HomePage({ content, view = "home", articleId }: { conten
             <div className={"about-photo about-portrait"+(profile.sectionImages?.about?" about-custom-art":"")}>
               <img src={img(artwork.about, 1000)} alt={`Portrait of ${profile.name}`} loading="lazy" />
               {!profile.sectionImages?.about && <div className="about-photo-caption">
-                <b>DYNATECH LABS</b>
+                <b>{brandName}</b>
                 Software · AI · Security
               </div>}
             </div>
             <div className="about-story">
-              <div className="reveal"><span className="eyebrow">About me</span>
+              <div className="reveal"><span className="eyebrow">About Dynatech labs</span>
               <h1 className="section-title" style={{ marginBottom: 20 }}>
                 Meet Nathaniel Daniel
               </h1>
               <p className="about-role">{profile.role}</p>
               <div className="about-bio">
+                <p>
+                  Dynatech labs is operated by {businessName}, a Nigerian sole proprietorship registered with the
+                  Corporate Affairs Commission (CAC). We build websites, web applications and admin dashboards, develop AI
+                  solutions, and provide cybersecurity services focused on application security. Our graphic
+                  design and digital services include brand identity, UI/UX design, and graphics for print
+                  and social media.
+                </p>
                 {profile.bio.map((para, i) => (
-                  <p key={i}>{para}</p>
+                  <p key={i}>{para.replace(/\bDynatech labs\b/gi, brandName)}</p>
                 ))}
               </div>
 
@@ -460,10 +470,11 @@ export default function HomePage({ content, view = "home", articleId }: { conten
               ))}
             </div>
           </div>
-          <div className="footer-directory"><div><b>Build. Secure. Design.</b><p>Software engineering, cybersecurity and visual creativity.</p></div><nav aria-label="Footer navigation">{[["Home","/"],["Projects","/projects"],["Cybersecurity","/cybersecurity"],["Services","/services"],["Creative","/creative"],["About","/about"],["Contact","/contact"],["Insights","/insights"],["Official links","/links"]].map(([label,href])=><a key={href} href={href}>{label}</a>)}</nav><div><b>Connect</b><a href={`mailto:${profile.email}`}>{profile.email}</a><span>Based in Nigeria · Working worldwide</span></div></div>
+          <div className="footer-directory"><div><b>Build. Secure. Design.</b><p>Software engineering, cybersecurity and visual creativity.</p></div><nav aria-label="Footer navigation">{[["Home","/"],["Projects","/projects"],["Cybersecurity","/cybersecurity"],["Services","/services"],["Creative","/creative"],["About","/about"],["Contact","/contact"],["Insights","/insights"],["Official links","/links"]].map(([label,href])=><a key={href} href={href}>{label}</a>)}</nav><div><BusinessContact profile={profile} /><span>Working worldwide</span></div></div>
+          <LegalLinks />
           <div className="footer-bottom">
             <span>
-              © {year} DynaTech Labs · {profile.name} · <a href="/links">Official profile links</a>
+              © {year} Dynatech labs · {profile.name} · <a href="/links">Official profile links</a>
             </span>
             <span>
               Designed &amp; built in {profile.location} · <AdminLauncher />

@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getContent } from "@/lib/content";
+import { legalPages, siteUrl } from "@/lib/site";
 export const revalidate = 60;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -21,5 +22,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
     })),
     ...insights.filter(a=>a.published).map(a=>({url:`https://dynatech-website-eight.vercel.app/insights/${a.id}`,lastModified:a.date})),
+    ...Object.values(legalPages).map(({ href }) => ({ url: new URL(href, siteUrl).href })),
   ];
 }

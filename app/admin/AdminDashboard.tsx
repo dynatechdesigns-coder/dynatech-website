@@ -5,6 +5,7 @@ import AnalyticsPanel from "./AnalyticsPanel";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Wordmark } from "@/app/components/Logo";
+import { businessAddressMaxLength } from "@/lib/site";
 import type { Insight, Design, EditableSection, Message, Photo, Profile, Project, Service, SiteContent } from "@/lib/types";
 
 type Tab = EditableSection | "messages" | "overview" | "analytics" | "artwork" | "cvs";
@@ -197,7 +198,7 @@ export default function AdminDashboard({ onClose, onLoggedOut }: EmbedProps = {}
       </nav>
 
       <main className="a-main">
-        {tab==="overview" && <section><div className="a-head"><div><h2>Welcome to DynaTech Labs</h2><p className="muted">Your website management workspace.</p></div></div><div className="a-metrics">{[["Software projects",content.projects.length,"projects"],["Published articles",(content.insights??[]).filter(a=>a.published).length,"insights"],["Unread messages",unread,"messages"],["Designs & photos",content.designs.length+content.photos.length,"designs"]].map(([label,count,id])=><button key={String(id)} className="a-stat a-stat-button" onClick={()=>setTab(id as Tab)}><span>{label}</span><strong>{count}</strong></button>)}</div><div className="a-card a-chart-card"><h3>Quick actions</h3><div className="a-quick">{([["analytics","View visitor analytics"],["artwork","Update website artwork"],["cvs","Manage CVs"],["insights","Write an article"]] as const).map(([id,label])=><button key={id} className="a-btn" onClick={()=>setTab(id)}>{label}</button>)}</div><p className="muted">Database: {status.database?"Connected":"Not connected"} · Image uploads: {status.uploads?"Enabled":"Disabled"}</p></div></section>}
+        {tab==="overview" && <section><div className="a-head"><div><h2>Welcome to Dynatech labs</h2><p className="muted">Your website management workspace.</p></div></div><div className="a-metrics">{[["Software projects",content.projects.length,"projects"],["Published articles",(content.insights??[]).filter(a=>a.published).length,"insights"],["Unread messages",unread,"messages"],["Designs & photos",content.designs.length+content.photos.length,"designs"]].map(([label,count,id])=><button key={String(id)} className="a-stat a-stat-button" onClick={()=>setTab(id as Tab)}><span>{label}</span><strong>{count}</strong></button>)}</div><div className="a-card a-chart-card"><h3>Quick actions</h3><div className="a-quick">{([["analytics","View visitor analytics"],["artwork","Update website artwork"],["cvs","Manage CVs"],["insights","Write an article"]] as const).map(([id,label])=><button key={id} className="a-btn" onClick={()=>setTab(id)}>{label}</button>)}</div><p className="muted">Database: {status.database?"Connected":"Not connected"} · Image uploads: {status.uploads?"Enabled":"Disabled"}</p></div></section>}
         {tab==="analytics" && <AnalyticsPanel/>}
         {tab==="cvs" && <CvManager/>}
         {tab==="artwork" && <ArtworkEditor profile={content.profile} uploads={status.uploads} onChange={v=>update("profile",v)}/>}
@@ -448,6 +449,12 @@ function ProfileEditor({ profile: p, projects, uploads, onChange }: { profile: P
           <Text label="Email" value={p.email} onChange={(v) => set({ email: v })} />
           <Text label="Phone / WhatsApp" value={p.phone} onChange={(v) => set({ phone: v })} placeholder="08053801610" />
         </Row>
+        <Text
+          label="Registered business address (shown publicly)"
+          value={p.businessAddress ?? ""}
+          onChange={(businessAddress) => set({ businessAddress })}
+          maxLength={businessAddressMaxLength}
+        />
         <Row>
           <Text label="X (Twitter) link" value={p.socials.x || ""} onChange={(v) => set({ socials: { ...p.socials, x: v } })} />
           <Text label="LinkedIn link" value={p.socials.linkedin || ""} onChange={(v) => set({ socials: { ...p.socials, linkedin: v } })} />
@@ -498,14 +505,37 @@ function ProfileEditor({ profile: p, projects, uploads, onChange }: { profile: P
 /* ---------------- Messages ---------------- */
 
 function Messages({ messages, reload, database }: { messages: Message[]; reload: () => void; database: boolean }) {
-  async function mark(id: string, read: boolean) {
-    await fetch("/api/admin/messages", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id, read }) });
-    reload();
+  const [error, setError] = useState("");
+  const [pending, setPending] = useState(false);
+  const today = new Date().toISOString().slice(0, 10);
+
+  async function change(url: string, options: RequestInit) {
+    setError("");
+    setPending(true);
+    try {
+      const res = await fetch(url, options);
+      if (!res.ok) {
+        const result = await res.json().catch(() => null);
+        throw new Error(result?.error || "The message change could not be saved.");
+      }
+      reload();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "The message change could not be saved.");
+    } finally {
+      setPending(false);
+    }
+  }
+
+  function patch(id: string, fields: { read: boolean } | { action: string; category?: FormDataEntryValue | null; closedOn?: FormDataEntryValue | null }) {
+    return change("/api/admin/messages", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id, ...fields }),
+    });
   }
   async function remove(id: string) {
     if (!confirm("Delete this message for good?")) return;
-    await fetch(`/api/admin/messages?id=${encodeURIComponent(id)}`, { method: "DELETE" });
-    reload();
+    await change(`/api/admin/messages?id=${encodeURIComponent(id)}`, { method: "DELETE" });
   }
   return (
     <section>
@@ -520,6 +550,7 @@ function Messages({ messages, reload, database }: { messages: Message[]; reload:
       </div>
       {!database && <p className="a-empty">Connect MongoDB to start receiving messages.</p>}
       {database && messages.length === 0 && <p className="a-empty">No messages yet.</p>}
+      {error && <p className="a-error" role="alert">{error}</p>}
       <div className="a-list">
         {messages.map((m) => (
           <article className={`a-card a-msg ${m.read ? "" : "unread"}`} key={m._id}>
@@ -531,17 +562,55 @@ function Messages({ messages, reload, database }: { messages: Message[]; reload:
               <time className="muted small">{new Date(m.createdAt).toLocaleString()}</time>
             </div>
             <p className="a-msg-body">{m.message}</p>
+            <p className="muted small">
+              {m.retentionHold && "Retention hold active. "}
+              {m.retention
+                ? `${m.retention.category === "enquiry" ? "Enquiry" : "Project correspondence"} closed ${m.retention.closedOn}.${m.retentionHold ? "" : ` Eligible for deletion after ${m.retention.dueAt.slice(0, 10)} UTC.`}`
+                : "Open. No automatic deletion scheduled."}
+            </p>
             <div className="a-msg-actions">
-              <a className="a-btn a-btn-primary" href={`mailto:${m.email}?subject=${encodeURIComponent("Re: your message to Dynatech Labs")}`}>
+              <a className="a-btn a-btn-primary" href={`mailto:${m.email}?subject=${encodeURIComponent("Re: your message to Dynatech labs")}`}>
                 Reply by email
               </a>
-              <button className="a-btn" onClick={() => mark(m._id!, !m.read)}>
+              <button className="a-btn" disabled={pending} onClick={() => patch(m._id!, { read: !m.read })}>
                 Mark as {m.read ? "unread" : "read"}
               </button>
-              <button className="a-btn danger" onClick={() => remove(m._id!)}>
+              {m.retention && <button className="a-btn" disabled={pending} onClick={() => patch(m._id!, { action: "reopen" })}>Reopen</button>}
+              <button className="a-btn" disabled={pending} onClick={() => {
+                if (m.retentionHold && !confirm("Release this hold? If the retention period has ended, the message may be deleted automatically.")) return;
+                void patch(m._id!, { action: m.retentionHold ? "release" : "hold" });
+              }}>{m.retentionHold ? "Release hold" : "Place retention hold"}</button>
+              <button className="a-btn danger" disabled={pending || m.retentionHold} onClick={() => remove(m._id!)}>
                 Delete
               </button>
             </div>
+            {!m.retention && (
+              <details>
+                <summary>Close message and set retention</summary>
+                <form onSubmit={(event) => {
+                  event.preventDefault();
+                  const form = new FormData(event.currentTarget);
+                  if (!m.retentionHold && !confirm("Schedule automatic deletion from the recorded closure date? Apply a hold first if this message must be preserved.")) return;
+                  void patch(m._id!, { action: "close", category: form.get("category"), closedOn: form.get("closedOn") });
+                }}>
+                  <p className="muted small">Place a hold first for legal matters, contract obligations, active disputes, or records needed for financial or tax purposes.</p>
+                  <Row>
+                    <label className="a-field">
+                      <span className="a-label">Record category</span>
+                      <select className="a-input" name="category" defaultValue="enquiry">
+                        <option value="enquiry">Enquiry (90 days)</option>
+                        <option value="project">Routine project correspondence (12 months)</option>
+                      </select>
+                    </label>
+                    <label className="a-field">
+                      <span className="a-label">Closure or handover date</span>
+                      <input className="a-input" type="date" name="closedOn" required max={today} defaultValue={today} />
+                    </label>
+                  </Row>
+                  <button className="a-btn" type="submit" disabled={pending}>Close message</button>
+                </form>
+              </details>
+            )}
           </article>
         ))}
       </div>
@@ -555,11 +624,11 @@ function Row({ children }: { children: React.ReactNode }) {
   return <div className="a-row">{children}</div>;
 }
 
-function Text({ label, value, onChange, placeholder }: { label: string; value: string; onChange: (v: string) => void; placeholder?: string }) {
+function Text({ label, value, onChange, placeholder, maxLength }: { label: string; value: string; onChange: (v: string) => void; placeholder?: string; maxLength?: number }) {
   return (
     <label className="a-field">
       <span className="a-label">{label}</span>
-      <input className="a-input" value={value} placeholder={placeholder} onChange={(e) => onChange(e.target.value)} />
+      <input className="a-input" value={value} placeholder={placeholder} maxLength={maxLength} onChange={(e) => onChange(e.target.value)} />
     </label>
   );
 }

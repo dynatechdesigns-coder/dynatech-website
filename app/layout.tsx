@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Oxanium } from "next/font/google";
 import "./globals.css";
-import VisitorTracker from "./components/VisitorTracker";
+import AnalyticsConsent from "./components/AnalyticsConsent";
 
 const display = Oxanium({
   subsets: ["latin"],
@@ -17,20 +17,20 @@ const body = Inter({
 const siteUrl = "https://dynatech-website-eight.vercel.app";
 
 const description =
-  "Official portfolio of Nathaniel Daniel (Daniel Nathaniel Ayomide), founder of DynaTech Labs, full-stack software developer, AI and application security builder, and multidisciplinary designer based in Nigeria.";
+  "Official portfolio of Nathaniel Daniel (Daniel Nathaniel Ayomide), founder of Dynatech labs, full-stack software developer, AI and application security builder, and multidisciplinary designer based in Nigeria.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
 
   title: {
     default:
-      "Nathaniel Daniel | Founder of DynaTech Labs | AI & Application Security",
-    template: "%s | DynaTech Labs",
+      "Nathaniel Daniel | Founder of Dynatech labs | AI & Application Security",
+    template: "%s | Dynatech labs",
   },
 
   description,
 
-  applicationName: "DynaTech Labs",
+  applicationName: "Dynatech labs",
 
   authors: [
     {
@@ -40,11 +40,11 @@ export const metadata: Metadata = {
   ],
 
   creator: "Daniel Nathaniel Ayomide",
-  publisher: "DynaTech Labs",
+  publisher: "Dynatech labs",
 
   keywords: [
     "Daniel Nathaniel Ayomide",
-    "DynaTech Labs",
+    "Dynatech labs",
     "DynaTech Guardian",
     "DynaTech Threat Modeler",
     "DynaTech JobPilot",
@@ -74,16 +74,16 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: siteUrl,
-    siteName: "DynaTech Labs",
+    siteName: "Dynatech labs",
     title:
-      "Nathaniel Daniel | Founder of DynaTech Labs",
+      "Nathaniel Daniel | Founder of Dynatech labs",
     description,
     images: [
       {
         url: "/brand/og.png",
         width: 1200,
         height: 630,
-        alt: "Daniel Nathaniel Ayomide - DynaTech Labs",
+        alt: "Daniel Nathaniel Ayomide - Dynatech labs",
       },
     ],
     locale: "en_NG",
@@ -93,7 +93,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     site: "@dynatechlab",
     creator: "@dynatechlab",
-    title: "Daniel Nathaniel Ayomide | DynaTech Labs",
+    title: "Daniel Nathaniel Ayomide | Dynatech labs",
     description,
     images: ["/brand/og.png"],
   },
@@ -111,7 +111,7 @@ const structuredData = {
       jobTitle: "Full-Stack Software Developer and AI Security Builder",
 
       description:
-        "Founder of DynaTech Labs and multidisciplinary software developer focused on artificial intelligence, application security, cybersecurity and digital design.",
+        "Founder of Dynatech labs and multidisciplinary software developer focused on artificial intelligence, application security, cybersecurity and digital design.",
 
       sameAs: [
         "https://www.linkedin.com/in/danielnathaniel/",
@@ -140,7 +140,7 @@ const structuredData = {
     {
       "@type": "Organization",
       "@id": `${siteUrl}/#organization`,
-      name: "DynaTech Labs",
+      name: "Dynatech labs",
       url: siteUrl,
 
       sameAs: ["https://www.linkedin.com/company/dynatechlabs/", "https://www.youtube.com/@dynatechlab"],
@@ -155,7 +155,7 @@ const structuredData = {
     {
       "@type": "WebSite",
       "@id": `${siteUrl}/#website`,
-      name: "DynaTech Labs",
+      name: "Dynatech labs",
       url: siteUrl,
       publisher: {
         "@id": `${siteUrl}/#organization`,
@@ -191,9 +191,9 @@ export default function RootLayout({
             ),
           }}
         />
-        {children}
-        <VisitorTracker/>
-        {process.env.NEXT_PUBLIC_VERCEL_ANALYTICS === "1" && <script defer src="/_vercel/insights/script.js" data-sdkn="dynatech-portfolio" data-sdkv="1.0.0" />}
+        <AnalyticsConsent>
+          {children}
+        </AnalyticsConsent>
       </body>
     </html>
   );

@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
 import { getContent, saveSection } from "@/lib/content";
 import { hasDatabase } from "@/lib/db";
+import { businessAddressMaxLength } from "@/lib/site";
 import { EDITABLE_SECTIONS, type EditableSection } from "@/lib/types";
 
 // Middleware already checks the session for every /api/admin/* request.
@@ -48,6 +49,10 @@ function validate(section: EditableSection, value: unknown): string | null {
     if (!value || typeof value !== "object" || Array.isArray(value)) return "Profile must be an object.";
     const p = value as Record<string, unknown>;
     if (typeof p.name !== "string" || !p.name.trim()) return "Name is required.";
+    const address = p.businessAddress;
+    if (address !== undefined && (typeof address !== "string" || address.length > businessAddressMaxLength || /[\r\n]/.test(address))) {
+      return `Enter the registered business address on one line, up to ${businessAddressMaxLength} characters.`;
+    }
     if (typeof p.photo === "string" && p.photo && !isSafeUrl(p.photo)) return "Photo must be an https:// link or a /brand/... path.";
     for (const key of ["availabilityText","collaborationTitle","collaborationText"]) {
       if (p[key] !== undefined && (typeof p[key] !== "string" || (p[key] as string).length > 1000)) return "Invalid homepage text.";

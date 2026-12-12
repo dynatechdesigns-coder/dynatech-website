@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import styles from "./links.module.css";
 import Nav from "../components/Nav";
+import LegalLinks from "../components/LegalLinks";
 
 const url = "https://dynatech-website-eight.vercel.app/links";
-const description = "Official links for Nathaniel Daniel, founder of DynaTech Labs and full-stack developer focused on AI and application security.";
+const description = "Official links for Nathaniel Daniel, founder of Dynatech labs and full-stack developer focused on AI and application security.";
 
 export const metadata: Metadata = {
   title: "Nathaniel Daniel — Official Links",
@@ -20,8 +21,8 @@ const groups = [
     { label: "GitHub", detail: "Code & open-source projects", href: "https://github.com/dynatechdesigns-coder", mark: "GH" },
     { label: "Behance", detail: "Graphic design & UI/UX portfolio", href: "https://www.behance.net/nathanieldaniel3", mark: "Bē" },
     { label: "Devpost", detail: "Hackathons & project showcases", href: "https://devpost.com/dynatech-labs", mark: "DP" },
-    { label: "DynaTech Labs", detail: "Company LinkedIn", href: "https://www.linkedin.com/company/dynatechlabs/", mark: "DL" },
-    { label: "YouTube", detail: "DynaTech Labs project demonstrations & tutorials", href: "https://www.youtube.com/@dynatechlab", mark: "YT" },
+    { label: "Dynatech labs", detail: "Company LinkedIn", href: "https://www.linkedin.com/company/dynatechlabs/", mark: "DL" },
+    { label: "YouTube", detail: "Dynatech labs project demonstrations & tutorials", href: "https://www.youtube.com/@dynatechlab", mark: "YT" },
     { label: "X / Twitter", detail: "@dynatechlab", href: "https://x.com/dynatechlab", mark: "X" },
   ] },
   { title: "Featured projects", links: [
@@ -49,10 +50,10 @@ export default function LinksPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
       <div className={styles.shell}>
         <header className={styles.header}>
-          <a href="/" className={styles.brand}>DYNATECH <span>LABS</span></a>
+          <a href="/" className={styles.brand}>Dynatech <span>labs</span></a>
           <img className={styles.avatar} src="/brand/daniel.webp" alt="Nathaniel Daniel" width={108} height={108} />
           <h1>Nathaniel Daniel</h1>
-          <p className={styles.fullName}>Daniel Nathaniel Ayomide · Founder, DynaTech Labs</p>
+          <p className={styles.fullName}>Daniel Nathaniel Ayomide · Founder, Dynatech labs</p>
           <p className={styles.bio}>Full-stack software developer focused on AI &amp; application security. Building secure, intelligent software.</p>
           <p className={styles.location}>Abuja, Nigeria</p>
         </header>
@@ -72,7 +73,10 @@ export default function LinksPage() {
             </ul>
           </section>
         ))}
-        <footer className={styles.footer}><a href="/">DynaTech Labs · Official website</a><br />Design it. Build it. Make it secure.</footer>
+        <footer className={styles.footer}>
+          <a href="/">Dynatech labs · Official website</a><br />Design it. Build it. Make it secure.
+          <LegalLinks />
+        </footer>
       </div>
     </main>
     </>

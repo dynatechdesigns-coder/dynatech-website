@@ -2,10 +2,12 @@ import {NextRequest,NextResponse} from "next/server";
 import {getDb,hasDatabase} from "@/lib/db";
 import {SESSION_COOKIE,verifySession,rateLimit,clientIp} from "@/lib/auth";
 import {pageBucket} from "@/lib/analytics";
+import { analyticsConsentCookie } from "@/lib/analyticsConsent";
 export const runtime="nodejs";
 export const dynamic="force-dynamic";
 export async function POST(req:NextRequest){
  const done=()=>new NextResponse(null,{status:204});
+ if (req.cookies.get(analyticsConsentCookie)?.value !== "accepted") return done();
  if(!hasDatabase()||req.headers.get("origin")!==req.nextUrl.origin||req.headers.get("dnt")==="1"||req.headers.get("sec-gpc")==="1")return done();
  try{if(await verifySession(req.cookies.get(SESSION_COOKIE)?.value))return done();}catch{return done();}
  const ua=req.headers.get("user-agent")||"";if(!ua||/bot|crawler|spider|headless|preview/i.test(ua))return done();

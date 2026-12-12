@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { legalPages } from "@/lib/site";
 import { ArrowRight } from "./Icons";
 
 type Status = { kind: "idle" | "sending" | "ok" | "err"; text?: string };
@@ -56,6 +57,9 @@ export default function ContactForm({ whatsapp }: { whatsapp: string }) {
         <label htmlFor="c-company">Company</label>
         <input id="c-company" name="company" tabIndex={-1} autoComplete="off" />
       </div>
+      <p className="form-note contact-privacy">
+        We use your details to respond to your enquiry. See our <a href={legalPages.privacy.href}>Privacy Policy</a>.
+      </p>
       <button className="btn btn-primary" type="submit" disabled={status.kind === "sending"}>
         {status.kind === "sending" ? "Sending…" : "Send message"} <ArrowRight />
       </button>

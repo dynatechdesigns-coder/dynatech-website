@@ -36,7 +36,7 @@ export default function Nav() {
   return (
     <header className={`nav ${scrolled || open ? "scrolled" : ""}`}>
       <div className="container nav-inner">
-        <a href="/" aria-label="Dynatech Labs — back to top" onClick={() => setOpen(false)}>
+        <a href="/" aria-label="Dynatech labs — back to top" onClick={() => setOpen(false)}>
           <Wordmark size={30} />
         </a>
         <nav aria-label="Main">
