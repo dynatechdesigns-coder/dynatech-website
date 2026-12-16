@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
-import { businessName, legalPages } from "@/lib/site";
+import { getContent } from "@/lib/content";
+import { brandName, businessName, legalEffectiveDate, legalPages } from "@/lib/site";
 
 const { terms, refund, privacy } = legalPages;
+
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: terms.title,
@@ -9,15 +12,21 @@ export const metadata: Metadata = {
   alternates: { canonical: terms.href },
 };
 
-export default function TermsPage() {
+export default async function TermsPage() {
+  const { profile } = await getContent();
+  const contactEmail = profile.email;
+
   return (
     <>
       <h1 className="section-title">{terms.title}</h1>
+      <p><strong>Effective date:</strong> {legalEffectiveDate}</p>
       <p>
         {businessName} is a Nigerian sole proprietorship registered with the Corporate Affairs Commission (CAC)
-        and operates the Dynatech labs website.
+        and operates the {brandName} website at this domain.
         We provide software development, cybersecurity, AI solutions, graphic design and digital services.
-        These terms describe how project engagements work alongside the written terms agreed for each project.
+        These terms apply to this website and to services we agree with you in writing. They do not replace the
+        separate terms, privacy notices or licence conditions that apply to independently hosted products,
+        repositories, app marketplaces or third-party platforms linked from this site.
       </p>
 
       <section>
@@ -29,10 +38,11 @@ export default function TermsPage() {
           changes to fees and dates in writing before the additional work begins.
         </p>
         <p>
-          Payment options include bank transfer and payment links issued through external payment providers.
-          Eligible cards can be used on the provider&apos;s hosted payment page where that option is available.
-          Use the payment details in the agreed quote or invoice and keep the receipt or transaction reference.
-          This website has no built-in checkout. Enter card details only on the provider&apos;s payment page.
+          Payment options include bank transfer and payment links through Paystack and Moniepoint where we issue
+          them for your project. Eligible cards can be used on the provider&apos;s hosted payment page when that
+          option is offered. Use the payment details in the agreed quote or invoice and keep the receipt or
+          transaction reference. This website has no built-in checkout. Enter card details only on the provider&apos;s
+          hosted payment page.
         </p>
       </section>
 
@@ -48,6 +58,40 @@ export default function TermsPage() {
           and access you have permission to share. For cybersecurity work, provide written authorisation for
           the systems and activities within the agreed scope. Use a secure channel for credentials and other
           sensitive project materials.
+        </p>
+      </section>
+
+      <section>
+        <h2>Software products and cybersecurity tools</h2>
+        <p>
+          {brandName} may describe or link to software products such as Dynatech Guardian, integrations and
+          experimental or beta tools. Use those products only as permitted by their applicable product terms
+          and only on systems, repositories, networks and data you own or are expressly authorised to assess.
+          You must not use any {brandName} tool or guidance to conduct unauthorised scanning, interception,
+          disruption, access or other unlawful activity.
+        </p>
+        <p>
+          Automated security checks and AI-assisted recommendations are aids only. They may miss issues,
+          report false positives or false negatives and do not cover every threat, configuration or dependency.
+          Human review and professional judgement are required before you rely on any output. Using a security
+          tool does not guarantee that a system is free from vulnerabilities or fit for a particular purpose.
+        </p>
+        <p>
+          Unless we agree otherwise in writing, {brandName} retains intellectual property in its website,
+          branding, product code, methodologies and pre-existing materials. Project deliverables and
+          licensing for client work are defined in the written terms for that project. Open-source and
+          third-party components remain subject to their own licence terms, notices and restrictions.
+        </p>
+        <p>
+          Tools marked in development, experimental or beta may change, be withdrawn or produce incomplete
+          results. Do not use them for production-critical decisions without independent verification.
+        </p>
+        <p>
+          If you believe you have found a security vulnerability in {brandName}&apos;s services or publicly
+          accessible properties, report it promptly to{" "}
+          <a href={`mailto:${contactEmail}`}>{contactEmail}</a>. Provide enough detail for us to investigate. Do not access, modify or exfiltrate data beyond
+          what is reasonably necessary to demonstrate the issue. We will acknowledge good-faith reports and
+          work with you where appropriate, subject to applicable law.
         </p>
       </section>
 
