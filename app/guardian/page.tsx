@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: guardianShareUrl,
-    siteName: "DynaTech Labs",
+    siteName: "Dynatech labs",
     title,
     description,
     locale: "en_US",
@@ -32,8 +32,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    site: "@Dynatechdesign",
-    creator: "@Dynatechdesign",
+    site: "@dynatechlab",
+    creator: "@dynatechlab",
     title,
     description,
     images: [ogImageUrl],
