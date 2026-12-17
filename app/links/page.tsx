@@ -26,7 +26,8 @@ const groups = [
     { label: "X / Twitter", detail: "@dynatechlab", href: "https://x.com/dynatechlab", mark: "X" },
   ] },
   { title: "Featured projects", links: [
-    { label: "DynaTech Guardian", detail: "AI-assisted application security", href: "https://github.com/dynatechdesigns-coder/threat-modeler", mark: "DG" },
+    { label: "Dynatech Guardian", detail: "Open the security platform", href: "https://dynatechguardian.vercel.app/", mark: "DG" },
+    { label: "Guardian on GitHub", detail: "Source code & CLI releases", href: "https://github.com/dynatechdesigns-coder/threat-modeler", mark: "GH" },
     { label: "DealRadar", detail: "AI offer discovery", href: "https://github.com/dynatechdesigns-coder/dealradar", mark: "DR" },
     { label: "DynaTech Social Assistant", detail: "Content & publishing automation", href: "https://social-assistant-git-main-dynatech-labs.vercel.app/", mark: "DS" },
   ] },
