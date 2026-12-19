@@ -7,7 +7,7 @@ import HomePage from "./components/HomePage";
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  alternates: { canonical: "https://dynatech-website-eight.vercel.app/" },
+  alternates: { canonical: "https://dynatechlabs.dev/" },
 };
 
 export default async function Page() {

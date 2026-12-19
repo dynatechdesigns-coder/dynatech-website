@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getContent } from "@/lib/content";
 import HomePage from "../components/HomePage";
 
-const url = "https://dynatech-website-eight.vercel.app/about";
+const url = "https://dynatechlabs.dev/about";
 export const revalidate = 60;
 export const metadata: Metadata = {
   title: "About Nathaniel Daniel",

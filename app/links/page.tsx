@@ -3,7 +3,7 @@ import styles from "./links.module.css";
 import Nav from "../components/Nav";
 import LegalLinks from "../components/LegalLinks";
 
-const url = "https://dynatech-website-eight.vercel.app/links";
+const url = "https://dynatechlabs.dev/links";
 const description = "Official links for Nathaniel Daniel, founder of Dynatech labs and full-stack developer focused on AI and application security.";
 
 export const metadata: Metadata = {
@@ -42,7 +42,7 @@ export default function LinksPage() {
     "@type": "ProfilePage",
     "@id": url + "#profile",
     url,
-    mainEntity: { "@id": "https://dynatech-website-eight.vercel.app/#person" },
+    mainEntity: { "@id": "https://dynatechlabs.dev/#person" },
   };
   return (
     <>

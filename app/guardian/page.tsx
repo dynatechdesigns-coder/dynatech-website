@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-const siteUrl = "https://dynatech-website-eight.vercel.app";
+const siteUrl = "https://dynatechlabs.dev";
 const guardianShareUrl = `${siteUrl}/guardian`;
 const ogImageUrl = `${siteUrl}/brand/guardian-og.png`;
 const destination = "https://dynatechguardian.vercel.app/";
