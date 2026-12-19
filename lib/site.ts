@@ -1,4 +1,4 @@
-export const siteUrl = "https://dynatech-website-eight.vercel.app";
+export const siteUrl = "https://dynatechlabs.dev";
 /** Public brand vs CAC-registered sole proprietorship name. */
 export const brandName = "Dynatech labs";
 export const businessName = "Dynatech Labs";

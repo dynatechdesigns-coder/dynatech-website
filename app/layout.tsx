@@ -14,7 +14,7 @@ const body = Inter({
   variable: "--font-body",
 });
 
-const siteUrl = "https://dynatech-website-eight.vercel.app";
+const siteUrl = "https://dynatechlabs.dev";
 
 const description =
   "Official portfolio of Nathaniel Daniel (Daniel Nathaniel Ayomide), founder of Dynatech labs, full-stack software developer, AI and application security builder, and multidisciplinary designer based in Nigeria.";

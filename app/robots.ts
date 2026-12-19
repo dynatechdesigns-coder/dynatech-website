@@ -9,6 +9,6 @@ export default function robots(): MetadataRoute.Robots {
     },
 
     sitemap:
-      "https://dynatech-website-eight.vercel.app/sitemap.xml",
+      "https://dynatechlabs.dev/sitemap.xml",
   };
 }
