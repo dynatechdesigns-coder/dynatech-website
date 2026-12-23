@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { featuredCaseStudyIds, isPocketOga } from "@/lib/projects";
+import { featuredCaseStudyIds, isPocketOga, projectPath } from "@/lib/projects";
 import { businessEmail } from "@/lib/site";
 import type { SiteContent } from "@/lib/types";
 import { ArrowRight, ArrowUpRight, GitHub, LinkedIn, Mail } from "./Icons";
@@ -50,7 +50,7 @@ export default function HireMeContent({ content }: { content: SiteContent }) {
                 <article className="security-card hire-project" key={project.id}>
                   <h3>{project.title}</h3>
                   <p>{project.contribution || project.summary}</p>
-                  <Link className="explore-action" href={`/projects#project-${project.id}`} aria-label={`View ${project.title} project`}>View project <ArrowUpRight /></Link>
+                  <Link className="explore-action" href={projectPath(project.id)} aria-label={`View ${project.title} project`}>View project <ArrowUpRight /></Link>
                 </article>
               ))}
             </div>

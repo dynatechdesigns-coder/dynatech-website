@@ -1,55 +1,130 @@
 import Image from "next/image";
+import Link from "next/link";
 import { img } from "@/lib/image";
-import { getProjectGroup, isPocketOga, isProjectUrl, projectGroups } from "@/lib/projects";
+import { categoryPath, getProjectGroup, isPocketOga, isProjectUrl, projectGroups, projectPath } from "@/lib/projects";
 import type { Project } from "@/lib/types";
 import Gallery from "./Gallery";
-import { ArrowUpRight } from "./Icons";
+import { ArrowRight, ArrowUpRight } from "./Icons";
+import LegacyProjectNavigation from "./LegacyProjectNavigation";
 
-export default function ProjectPortfolio({ projects }: { projects: Project[] }) {
-  const groups = projectGroups
-    .map(group => ({ ...group, projects: projects.filter(project => getProjectGroup(project) === group.id) }))
-    .filter(group => group.projects.length > 0);
-  const legacyPocketOgaId = projects.some(project => project.id === "pocketoga")
-    ? undefined
-    : projects.find(isPocketOga)?.id;
+type Category = typeof projectGroups[number];
+
+export function PortfolioLanding({ projects }: { projects: Project[] }) {
+  const legacy = projects.map(project => ({
+    id: `project-${project.id}`, title: project.title, href: projectPath(project.id),
+  }));
+  const pocketOga = projects.find(isPocketOga);
+  if (pocketOga && !projects.some(project => project.id === "pocketoga")) {
+    legacy.push({ id: "project-pocketoga", title: pocketOga.title, href: projectPath(pocketOga.id) });
+  }
+  const destinations = Object.fromEntries([
+    ...legacy.map(({ id, href }) => [id, href]),
+    ...projectGroups.map(group => [group.id, categoryPath(group.slug)]),
+  ]);
 
   return (
     <section className="section portfolio-section" id="work">
       <div className="container">
-        <div className="section-head">
-          <h1 className="section-title">Software <span className="thin">projects</span></h1>
-          <p className="section-lead">Client websites, business applications and security tools I’ve built.</p>
+        <h1 className="section-title">Software <span className="thin">projects</span></h1>
+        <p className="portfolio-intro">Explore client work, security tools and independent projects.</p>
+        <div className="portfolio-categories">
+          {projectGroups.map(group => (
+            <Link className="portfolio-category security-card" key={group.id} id={group.id} href={categoryPath(group.slug)}>
+              <h2>{group.label}</h2>
+              <p>{group.description}</p>
+              <span className="explore-action">View projects <ArrowRight /></span>
+            </Link>
+          ))}
         </div>
-        {groups.length > 0 && (
-          <nav className="portfolio-jump" aria-label="Project groups">
-            {groups.map(group => <a key={group.id} className="btn btn-ghost btn-sm" href={`#${group.id}`}>{group.label}</a>)}
-          </nav>
-        )}
-        {groups.map(group => (
-          <section className="portfolio-group" key={group.id} id={group.id} aria-labelledby={`${group.id}-title`}>
-            <h2 id={`${group.id}-title`}>{group.title}</h2>
-            <div className="projects">
-              {group.projects.map(project => (
-                <ProjectCard key={project.id} project={project} pocketOgaAlias={project.id === legacyPocketOgaId} />
-              ))}
-            </div>
-          </section>
-        ))}
+        <LegacyProjectNavigation destinations={destinations} />
+        <noscript>
+          <ul>{legacy.map(item => <li key={item.id} id={item.id}><a href={item.href}>{item.title}</a></li>)}</ul>
+        </noscript>
       </div>
     </section>
   );
 }
 
-function ProjectCard({ project, pocketOgaAlias }: { project: Project; pocketOgaAlias: boolean }) {
+function PortfolioNavigation({ group, detail = false }: { group: Category; detail?: boolean }) {
+  return (
+    <>
+      <nav className="portfolio-crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><Link href="/projects">All projects</Link></li>
+          <li>{detail ? <Link href={categoryPath(group.slug)}>{group.label}</Link> : <span aria-current="page">{group.label}</span>}</li>
+        </ol>
+      </nav>
+      <nav className="portfolio-jump" aria-label="Project categories">
+        {projectGroups.map(item => (
+          <Link key={item.id} className={`btn btn-sm ${item.id === group.id ? "btn-primary" : "btn-ghost"}`}
+            href={categoryPath(item.slug)} aria-current={item.id === group.id && !detail ? "page" : undefined}>{item.label}</Link>
+        ))}
+      </nav>
+    </>
+  );
+}
+
+export function PortfolioCategory({ group, projects }: { group: Category; projects: Project[] }) {
+  const entries = projects.filter(project => getProjectGroup(project) === group.id);
+  return (
+    <section className="section portfolio-section">
+      <div className="container">
+        <PortfolioNavigation group={group} />
+        <h1 className="section-title portfolio-page-title">{group.label}</h1>
+        <p className="portfolio-intro">{group.description}</p>
+        {entries.length ? (
+          <div className="portfolio-grid">
+            {entries.map(project => (
+              <article className="portfolio-card security-card" key={project.id}>
+                {project.images[0] && (
+                  <Image className="portfolio-cover" unoptimized src={img(project.images[0], 760)} alt={`${project.title} screenshot`} width={760} height={428} />
+                )}
+                <div className="portfolio-card-content">
+                  {project.status && <p className="project-status">{project.status}</p>}
+                  <h2>{project.title}</h2>
+                  <p className="portfolio-card-summary">{project.summary}</p>
+                  {project.stack.length > 0 && (
+                    <ul className="chips project-stack" aria-label="Technologies">
+                      {project.stack.map(item => <li className="chip" key={item}>{item}</li>)}
+                    </ul>
+                  )}
+                  <Link className="btn btn-ghost btn-sm" href={projectPath(project.id)} aria-label={`View project: ${project.title}`}>
+                    View project <ArrowRight />
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
+        ) : <p className="portfolio-intro">No projects are listed in this category yet.</p>}
+      </div>
+    </section>
+  );
+}
+
+export function PortfolioDetail({ project }: { project: Project }) {
+  const group = projectGroups.find(item => item.id === getProjectGroup(project)) ?? projectGroups[2];
+  return (
+    <section className="section portfolio-section">
+      <div className="container">
+        <PortfolioNavigation group={group} detail />
+        <header className="portfolio-detail">
+          {project.status && <p className="project-status">{project.status}</p>}
+          <h1 className="section-title">{project.title}</h1>
+          {project.category && <p className="project-category">{project.category}</p>}
+        </header>
+        <ProjectCaseStudy project={project} />
+      </div>
+    </section>
+  );
+}
+
+function ProjectCaseStudy({ project }: { project: Project }) {
   const [cover, ...screenshots] = project.images;
   const cliCover = cover === "/work/web/guardian-cli-demo.png";
   const links = projectLinks(project);
 
   return (
     <article className={`project${cover ? "" : " project--text"}`} id={`project-${project.id}`}>
-      {pocketOgaAlias && (
-        <span className="project-anchor" id="project-pocketoga" aria-hidden="true" />
-      )}
       {cover && (
         <div className="project-media">
           <figure className="browser project-visual">
@@ -75,9 +150,6 @@ function ProjectCard({ project, pocketOgaAlias }: { project: Project; pocketOgaA
         </div>
       )}
       <div className="project-details">
-        {project.status && <span className="project-status">{project.status}</span>}
-        <h3>{project.title}</h3>
-        {project.category && <p className="project-category">{project.category}</p>}
         {project.problem && <p className="project-summary"><strong>The problem</strong> {project.problem}</p>}
         <p className="project-summary">{project.problem && <strong>The solution </strong>}{project.summary}</p>
         {project.contribution && <p className="project-summary"><strong>My contribution</strong> {project.contribution}</p>}

@@ -5,7 +5,7 @@ import { brandName, businessName } from "@/lib/site";
 import { LogoMark, Wordmark } from "./Logo";
 import Nav from "./Nav";
 import PublicCvs from "./PublicCvs";
-import ProjectPortfolio from "./ProjectPortfolio";
+import { projectPath } from "@/lib/projects";
 import HireMeContent from "./HireMeContent";
 import TechnologyLogo from "./TechnologyLogo";
 import InsightsContent, { InsightArticle } from "./InsightsContent";
@@ -42,7 +42,7 @@ function SecurityMotion() {
   const lines = ["import security.pipeline", "validate(input, schema)", "review(trust_boundary)", "scan_dependencies()", "check_access_policy()", "evaluate(model_response)", "verify(output_integrity)", "return security_report"];
   return <div className="security-motion" aria-hidden="true"><div className="security-code-window"><div className="security-code-stream">{[...lines,...lines].map((line,i)=><div key={i}><span>{String(i%lines.length+1).padStart(2,"0")}</span> {line}</div>)}</div></div><svg className="security-network" viewBox="0 0 320 200" preserveAspectRatio="none"><g fill="none" stroke="#50e5e5" strokeWidth=".8"><path d="M130 180L177 95 226 135 286 48 312 152 226 135 270 195 130 180 226 135M177 95L286 48"/></g>{[[130,180],[177,95],[226,135],[286,48],[312,152],[270,195]].map(([x,y],i)=><circle key={i} cx={x} cy={y} r="3" fill="#70ffff" style={{animationDelay:i*.37+"s"}}/>)}</svg><div className="security-scan"/></div>;
 }
-export default function HomePage({ content, view = "home", article }: { content: SiteContent; article?: Insight; view?: "hire-me" | "insights" | "home" | "projects" | "creative" | "services" | "about" | "contact" | "cybersecurity" }) {
+export default function HomePage({ content, view = "home", article, portfolio }: { content: SiteContent; article?: Insight; portfolio?: React.ReactNode; view?: "hire-me" | "insights" | "home" | "projects" | "creative" | "services" | "about" | "contact" | "cybersecurity" }) {
   const { profile, projects, designs, photos, services } = content;
   const artwork = { projects: projects.find(p => p.images[0])?.images[0] || "/work/web/profitpocket-landing.webp", services: "/work/web/toylad-home.webp", about: profile.photo, creative: designs[0]?.image || "/work/design/tehila-concert.webp", contact: "", cybersecurity: "", ...Object.fromEntries(Object.entries(profile.sectionImages ?? {}).filter(([,v])=>Boolean(v))) } as Record<string,string>;
   const wa = whatsappLink(profile.phone, "Hi Daniel, I found you on Dynatech Labs and I'd like to talk about a project.");
@@ -90,9 +90,9 @@ export default function HomePage({ content, view = "home", article }: { content:
                 {profile.intro.replace(/\bDynatech Labs\b/gi, brandName)}
               </p>
               <div className="hero-actions">
-                <a className="btn btn-primary" href="/projects">
+                <Link className="btn btn-primary" href="/projects">
                   View My Work <ArrowRight />
-                </a>
+                </Link>
                 <Link className="btn btn-ghost" href="/hire-me">Hire Me</Link>
                 <a className="hero-whatsapp" href={wa} target="_blank" rel="noopener noreferrer">
                   <WhatsApp /> WhatsApp me
@@ -155,10 +155,10 @@ export default function HomePage({ content, view = "home", article }: { content:
         </section>
         {featured.length > 0 && <section className="section home-highlight" aria-label="Featured projects">
           <div className="container">
-            <div className="section-head reveal"><div><span className="eyebrow">Selected work</span><h2 className="section-title">Built <span className="thin">to make a difference.</span></h2></div><a className="btn btn-ghost" href="/projects">All projects <ArrowRight /></a></div>
+            <div className="section-head reveal"><div><span className="eyebrow">Selected work</span><h2 className="section-title">Built <span className="thin">to make a difference.</span></h2></div><Link className="btn btn-ghost" href="/projects">All projects <ArrowRight /></Link></div>
             <div className="featured-grid">{featured.map(p=><article className="featured-card reveal" key={p.id}>
-              <a href={"/projects#project-"+p.id} className="featured-media">{p.images[0]?<img src={img(p.images[0],900)} alt={p.title+" screenshot"} loading="lazy"/>:<div className="featured-fallback"><LogoMark size={58}/><span>{p.category}</span></div>}</a>
-              <div className="featured-copy"><span className="eyebrow">{p.category}</span><h3>{p.title}</h3><p>{p.summary}</p><a className="explore-action" href={"/projects#project-"+p.id}>View project <ArrowUpRight/></a></div>
+              <a href={projectPath(p.id)} className="featured-media">{p.images[0]?<img src={img(p.images[0],900)} alt={p.title+" screenshot"} loading="lazy"/>:<div className="featured-fallback"><LogoMark size={58}/><span>{p.category}</span></div>}</a>
+              <div className="featured-copy"><span className="eyebrow">{p.category}</span><h3>{p.title}</h3><p>{p.summary}</p><a className="explore-action" href={projectPath(p.id)}>View project <ArrowUpRight/></a></div>
             </article>)}</div>
           </div>
         </section>}
@@ -177,7 +177,7 @@ export default function HomePage({ content, view = "home", article }: { content:
           </section>
         )}
         {view === "cybersecurity" && <CybersecurityContent content={content} />}
-        {view === "projects" && <ProjectPortfolio projects={projects} />}
+        {view === "projects" && portfolio}
         {view === "hire-me" && <HireMeContent content={content} />}
         {view === "creative" && <>
         {/* ---------------- DESIGN ---------------- */}
@@ -334,7 +334,7 @@ export default function HomePage({ content, view = "home", article }: { content:
                   </span>
                 </div>
               </div>
-              <div className="about-panel reveal"><span className="eyebrow">Next steps</span><h3>Explore my work</h3><div className="hero-actions"><a className="btn btn-ghost" href="/projects">Projects <ArrowUpRight/></a><a className="btn btn-ghost" href="/cybersecurity">Cybersecurity <ArrowUpRight/></a></div></div>
+              <div className="about-panel reveal"><span className="eyebrow">Next steps</span><h3>Explore my work</h3><div className="hero-actions"><Link className="btn btn-ghost" href="/projects">Projects <ArrowUpRight/></Link><a className="btn btn-ghost" href="/cybersecurity">Cybersecurity <ArrowUpRight/></a></div></div>
             </div>
           </div>
         </section>

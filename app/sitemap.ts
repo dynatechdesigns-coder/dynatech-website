@@ -1,11 +1,12 @@
 import type { MetadataRoute } from "next";
 import { getContent } from "@/lib/content";
 import { insightDate, insightPath, publishedInsights } from "@/lib/insights";
+import { categoryPath, projectGroups, projectPath } from "@/lib/projects";
 import { legalPages, siteUrl } from "@/lib/site";
 export const revalidate = 60;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const { insights } = await getContent();
+  const { insights, projects } = await getContent();
   return [
     {
       url: `${siteUrl}/`,
@@ -29,6 +30,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
     ...publishedInsights(insights)
       .map(article => ({ url: `${siteUrl}${insightPath(article.id)}`, lastModified: insightDate(article.date) })),
+    ...projectGroups.map(group => ({ url: siteUrl + categoryPath(group.slug) })),
+    ...projects.map(project => ({ url: siteUrl + projectPath(project.id) })),
     ...Object.values(legalPages).map(({ href }) => ({ url: new URL(href, siteUrl).href })),
   ];
 }

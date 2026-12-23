@@ -1,10 +1,18 @@
 export const projectGroups = [
-  { id: "client-work", title: "Client websites and business applications", label: "Client & business" },
-  { id: "security-products", title: "Cybersecurity and AI security products", label: "Security products" },
-  { id: "independent-work", title: "Independent and experimental projects", label: "Independent projects" },
+  { id: "client-work", slug: "client-business", title: "Client websites and business applications", label: "Client & business", description: "Business websites, custom dashboards and applications built around real workflows." },
+  { id: "security-products", slug: "security", title: "Cybersecurity and AI security products", label: "Security products", description: "Tools for application security, threat modelling and defensive research." },
+  { id: "independent-work", slug: "independent", title: "Independent and experimental projects", label: "Independent projects", description: "Independent builds, prototypes and experiments in software and automation." },
 ] as const;
 
 export type ProjectGroup = typeof projectGroups[number]["id"];
+
+export function categoryPath(slug: string) {
+  return `/projects/${slug}`;
+}
+
+export function projectPath(id: string) {
+  return `/projects/work/${encodeURIComponent(id)}`;
+}
 
 const legacyGroups: Partial<Record<string, ProjectGroup>> = {
   "toylad-concept": "client-work",
