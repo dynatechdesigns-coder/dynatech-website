@@ -8,7 +8,7 @@ export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: terms.title,
-  description: "Dynatech labs terms for project scope, payments, service delivery, cancellations and disputes.",
+  description: "Dynatech Labs terms for project scope, payments, service delivery, cancellations and disputes.",
   alternates: { canonical: terms.href },
 };
 

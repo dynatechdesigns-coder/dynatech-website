@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Wordmark } from "./Logo";
 import { Close, Menu } from "./Icons";
@@ -14,12 +15,14 @@ const LINKS = [
   { href: "/about", label: "About" },
   { href: "/insights", label: "Insights" },
   { href: "/links", label: "Links" },
+  { href: "/contact", label: "Contact" },
 ];
 
 export default function Nav() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const menuTrigger = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -29,16 +32,28 @@ export default function Nav() {
   }, []);
 
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
-    return () => { document.body.style.overflow = ""; };
+    if (!open) return;
+
+    function closeOnEscape(event: KeyboardEvent) {
+      if (event.key !== "Escape") return;
+      setOpen(false);
+      menuTrigger.current?.focus();
+    }
+
+    document.body.style.overflow = "hidden";
+    document.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.body.style.overflow = "";
+      document.removeEventListener("keydown", closeOnEscape);
+    };
   }, [open]);
 
   return (
     <header className={`nav ${scrolled || open ? "scrolled" : ""}`}>
       <div className="container nav-inner">
-        <a href="/" aria-label="Dynatech labs — back to top" onClick={() => setOpen(false)}>
+        <Link href="/" aria-label="Dynatech Labs — back to top" onClick={() => setOpen(false)}>
           <Wordmark size={30} />
-        </a>
+        </Link>
         <nav aria-label="Main">
           <ul className="nav-links">
             {LINKS.map((l) => (
@@ -48,10 +63,11 @@ export default function Nav() {
             ))}
           </ul>
         </nav>
-        <a className="btn btn-primary btn-sm nav-cta" href="/contact" aria-current={pathname === "/contact" ? "page" : undefined}>
-          Let&apos;s talk
-        </a>
+        <Link className="btn btn-primary btn-sm nav-cta" href="/hire-me" aria-current={pathname === "/hire-me" ? "page" : undefined}>
+          Hire Me
+        </Link>
         <button
+          ref={menuTrigger}
           className="nav-toggle"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
@@ -67,9 +83,9 @@ export default function Nav() {
             {l.label}
           </a>
         ))}
-        <a className="btn btn-primary" href="/contact" onClick={() => setOpen(false)}>
-          Contact me
-        </a>
+        <Link className="btn btn-primary" href="/hire-me" aria-current={pathname === "/hire-me" ? "page" : undefined} onClick={() => setOpen(false)}>
+          Hire Me
+        </Link>
       </div>
     </header>
   );

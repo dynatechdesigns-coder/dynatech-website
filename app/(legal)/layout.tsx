@@ -13,12 +13,12 @@ export default async function LegalLayout({ children }: { children: React.ReactN
     <>
       <a className="skip-link" href="#main">Skip to content</a>
       <header className="container legal-header">
-        <Link href="/" aria-label="Dynatech labs home"><Wordmark /></Link>
+        <Link href="/" aria-label="Dynatech Labs home"><Wordmark /></Link>
       </header>
       <main id="main" className="container legal-content">
         {children}
         <section aria-labelledby="policy-contact">
-          <h2 id="policy-contact">Contact Dynatech labs</h2>
+          <h2 id="policy-contact">Contact Dynatech Labs</h2>
           <BusinessContact profile={profile} />
         </section>
       </main>

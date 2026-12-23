@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 import LoginForm from "../LoginForm";
 import { Wordmark } from "@/app/components/Logo";
 
@@ -11,9 +13,9 @@ export default function LoginPage() {
         <h1>Admin sign in</h1>
         <p className="muted">Manage your portfolio content and messages.</p>
         <LoginForm onSuccess={() => (window.location.href = "/admin")} />
-        <a className="muted small" href="/">
+        <Link className="muted small" href="/">
           ← Back to website
-        </a>
+        </Link>
       </div>
     </main>
   );

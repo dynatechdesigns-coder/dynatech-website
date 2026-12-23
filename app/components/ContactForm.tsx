@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { enquiryTypes } from "@/lib/contact";
 import { legalPages } from "@/lib/site";
 import { ArrowRight } from "./Icons";
 
@@ -41,15 +42,13 @@ export default function ContactForm({ whatsapp }: { whatsapp: string }) {
       </div>
       <div className="field">
         <label htmlFor="c-type">What do you need?</label>
-        <select className="select" id="c-type" name="type" defaultValue="Website">
-          <option>Website</option>
-          <option>Graphic design</option>
-          <option>Photography</option>
-          <option>Something else</option>
+        <select className="select" id="c-type" name="type" defaultValue="" required>
+          <option value="" disabled>Select an enquiry type</option>
+          {enquiryTypes.map(type => <option key={type}>{type}</option>)}
         </select>
       </div>
       <div className="field">
-        <label htmlFor="c-msg">Tell me about your project</label>
+        <label htmlFor="c-msg">Tell me how I can help</label>
         <textarea className="textarea" id="c-msg" name="message" required maxLength={2000} />
       </div>
       {/* Honeypot: real people never see or fill this */}
@@ -63,15 +62,21 @@ export default function ContactForm({ whatsapp }: { whatsapp: string }) {
       <button className="btn btn-primary" type="submit" disabled={status.kind === "sending"}>
         {status.kind === "sending" ? "Sending…" : "Send message"} <ArrowRight />
       </button>
-      {status.kind === "ok" && <p className="form-note ok">{status.text}</p>}
-      {status.kind === "err" && (
-        <p className="form-note err">
-          {status.text}{" "}
-          <a href={whatsapp} target="_blank" rel="noopener noreferrer">
-            <u>Message me on WhatsApp instead.</u>
-          </a>
-        </p>
-      )}
+      <div className="form-feedback">
+        <div role="status" aria-atomic="true">
+          {status.kind === "ok" && <p className="form-note ok">{status.text}</p>}
+        </div>
+        <div role="alert" aria-atomic="true">
+          {status.kind === "err" && (
+            <p className="form-note err">
+              {status.text}{" "}
+              <a href={whatsapp} target="_blank" rel="noopener noreferrer">
+                <u>Message me on WhatsApp instead.</u>
+              </a>
+            </p>
+          )}
+        </div>
+      </div>
     </form>
   );
 }

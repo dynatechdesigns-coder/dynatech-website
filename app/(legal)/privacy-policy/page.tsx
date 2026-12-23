@@ -9,7 +9,7 @@ export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: privacy.title,
-  description: "How Dynatech labs uses website and enquiry data, and how to exercise your Nigerian data protection rights.",
+  description: "How Dynatech Labs uses website and enquiry data, and how to exercise your Nigerian data protection rights.",
   alternates: { canonical: privacy.href },
 };
 

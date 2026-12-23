@@ -17,20 +17,20 @@ const body = Inter({
 const siteUrl = "https://dynatechlabs.dev";
 
 const description =
-  "Official portfolio of Nathaniel Daniel (Daniel Nathaniel Ayomide), founder of Dynatech labs, full-stack software developer, AI and application security builder, and multidisciplinary designer based in Nigeria.";
+  "Official portfolio of Nathaniel Daniel (Daniel Nathaniel Ayomide), founder of Dynatech Labs, full-stack software developer, AI and application security builder, and multidisciplinary designer based in Nigeria.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
 
   title: {
     default:
-      "Nathaniel Daniel | Founder of Dynatech labs | AI & Application Security",
-    template: "%s | Dynatech labs",
+      "Nathaniel Daniel | Founder of Dynatech Labs | AI & Application Security",
+    template: "%s | Dynatech Labs",
   },
 
   description,
 
-  applicationName: "Dynatech labs",
+  applicationName: "Dynatech Labs",
 
   authors: [
     {
@@ -40,14 +40,14 @@ export const metadata: Metadata = {
   ],
 
   creator: "Daniel Nathaniel Ayomide",
-  publisher: "Dynatech labs",
+  publisher: "Dynatech Labs",
 
   keywords: [
     "Daniel Nathaniel Ayomide",
-    "Dynatech labs",
-    "DynaTech Guardian",
+    "Dynatech Labs",
+    "Dynatech Guardian",
     "DynaTech Threat Modeler",
-    "DynaTech JobPilot",
+    "Dynatech JobPilot",
     "DealRadar",
     "Full Stack Developer",
     "AI Security",
@@ -74,16 +74,16 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: siteUrl,
-    siteName: "Dynatech labs",
+    siteName: "Dynatech Labs",
     title:
-      "Nathaniel Daniel | Founder of Dynatech labs",
+      "Nathaniel Daniel | Founder of Dynatech Labs",
     description,
     images: [
       {
         url: "/brand/og.png",
         width: 1200,
         height: 630,
-        alt: "Daniel Nathaniel Ayomide - Dynatech labs",
+        alt: "Daniel Nathaniel Ayomide - Dynatech Labs",
       },
     ],
     locale: "en_NG",
@@ -93,7 +93,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     site: "@dynatechlab",
     creator: "@dynatechlab",
-    title: "Daniel Nathaniel Ayomide | Dynatech labs",
+    title: "Daniel Nathaniel Ayomide | Dynatech Labs",
     description,
     images: ["/brand/og.png"],
   },
@@ -111,7 +111,7 @@ const structuredData = {
       jobTitle: "Full-Stack Software Developer and AI Security Builder",
 
       description:
-        "Founder of Dynatech labs and multidisciplinary software developer focused on artificial intelligence, application security, cybersecurity and digital design.",
+        "Founder of Dynatech Labs and multidisciplinary software developer focused on artificial intelligence, application security, cybersecurity and digital design.",
 
       sameAs: [
         "https://www.linkedin.com/in/danielnathaniel/",
@@ -140,7 +140,7 @@ const structuredData = {
     {
       "@type": "Organization",
       "@id": `${siteUrl}/#organization`,
-      name: "Dynatech labs",
+      name: "Dynatech Labs",
       url: siteUrl,
 
       sameAs: ["https://www.linkedin.com/company/dynatechlabs/", "https://www.youtube.com/@dynatechlab"],
@@ -155,7 +155,7 @@ const structuredData = {
     {
       "@type": "WebSite",
       "@id": `${siteUrl}/#website`,
-      name: "Dynatech labs",
+      name: "Dynatech Labs",
       url: siteUrl,
       publisher: {
         "@id": `${siteUrl}/#organization`,

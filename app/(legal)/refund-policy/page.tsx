@@ -5,7 +5,7 @@ const { refund, terms } = legalPages;
 
 export const metadata: Metadata = {
   title: refund.title,
-  description: "How to request a cancellation or refund for a Dynatech labs project, and how eligibility is assessed.",
+  description: "How to request a cancellation or refund for a Dynatech Labs project, and how eligibility is assessed.",
   alternates: { canonical: refund.href },
 };
 
@@ -14,7 +14,7 @@ export default function RefundPolicyPage() {
     <>
       <h1 className="section-title">{refund.title}</h1>
       <p>
-        This policy covers payments for Dynatech labs services. Read it with the written terms for your
+        This policy covers payments for Dynatech Labs services. Read it with the written terms for your
         project and our <a href={terms.href}>{terms.title}</a>. Your rights under applicable Nigerian law apply.
       </p>
 

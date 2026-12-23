@@ -1,3 +1,5 @@
+import type { ProjectGroup } from "./projects";
+
 export type Profile = {
   name: string;
   role: string;
@@ -33,6 +35,14 @@ export type Project = {
   stack: string[];
   url: string;
   images: string[]; // first image is the cover
+  group?: ProjectGroup;
+  status?: string;
+  problem?: string;
+  contribution?: string;
+  demoUrl?: string;
+  videoUrl?: string;
+  repositoryUrl?: string;
+  packageUrl?: string;
 };
 
 export type Design = {
@@ -55,7 +65,18 @@ export type Service = {
   items: string[];
 };
 
-export type Insight = { id: string; title: string; category: string; summary: string; body: string; image: string; published: boolean; date: string };
+export type Insight = {
+  id: string;
+  title: string;
+  category: string;
+  summary: string;
+  body: string;
+  image: string;
+  published: boolean;
+  date: string;
+  format?: "plain" | "markdown";
+  imageAlt?: string;
+};
 export type SiteContent = {
   insights: Insight[];
   profile: Profile;

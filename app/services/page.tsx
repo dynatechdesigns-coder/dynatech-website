@@ -6,10 +6,10 @@ const url = "https://dynatechlabs.dev/services";
 export const revalidate = 60;
 export const metadata: Metadata = {
   title: "Services",
-  description: "Software development, security-aware engineering and creative design from Dynatech labs.",
+  description: "Software development, security-aware engineering and creative design from Dynatech Labs.",
   alternates: { canonical: url },
-  openGraph: { type: "website", url, title: "Services | Dynatech labs", description: "Software development, security-aware engineering and creative design from Dynatech labs.", images: ["/brand/og.png"] },
-  twitter: { card: "summary_large_image", title: "Services | Dynatech labs", description: "Software development, security-aware engineering and creative design from Dynatech labs.", images: ["/brand/og.png"] },
+  openGraph: { type: "website", url, title: "Services | Dynatech Labs", description: "Software development, security-aware engineering and creative design from Dynatech Labs.", images: ["/brand/og.png"] },
+  twitter: { card: "summary_large_image", title: "Services | Dynatech Labs", description: "Software development, security-aware engineering and creative design from Dynatech Labs.", images: ["/brand/og.png"] },
 };
 export default async function Page() {
   return <HomePage content={await getContent()} view="services" />;

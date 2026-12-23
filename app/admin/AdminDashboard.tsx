@@ -5,6 +5,7 @@ import AnalyticsPanel from "./AnalyticsPanel";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Wordmark } from "@/app/components/Logo";
+import { getProjectGroup, projectGroups } from "@/lib/projects";
 import { businessAddressMaxLength } from "@/lib/site";
 import type { Insight, Design, EditableSection, Message, Photo, Profile, Project, Service, SiteContent } from "@/lib/types";
 
@@ -32,10 +33,10 @@ export default function AdminDashboard({ onClose, onLoggedOut }: EmbedProps = {}
   const [saving, setSaving] = useState(false);
   const [messages, setMessages] = useState<Message[]>([]);
 
-  function signedOut() {
+  const signedOut = useCallback(() => {
     if (onLoggedOut) onLoggedOut();
     else window.location.href = "/admin/login";
-  }
+  }, [onLoggedOut]);
 
   const load = useCallback(async () => {
     const res = await fetch("/api/admin/content", { cache: "no-store" });
@@ -45,7 +46,7 @@ export default function AdminDashboard({ onClose, onLoggedOut }: EmbedProps = {}
     setSaved(JSON.stringify(json.content));
     setStatus({ database: json.database, uploads: json.uploads });
     setDirty(new Set());
-  }, []);
+  }, [signedOut]);
 
   const loadMessages = useCallback(async () => {
     const res = await fetch("/api/admin/messages", { cache: "no-store" });
@@ -198,35 +199,73 @@ export default function AdminDashboard({ onClose, onLoggedOut }: EmbedProps = {}
       </nav>
 
       <main className="a-main">
-        {tab==="overview" && <section><div className="a-head"><div><h2>Welcome to Dynatech labs</h2><p className="muted">Your website management workspace.</p></div></div><div className="a-metrics">{[["Software projects",content.projects.length,"projects"],["Published articles",(content.insights??[]).filter(a=>a.published).length,"insights"],["Unread messages",unread,"messages"],["Designs & photos",content.designs.length+content.photos.length,"designs"]].map(([label,count,id])=><button key={String(id)} className="a-stat a-stat-button" onClick={()=>setTab(id as Tab)}><span>{label}</span><strong>{count}</strong></button>)}</div><div className="a-card a-chart-card"><h3>Quick actions</h3><div className="a-quick">{([["analytics","View visitor analytics"],["artwork","Update website artwork"],["cvs","Manage CVs"],["insights","Write an article"]] as const).map(([id,label])=><button key={id} className="a-btn" onClick={()=>setTab(id)}>{label}</button>)}</div><p className="muted">Database: {status.database?"Connected":"Not connected"} · Image uploads: {status.uploads?"Enabled":"Disabled"}</p></div></section>}
+        {tab==="overview" && <section><div className="a-head"><div><h2>Welcome to Dynatech Labs</h2><p className="muted">Your website management workspace.</p></div></div><div className="a-metrics">{[["Software projects",content.projects.length,"projects"],["Published articles",(content.insights??[]).filter(a=>a.published).length,"insights"],["Unread messages",unread,"messages"],["Designs & photos",content.designs.length+content.photos.length,"designs"]].map(([label,count,id])=><button key={String(id)} className="a-stat a-stat-button" onClick={()=>setTab(id as Tab)}><span>{label}</span><strong>{count}</strong></button>)}</div><div className="a-card a-chart-card"><h3>Quick actions</h3><div className="a-quick">{([["analytics","View visitor analytics"],["artwork","Update website artwork"],["cvs","Manage CVs"],["insights","Write an article"]] as const).map(([id,label])=><button key={id} className="a-btn" onClick={()=>setTab(id)}>{label}</button>)}</div><p className="muted">Database: {status.database?"Connected":"Not connected"} · Image uploads: {status.uploads?"Enabled":"Disabled"}</p></div></section>}
         {tab==="analytics" && <AnalyticsPanel/>}
         {tab==="cvs" && <CvManager/>}
         {tab==="artwork" && <ArtworkEditor profile={content.profile} uploads={status.uploads} onChange={v=>update("profile",v)}/>}
 
-        {tab === "insights" && <ListEditor<Insight> title="Research & insights" hint="Drafts remain private. Publish only original or authorized material." items={content.insights ?? []} onChange={v=>update("insights",v)} blank={()=>({id:crypto.randomUUID(),title:"New article",category:"AI Security",summary:"",body:"",image:"",published:false,date:new Date().toISOString().slice(0,10)})} render={(a,set)=><>
+        {tab === "insights" && <ListEditor<Insight> title="Research & insights" hint="Save a draft to preview it privately. The Published checkbox controls public visibility when you save. The date is displayed on the article." items={content.insights ?? []} onChange={v=>update("insights",v)} blank={()=>({id:crypto.randomUUID(),title:"New article",category:"AI Security",summary:"",body:"",image:"",format:"markdown",published:false,date:new Date().toISOString().slice(0,10)})} render={(a,set)=><>
           <Text label="Title" value={a.title} onChange={v=>set({...a,title:v})}/>
           <Text label="Category" value={a.category} onChange={v=>set({...a,category:v})}/>
           <Text label="Date (YYYY-MM-DD)" value={a.date} onChange={v=>set({...a,date:v})}/>
           <Area label="Summary" value={a.summary} onChange={v=>set({...a,summary:v})}/>
-          <Area label="Article body (plain text; blank lines separate paragraphs)" rows={14} value={a.body} onChange={v=>set({...a,body:v})}/>
+          <label className="a-field">
+            <span>Body format</span>
+            <select className="a-input" value={a.format ?? "plain"} onChange={event=>set({...a,format:event.target.value === "markdown" ? "markdown" : "plain"})}>
+              <option value="plain">Plain text</option>
+              <option value="markdown">Markdown</option>
+            </select>
+          </label>
+          <p className="muted">{a.format === "markdown"
+            ? "Use blank lines between paragraphs, ## or ### for headings, - or 1. for lists, backticks for code, and [label](url) for links. Put each ![alt text](url) image on its own line."
+            : "Separate paragraphs with a blank line. Existing articles use plain text unless you change the format."}</p>
+          <Area label="Article body" rows={14} value={a.body} onChange={v=>set({...a,body:v})}/>
           <ImageField value={a.image} uploads={status.uploads} onChange={v=>set({...a,image:v})}/>
+          {a.image && <Text label="Cover image alt text" value={a.imageAlt ?? ""} maxLength={250} onChange={v=>set({...a,imageAlt:v})}/>}
           <label className="a-check"><input type="checkbox" checked={a.published} onChange={e=>set({...a,published:e.target.checked})}/> Published (visible after saving)</label>
+          {!dirty.has("insights") && (
+            <a className="a-btn" href={`/admin/insights/preview/${encodeURIComponent(a.id)}`} target="_blank" rel="noopener noreferrer">Preview saved article</a>
+          )}
         </>}/>}
         {tab === "projects" && (
           <ListEditor<Project>
-            title="Web projects"
-            hint="Shown in the Web projects section. The first image is the big screenshot."
+            title="Software projects"
+            hint="Set a group and use the move buttons to set the order within it. The first screenshot is the cover."
             items={content.projects}
             onChange={(v) => update("projects", v)}
-            blank={() => ({ id: newId(), title: "New project", category: "", summary: "", features: [], stack: [], url: "https://", images: [] })}
+            blank={() => ({ id: newId(), title: "New project", category: "", summary: "", features: [], stack: [], url: "", images: [] })}
             render={(p, set) => (
               <>
                 <Row>
                   <Text label="Title" value={p.title} onChange={(v) => set({ ...p, title: v })} />
-                  <Text label="Category" value={p.category} onChange={(v) => set({ ...p, category: v })} placeholder="Business website + admin dashboard" />
+                  <Text label="Project subtitle" value={p.category} onChange={(v) => set({ ...p, category: v })} placeholder="Business website + admin dashboard" />
                 </Row>
-                <Text label="Live link" value={p.url} onChange={(v) => set({ ...p, url: v })} placeholder="https://…" />
-                <Area label="Summary" value={p.summary} onChange={(v) => set({ ...p, summary: v })} />
+                <Row>
+                  <label className="a-field">
+                    <span>Portfolio group</span>
+                    <select
+                      className="a-input"
+                      value={p.group ?? ""}
+                      onChange={event => set({ ...p, group: projectGroups.find(group => group.id === event.target.value)?.id })}
+                    >
+                      <option value="">Default · {projectGroups.find(group => group.id === getProjectGroup({ id: p.id }))?.label}</option>
+                      {projectGroups.map(group => <option key={group.id} value={group.id}>{group.title}</option>)}
+                    </select>
+                  </label>
+                  <Text label="Status" value={p.status ?? ""} onChange={v => set({ ...p, status: v })} maxLength={80} />
+                </Row>
+                <Area label="Problem addressed" value={p.problem ?? ""} onChange={v => set({ ...p, problem: v })} />
+                <Area label="Solution or summary" value={p.summary} onChange={(v) => set({ ...p, summary: v })} />
+                <Area label="My contribution" value={p.contribution ?? ""} onChange={v => set({ ...p, contribution: v })} />
+                <Row>
+                  <Text label="Demo URL" value={p.demoUrl ?? ""} onChange={v => set({ ...p, demoUrl: v })} />
+                  <Text label="Repository URL" value={p.repositoryUrl ?? ""} onChange={v => set({ ...p, repositoryUrl: v })} />
+                </Row>
+                <Row>
+                  <Text label="Demo video URL" value={p.videoUrl ?? ""} onChange={v => set({ ...p, videoUrl: v })} />
+                  <Text label="Package URL" value={p.packageUrl ?? ""} onChange={v => set({ ...p, packageUrl: v })} />
+                </Row>
+                <Text label="Original link (used when no matching link is set above)" value={p.url} onChange={(v) => set({ ...p, url: v })} placeholder="https://…" />
                 <Row>
                   <Lines label="Features (one per line)" value={p.features} onChange={(v) => set({ ...p, features: v })} />
                   <Lines label="Built with (one per line)" value={p.stack} onChange={(v) => set({ ...p, stack: v })} />
@@ -422,7 +461,7 @@ function ProfileEditor({ profile: p, projects, uploads, onChange }: { profile: P
             </Row>
           </div>
         </div>
-        <Text label="Availability badge" value={p.availabilityText ?? "Available for remote work · Worldwide"} onChange={v=>set({availabilityText:v})} />
+        <Text label="Availability badge" value={p.availabilityText ?? "Available for freelance and contract work"} onChange={v=>set({availabilityText:v})} />
         <Text label="Headline (two sentences → two lines)" value={p.headline} onChange={(v) => set({ headline: v })} />
         <Area label="Intro (under the headline)" value={p.intro} onChange={(v) => set({ intro: v })} />
         <Area
@@ -569,7 +608,7 @@ function Messages({ messages, reload, database }: { messages: Message[]; reload:
                 : "Open. No automatic deletion scheduled."}
             </p>
             <div className="a-msg-actions">
-              <a className="a-btn a-btn-primary" href={`mailto:${m.email}?subject=${encodeURIComponent("Re: your message to Dynatech labs")}`}>
+              <a className="a-btn a-btn-primary" href={`mailto:${encodeURIComponent(m.email).replace(/%40/g, "@")}?subject=${encodeURIComponent("Re: your message to Dynatech Labs")}`}>
                 Reply by email
               </a>
               <button className="a-btn" disabled={pending} onClick={() => patch(m._id!, { read: !m.read })}>

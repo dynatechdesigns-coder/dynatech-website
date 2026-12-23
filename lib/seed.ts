@@ -1,4 +1,5 @@
 import type { SiteContent } from "./types";
+import { businessEmail, guardianLinks } from "./site";
 
 // Starter content. The site shows this until you save changes from /admin
 // (after that, MongoDB is the source of truth).
@@ -10,14 +11,14 @@ export const seed: SiteContent = {
     location: "Abuja, Nigeria",
     headline: "Intelligent software. Security by design.",
     intro:
-      "I'm Nathaniel Daniel, founder of Dynatech labs. I build secure, intelligent digital solutions at the intersection of software engineering, AI security and application security, combining technical expertise with thoughtful design.",
+      "I'm Nathaniel Daniel, an independent software developer and founder of Dynatech Labs. I build React and Next.js websites, dashboards and web applications with security in mind. I'm available for freelance contracts, agency collaborations and software engineering opportunities.",
     bio: [
-      "I'm Nathaniel Daniel, a software developer and founder of Dynatech labs, based in Abuja, Nigeria. My focus is building secure web applications and developing my expertise in AI security and application security.",
-      "My hands-on work includes DynaTech Guardian, ProfitPocket and client websites, with experience in REST APIs, database integration, debugging and secure coding. I also bring more than four years of professional experience in branding, digital and print design.",
+      "I'm Nathaniel Daniel, a software developer and founder of Dynatech Labs, based in Abuja, Nigeria. My focus is building secure web applications and developing my expertise in AI security and application security.",
+      "My hands-on work includes Dynatech Guardian, ProfitPocket and client websites, with experience in REST APIs, database integration, debugging and secure coding. I also bring more than four years of professional experience in branding, digital and print design.",
       "I hold the Google Cybersecurity Professional Certificate and a B.Sc. in Sociology (Second Class Upper). I combine research, analytical thinking and user-focused design, and I'm open to software development, application security and eligible international remote opportunities."
     ],
     photo: "/brand/daniel.webp",
-    email: "dynatechdesigns@gmail.com",
+    email: businessEmail,
     phone: "08053801610",
     socials: {
       x: "https://x.com/dynatechlab",
@@ -25,11 +26,8 @@ export const seed: SiteContent = {
       github: "https://github.com/dynatechdesigns-coder",
     },
     available: true,
-    stats: [
-      { value: "4+", label: "Years designing" },
-      { value: "3", label: "Live web apps" },
-      { value: "100%", label: "Built to work on phones" },
-    ],
+    availabilityText: "Available for freelance and contract work",
+    stats: [],
     skills: [
       "Web application development",
       "Frontend & backend workflows",
@@ -70,18 +68,36 @@ export const seed: SiteContent = {
   },
 
   projects: [
-    {id:"jobpilot",title:"DynaTech JobPilot",category:"Career workflow automation · Independent project",summary:"A job discovery and application-support tool with eligibility filters and alerts.",features:["Job discovery","Application review workflows","Telegram alerts"],stack:["Node.js","Linux"],url:"https://dynatech-jobpilot.duckdns.org",images:[]},
+    {id:"jobpilot",title:"Dynatech JobPilot",category:"Career workflow automation · Independent project",summary:"A job discovery and application-support tool with eligibility filters and alerts.",features:["Job discovery","Application review workflows","Telegram alerts"],stack:["Node.js","Linux"],url:"https://dynatech-jobpilot.duckdns.org",images:[]},
+    {
+      id: "dynatech-guardian",
+      title: "Dynatech Guardian",
+      category: "Application security · Independent software project",
+      status: "Open source",
+      problem: "Developers need to review security findings and check which issues are still present after a fix.",
+      summary: "An open-source security scanning platform. The web app presents scan findings and compares reports. The offline CLI scans local projects and verifies fixes against a saved baseline.",
+      contribution: "My work on Guardian covers the web reporting workflow and the offline CLI used to check a saved baseline.",
+      features: ["Source and dependency scanning", "Web reports and comparison", "Offline CLI scanning and baseline verification"],
+      stack: ["React", "Vite", "Express", "MongoDB", "Node.js"],
+      url: guardianLinks.repository,
+      demoUrl: guardianLinks.website,
+      repositoryUrl: guardianLinks.repository,
+      packageUrl: guardianLinks.cli,
+      images: ["/work/web/guardian-cli-demo.png"],
+    },
     {id:"qnx-guardian",title:"QNX Guardian",category:"Embedded security · In development",summary:"Static security rules for QNX C/C++ software.",features:["Shell execution checks","Privileged I/O checks"],stack:["C/C++ analysis","JavaScript"],url:"https://github.com/dynatechdesigns-coder/threat-modeler/tree/feature/qnx-guardian",images:[]},
-    {"id":"dynatech-guardian","title":"DynaTech Guardian","category":"Application security · Independent software project","summary":"A cybersecurity web application for threat modelling and security scanning of software projects.","features":["Source and file scanning workflows","Frontend and backend scan processing","Security findings and report handling"],"stack":["JavaScript","REST APIs","Static analysis"],"url":"https://github.com/dynatechdesigns-coder/threat-modeler","images":[]},
     {"id":"guardian-jira","title":"Guardian for Jira","category":"Application security · In development","summary":"A Jira integration exploring security findings within issue workflows.","features":["Jira issue panel","Atlassian Forge integration"],"stack":["Atlassian Forge","Node.js"],"url":"https://github.com/dynatechdesigns-coder/dynatech-guardian-atlassian","images":[]},
     {"id":"dealradar","title":"DealRadar","category":"AI-assisted discovery","summary":"A dashboard for discovering AI offers, free credits and promotions.","features":["Offer discovery and filtering","AI-assisted extraction","Scheduled scanning"],"stack":["React","Supabase"],"url":"https://github.com/dynatechdesigns-coder/dealradar","images":[]},
-    {"id":"social-assistant","title":"DynaTech Social Assistant","category":"Content workflow automation","summary":"A web application for planning content and managing social publishing workflows.","features":["Content creation and scheduling","Social publishing workflows"],"stack":["Next.js"],"url":"https://github.com/dynatechdesigns-coder/social-assistant","images":[]},
+    {"id":"social-assistant","title":"Dynatech Social Assistant","category":"Content workflow automation","summary":"A web application for planning content and managing social publishing workflows.","features":["Content creation and scheduling","Social publishing workflows"],"stack":["Next.js"],"url":"https://github.com/dynatechdesigns-coder/social-assistant","images":[]},
     {
       id: "toylad-concept",
       title: "Toylad Concept",
       category: "Business website + admin dashboard",
+      status: "Client project",
+      problem: "Toylad needed a place to show its cakes, pastries and event work and receive quote requests.",
       summary:
-        "A warm, mouth-watering website for a cake, pastry and events business in Abuja. Customers browse the work and request a quote; the owner runs the business from her own dashboard.",
+        "A public gallery and booking form let customers browse the work and request a quote. A private dashboard gives the owner a place to manage photos, orders, customers and feedback.",
+      contribution: "I built the public gallery and quote request flow, along with the owner’s dashboard.",
       features: [
         "Gallery filtered by cakes, pastries, décor and events",
         "Booking form that turns visitors into quote requests",
@@ -96,8 +112,11 @@ export const seed: SiteContent = {
       id: "rccg-glory-arena",
       title: "RCCG Glory Arena",
       category: "Church website + content dashboard",
+      status: "Client project",
+      problem: "The parish needed one place for service times, events and announcements that its own team could update.",
       summary:
-        "A simple, professional home online for a growing parish. Members and first-time visitors find service times, events and ways to connect, and the church team keeps it up to date themselves.",
+        "A public website brings together service times, events, announcements and visitor information. Staff can prepare and approve updates in a content dashboard.",
+      contribution: "I built the public website and the editor-to-approver publishing workflow.",
       features: [
         "Live 'next service' banner and weekly schedule",
         "Events, announcements, ministries and building project",
@@ -109,11 +128,33 @@ export const seed: SiteContent = {
       images: ["/work/web/glory-home.webp", "/work/web/glory-admin.webp"],
     },
     {
+      id: "pocketoga",
+      title: "PocketOga",
+      category: "Voice-first bookkeeping for Nigerian market traders",
+      status: "Hackathon prototype",
+      problem: "Typing up sales and debts can interrupt work at a busy market stall.",
+      summary: "A bookkeeping assistant built during the Meta Global AI Developer Hackathon. Traders dictate a sale in English or Pidgin, then review the proposed transaction before saving it.",
+      contribution: "I built PocketOga from scratch during the hackathon, set the design and transaction rules, and reviewed and tested the implementation.",
+      features: [
+        "English and Pidgin voice input for sales, payments and debts",
+        "Transaction confirmation and AI-assisted reading of transfer alerts",
+        "Hash-chained ledger records, offline entry and synchronization",
+        "CSV reports",
+      ],
+      stack: ["Meta Muse Spark", "Node.js", "SQLite"],
+      url: "https://pocket-oga.onrender.com/",
+      demoUrl: "https://pocket-oga.onrender.com/",
+      repositoryUrl: "https://github.com/dynatechdesigns-coder/Pocketoga",
+      videoUrl: "https://www.youtube.com/watch?v=Ia1MkrWCX_0",
+      images: [],
+    },
+    {
       id: "profitpocket",
       title: "ProfitPocket",
       category: "Bookkeeping & inventory web app",
+      status: "Earlier project",
       summary:
-        "Bookkeeping for small traders who don't have an accounting background. Log products, sales and expenses, and see your real profit after cost of goods sold.",
+        "An earlier bookkeeping and inventory app for small traders. Shop owners enter products, sales and expenses manually and review stock levels and profit reports.",
       features: [
         "Stock levels update automatically on every sale",
         "Profit & loss by day, week, month or year",
@@ -122,6 +163,8 @@ export const seed: SiteContent = {
       ],
       stack: ["Vercel"],
       url: "https://profit-pocket-tviz.vercel.app",
+      demoUrl: "https://profit-pocket-tviz.vercel.app/",
+      repositoryUrl: "https://github.com/dynatechdesigns-coder/ProfitPocket",
       images: ["/work/web/profitpocket-landing.webp", "/work/web/profitpocket-dashboard.webp"],
     },
   ],

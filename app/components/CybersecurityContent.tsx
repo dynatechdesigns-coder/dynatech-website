@@ -9,10 +9,10 @@ const areas = [
 ["04","Security Operations & Automation","Python automation, Linux, incident response, network security and SIEM fundamentals."],
 ];
 const work = [
-{id:"dynatech-guardian",title:"DynaTech Guardian",status:"Software project",description:"Application security and threat modelling tools with static rules and dependency analysis."},
+{id:"dynatech-guardian",title:"Dynatech Guardian",status:"Software project",description:"An open-source security scanning web app, with a separate offline CLI for local scans and baseline verification."},
 {id:"guardian-jira",title:"Guardian for Jira",status:"In development",description:"Exploring security findings and issue workflows using Atlassian Forge."},
 {id:"qnx-guardian",title:"QNX Guardian",status:"In development",description:"Embedded C/C++ security checks, including shell execution and privileged I/O patterns."},
-{id:"ai-security-lab",title:"DynaTech AI Security Lab",status:"Research & evaluation",description:"Controlled experiments in AI red teaming, indirect prompt injection and agent security evaluation. Private client materials are excluded."},
+{id:"ai-security-lab",title:"Dynatech AI Security Lab",status:"Research & evaluation",description:"Controlled experiments in AI red teaming, indirect prompt injection and agent security evaluation. Private client materials are excluded."},
 ];
 export default function CybersecurityContent({content}:{content:SiteContent}){
 const credential=content.profile.certifications.find(c=>c.title==="Google Cybersecurity Professional Certificate");

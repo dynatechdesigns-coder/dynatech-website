@@ -1,11 +1,14 @@
-import type { SiteContent } from "@/lib/types";
+import Link from "next/link";
+import type { Insight, SiteContent } from "@/lib/types";
 import { img, telLink, whatsappLink } from "@/lib/image";
 import { brandName, businessName } from "@/lib/site";
 import { LogoMark, Wordmark } from "./Logo";
 import Nav from "./Nav";
 import PublicCvs from "./PublicCvs";
+import ProjectPortfolio from "./ProjectPortfolio";
+import HireMeContent from "./HireMeContent";
 import TechnologyLogo from "./TechnologyLogo";
-import InsightsContent from "./InsightsContent";
+import InsightsContent, { InsightArticle } from "./InsightsContent";
 import CybersecurityContent from "./CybersecurityContent";
 import Gallery from "./Gallery";
 import ContactForm from "./ContactForm";
@@ -39,18 +42,10 @@ function SecurityMotion() {
   const lines = ["import security.pipeline", "validate(input, schema)", "review(trust_boundary)", "scan_dependencies()", "check_access_policy()", "evaluate(model_response)", "verify(output_integrity)", "return security_report"];
   return <div className="security-motion" aria-hidden="true"><div className="security-code-window"><div className="security-code-stream">{[...lines,...lines].map((line,i)=><div key={i}><span>{String(i%lines.length+1).padStart(2,"0")}</span> {line}</div>)}</div></div><svg className="security-network" viewBox="0 0 320 200" preserveAspectRatio="none"><g fill="none" stroke="#50e5e5" strokeWidth=".8"><path d="M130 180L177 95 226 135 286 48 312 152 226 135 270 195 130 180 226 135M177 95L286 48"/></g>{[[130,180],[177,95],[226,135],[286,48],[312,152],[270,195]].map(([x,y],i)=><circle key={i} cx={x} cy={y} r="3" fill="#70ffff" style={{animationDelay:i*.37+"s"}}/>)}</svg><div className="security-scan"/></div>;
 }
-function hostOf(url: string) {
-  try {
-    return new URL(url).host;
-  } catch {
-    return url;
-  }
-}
-
-export default function HomePage({ content, view = "home", articleId }: { content: SiteContent; articleId?: string; view?: "insights" | "home" | "projects" | "creative" | "services" | "about" | "contact" | "cybersecurity" }) {
+export default function HomePage({ content, view = "home", article }: { content: SiteContent; article?: Insight; view?: "hire-me" | "insights" | "home" | "projects" | "creative" | "services" | "about" | "contact" | "cybersecurity" }) {
   const { profile, projects, designs, photos, services } = content;
   const artwork = { projects: projects.find(p => p.images[0])?.images[0] || "/work/web/profitpocket-landing.webp", services: "/work/web/toylad-home.webp", about: profile.photo, creative: designs[0]?.image || "/work/design/tehila-concert.webp", contact: "", cybersecurity: "", ...Object.fromEntries(Object.entries(profile.sectionImages ?? {}).filter(([,v])=>Boolean(v))) } as Record<string,string>;
-  const wa = whatsappLink(profile.phone, "Hi Daniel, I found you on Dynatech labs and I'd like to talk about a project.");
+  const wa = whatsappLink(profile.phone, "Hi Daniel, I found you on Dynatech Labs and I'd like to talk about a project.");
   const year = new Date().getFullYear();
   const featured = profile.featuredProjectIds ? profile.featuredProjectIds.map(id=>projects.find(p=>p.id===id)).filter((p): p is (typeof projects)[number]=>Boolean(p)).slice(0,3) : [...projects].sort((a,b)=>Number(Boolean(b.images[0]))-Number(Boolean(a.images[0]))).slice(0,3);
   const technologies = profile.technologyLabels ?? ["React","Next.js","Node.js","Python","MongoDB","Figma","GitHub"];
@@ -78,10 +73,10 @@ export default function HomePage({ content, view = "home", articleId }: { conten
           <div className="hero-grid" />
           <div className="hero-glow" />
           <div className="container hero-inner">
-            <div>
+            <div className="hero-copy">
               {profile.available && (
                 <span className="hero-badge">
-                  <span className="dot" /> {profile.availabilityText || "Available for remote work · Worldwide"}
+                  <span className="dot" /> {profile.availabilityText || "Available for freelance and contract work"}
                 </span>
               )}
               <h1>
@@ -92,13 +87,14 @@ export default function HomePage({ content, view = "home", articleId }: { conten
                 ))}
               </h1>
               <p className="hero-intro">
-                {profile.intro.replace(/\bDynatech labs\b/gi, brandName)}
+                {profile.intro.replace(/\bDynatech Labs\b/gi, brandName)}
               </p>
               <div className="hero-actions">
                 <a className="btn btn-primary" href="/projects">
-                  Explore my work <ArrowRight />
+                  View My Work <ArrowRight />
                 </a>
-                <a className="btn btn-ghost" href={wa} target="_blank" rel="noopener noreferrer">
+                <Link className="btn btn-ghost" href="/hire-me">Hire Me</Link>
+                <a className="hero-whatsapp" href={wa} target="_blank" rel="noopener noreferrer">
                   <WhatsApp /> WhatsApp me
                 </a>
               </div>
@@ -119,7 +115,7 @@ export default function HomePage({ content, view = "home", articleId }: { conten
                 <img src={img(profile.photo, 800)} alt={`Portrait of ${profile.name}`} fetchPriority="high" />
                 <div className="portrait-caption">
                   <b>{profile.name}</b>
-                  <span>Founder, Dynatech labs</span>
+                  <span>Founder, Dynatech Labs</span>
                 </div>
               </div>
               <div className="hero-mark">
@@ -167,86 +163,22 @@ export default function HomePage({ content, view = "home", articleId }: { conten
           </div>
         </section>}
         {technologies.length>0 && <section className="section home-tools" aria-label="Tools and technologies"><div className="container reveal"><span className="eyebrow">My toolkit</span><h2 className="section-title">Tools &amp; <span className="thin">technologies</span></h2><div className="technology-grid">{technologies.map((t,i)=><span className="technology-tile" key={i}><TechnologyLogo name={t}/>{t}</span>)}</div></div></section>}
-        <section className="section"><div className="container"><span className="eyebrow">Research &amp; insights</span><h2 className="section-title">Notes from the lab.</h2><p>Explore my original security research, software engineering and creative practice.</p><a className="btn btn-ghost" href="/insights">Read insights <ArrowRight/></a></div></section>
+        <section className="section"><div className="container"><span className="eyebrow">Research &amp; insights</span><h2 className="section-title">Notes from the lab.</h2><p>Explore my original security research, software engineering and creative practice.</p><Link className="btn btn-ghost" href="/insights">Read insights <ArrowRight/></Link></div></section>
         <section className="section home-collaboration"><div className="container"><div className={"collaboration-panel reveal"+(artwork.contact?" has-art":"")}>
           {artwork.contact && <img className="collaboration-art" src={img(artwork.contact,1000)} alt="" loading="lazy"/>}
           <div className="collaboration-copy"><span className="eyebrow">Work with me</span><h2>{profile.collaborationTitle || "Let's build something great."}</h2><p>{profile.collaborationText || "Open to remote roles, freelance projects and global collaborations."}</p><div className="hero-actions"><a className="btn btn-primary" href="/contact">Let&apos;s talk <ArrowRight/></a><a className="btn btn-ghost" href={wa} target="_blank" rel="noopener noreferrer"><WhatsApp/> WhatsApp</a></div></div>
         </div></div></section>
         </>}
-        {view === "insights" && <InsightsContent articles={content.insights} articleId={articleId} author={profile.name}/>}
+        {view === "insights" && (
+          <section className="section insights-section">
+            <div className="container">
+              {article ? <InsightArticle article={article} /> : <InsightsContent articles={content.insights} />}
+            </div>
+          </section>
+        )}
         {view === "cybersecurity" && <CybersecurityContent content={content} />}
-        {view === "projects" && <>
-        {/* ---------------- WEB WORK ---------------- */}
-        <section className="section" id="work">
-          <div className="container">
-            <div className="section-head reveal">
-              <div>
-                <span className="eyebrow">Selected work</span>
-                <h2 className="section-title">
-                  Software <span className="thin">projects</span>
-                </h2>
-              </div>
-              <p className="section-lead">
-                Independent software projects, security-focused development and responsive client websites.
-              </p>
-            </div>
-
-            <div className="projects">
-              {projects.map((p, i) => (
-                <article className="project reveal" id={"project-"+p.id} key={p.id}>
-                  <div className="project-media">
-                    <a className="browser" href={p.url} target="_blank" rel="noopener noreferrer" style={{ display: "block" }}>
-                      <div className="browser-bar">
-                        <i />
-                        <i />
-                        <i />
-                        <span className="browser-url">{hostOf(p.url)}</span>
-                      </div>
-                      {p.images[0] ? <img src={img(p.images[0], 1400)} alt={`${p.title} — project screenshot`} loading="lazy" /> : <div style={{ minHeight: 220, display: "grid", placeItems: "center", padding: 24, textAlign: "center" }}><div><LogoMark size={64} /><h3>{p.title}</h3><p>{p.category}</p></div></div>}
-                    </a>
-                    {p.images.length > 1 && (
-                      <Gallery
-                        layout="thumbs"
-                        items={p.images.slice(1).map((src, k) => ({
-                          src: img(src, 500),
-                          full: img(src, 1800),
-                          title: `${p.title} — screen ${k + 2}`,
-                        }))}
-                      />
-                    )}
-                  </div>
-                  <div>
-                    <span className="project-index">{String(i + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}</span>
-                    <h3>{p.title}</h3>
-                    <div className="project-category">{p.category}</div>
-                    <p className="project-summary">{p.summary}</p>
-                    {p.features.length > 0 && (
-                      <ul className="feature-list">
-                        {p.features.map((f) => (
-                          <li key={f}>{f}</li>
-                        ))}
-                      </ul>
-                    )}
-                    {p.stack.length > 0 && (
-                      <div className="chips">
-                        {p.stack.map((s) => (
-                          <span className="chip" key={s}>
-                            {s}
-                          </span>
-                        ))}
-                      </div>
-                    )}
-                    <a className="btn btn-ghost project-link" href={p.url} target="_blank" rel="noopener noreferrer">
-                      {hostOf(p.url) === "github.com" ? "View repository" : "Visit live site"} <ArrowUpRight />
-                    </a>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        </>}
+        {view === "projects" && <ProjectPortfolio projects={projects} />}
+        {view === "hire-me" && <HireMeContent content={content} />}
         {view === "creative" && <>
         {/* ---------------- DESIGN ---------------- */}
         <section className="section section-alt" id="design">
@@ -345,21 +277,21 @@ export default function HomePage({ content, view = "home", articleId }: { conten
               </div>}
             </div>
             <div className="about-story">
-              <div className="reveal"><span className="eyebrow">About Dynatech labs</span>
+              <div className="reveal"><span className="eyebrow">About Dynatech Labs</span>
               <h1 className="section-title" style={{ marginBottom: 20 }}>
                 Meet Nathaniel Daniel
               </h1>
               <p className="about-role">{profile.role}</p>
               <div className="about-bio">
                 <p>
-                  Dynatech labs is operated by {businessName}, a Nigerian sole proprietorship registered with the
+                  {businessName} is a Nigerian sole proprietorship registered with the
                   Corporate Affairs Commission (CAC). We build websites, web applications and admin dashboards, develop AI
                   solutions, and provide cybersecurity services focused on application security. Our graphic
                   design and digital services include brand identity, UI/UX design, and graphics for print
                   and social media.
                 </p>
                 {profile.bio.map((para, i) => (
-                  <p key={i}>{para.replace(/\bDynatech labs\b/gi, brandName)}</p>
+                  <p key={i}>{para.replace(/\bDynatech Labs\b/gi, brandName)}</p>
                 ))}
               </div>
 
@@ -419,7 +351,7 @@ export default function HomePage({ content, view = "home", articleId }: { conten
                   Let&apos;s build <span>something.</span>
                 </h2>
                 <p className="contact-lead">
-                  Looking for a software developer, a web application or a creative partner? I welcome project enquiries, career opportunities and collaboration. WhatsApp is the fastest way to reach me.
+                  Tell me about your website, web application, or application security project. I also welcome freelance contracts, agency collaborations, and employment enquiries.
                 </p>
                 <div className="contact-methods">
                   <a className="contact-method" href={wa} target="_blank" rel="noopener noreferrer">
@@ -470,11 +402,11 @@ export default function HomePage({ content, view = "home", articleId }: { conten
               ))}
             </div>
           </div>
-          <div className="footer-directory"><div><b>Build. Secure. Design.</b><p>Software engineering, cybersecurity and visual creativity.</p></div><nav aria-label="Footer navigation">{[["Home","/"],["Projects","/projects"],["Cybersecurity","/cybersecurity"],["Services","/services"],["Creative","/creative"],["About","/about"],["Contact","/contact"],["Insights","/insights"],["Official links","/links"]].map(([label,href])=><a key={href} href={href}>{label}</a>)}</nav><div><BusinessContact profile={profile} /><span>Working worldwide</span></div></div>
+          <div className="footer-directory"><div><b>Build. Secure. Design.</b><p>Software engineering, cybersecurity and visual creativity.</p></div><nav aria-label="Footer navigation">{[["Home","/"],["Projects","/projects"],["Cybersecurity","/cybersecurity"],["Services","/services"],["Creative","/creative"],["About","/about"],["Contact","/contact"],["Hire Me","/hire-me"],["Insights","/insights"],["Official links","/links"]].map(([label,href])=><a key={href} href={href}>{label}</a>)}</nav><div><BusinessContact profile={profile} /><span>Working worldwide</span></div></div>
           <LegalLinks />
           <div className="footer-bottom">
             <span>
-              © {year} Dynatech labs · {profile.name} · <a href="/links">Official profile links</a>
+              © {year} Dynatech Labs · {profile.name} · <a href="/links">Official profile links</a>
             </span>
             <span>
               Designed &amp; built in {profile.location} · <AdminLauncher />
