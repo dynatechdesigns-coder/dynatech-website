@@ -1106,20 +1106,23 @@ h4 {
 .services {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
+  gap: 20px;
 }
 .service {
   position: relative;
-  padding: 32px 28px;
+  display: flex;
+  flex-direction: column;
+  padding: 28px 24px 22px;
   border-radius: var(--radius);
   border: 1px solid var(--line);
-  background: linear-gradient(180deg, var(--surface), rgba(12, 18, 34, 0.4));
+  background: var(--surface);
   overflow: hidden;
-  transition: border-color 0.3s ease, transform 0.3s ease;
+  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
 }
 .service:hover {
-  border-color: rgba(47, 123, 255, 0.45);
-  transform: translateY(-4px);
+  border-color: rgba(47, 123, 255, 0.32);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px -18px rgba(47, 123, 255, 0.35);
 }
 .service::before {
   content: "";
@@ -1128,47 +1131,142 @@ h4 {
   height: 2px;
   background: linear-gradient(90deg, transparent, var(--accent), transparent);
   opacity: 0;
-  transition: opacity 0.3s;
+  transition: opacity 0.25s;
 }
 .service:hover::before {
   opacity: 1;
 }
-.service-num {
-  font-family: var(--font-display);
-  font-size: 48px;
-  font-weight: 800;
-  line-height: 1;
-  color: transparent;
-  -webkit-text-stroke: 1px var(--line-strong);
+.service-icon {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  border: 1px solid var(--line-strong);
+  background: rgba(47, 123, 255, 0.08);
+  color: var(--accent-2);
+}
+.service-icon svg {
+  width: 22px;
+  height: 22px;
 }
 .service h3 {
-  font-size: 23px;
-  margin-top: 22px;
+  font-size: 19px;
+  line-height: 1.2;
+  margin-top: 18px;
+  letter-spacing: -0.01em;
 }
-.service p {
+.service-desc {
   color: var(--muted);
   margin: 10px 0 0;
+  font-size: 14px;
+  line-height: 1.6;
 }
 .service ul {
   list-style: none;
   padding: 0;
-  margin: 20px 0 0;
+  margin: 18px 0 0;
   display: grid;
   gap: 8px;
-  font-size: 15px;
+  font-size: 14px;
 }
 .service li {
   display: flex;
   gap: 10px;
-  align-items: center;
+  align-items: flex-start;
+  color: var(--text);
 }
 .service li::before {
-  content: "→";
-  color: var(--accent-2);
+  content: "—";
+  color: var(--dim);
+  flex: none;
+  margin-top: 1px;
 }
-@media (max-width: 900px) {
+.service-pricing {
+  margin-top: 20px;
+  padding: 16px 14px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.02);
+}
+.service-pricing-label {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dim);
+  font-weight: 600;
+}
+.service-price-main {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  align-items: baseline;
+  margin-top: 8px;
+}
+.service-price-ngn {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 22px;
+  color: var(--text);
+  letter-spacing: -0.02em;
+}
+.service-price-usd {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--muted);
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.02);
+}
+.service-price-unit {
+  font-size: 11px;
+  color: var(--dim);
+  letter-spacing: 0.04em;
+}
+.service-pricing-note {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.service-cta {
+  margin-top: 16px;
+  width: 100%;
+  height: 44px;
+  border-radius: 999px;
+  font-size: 14px;
+}
+.pricing-disclaimer {
+  margin-top: 28px;
+  padding: 16px 20px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: rgba(47, 123, 255, 0.04);
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.65;
+}
+.pricing-disclaimer a {
+  color: var(--accent-2);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+@media (max-width: 1100px) {
+  .services {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 640px) {
   .services {
     grid-template-columns: 1fr;
+  }
+  .service {
+    padding: 24px 20px 20px;
+  }
+  .service-price-ngn {
+    font-size: 20px;
   }
 }
 

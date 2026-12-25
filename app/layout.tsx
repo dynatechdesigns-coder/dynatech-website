@@ -17,7 +17,7 @@ const body = Inter({
 const siteUrl = "https://dynatechlabs.dev";
 
 const description =
-  "Official portfolio of Nathaniel Daniel (Daniel Nathaniel Ayomide), founder of Dynatech Labs, full-stack software developer, AI and application security builder, and multidisciplinary designer based in Nigeria.";
+  "Official portfolio of Nathaniel Daniel (Daniel Nathaniel Ayomide), founder of Dynatech Labs — software engineer building secure web applications with a focus on application security and AI security, based in Abuja, Nigeria.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     "Daniel Nathaniel Ayomide",
     "Dynatech Labs",
     "Dynatech Guardian",
-    "DynaTech Threat Modeler",
+    "Dynatech Threat Modeler",
     "Dynatech JobPilot",
     "DealRadar",
     "Full Stack Developer",
@@ -96,6 +96,15 @@ export const metadata: Metadata = {
     title: "Daniel Nathaniel Ayomide | Dynatech Labs",
     description,
     images: ["/brand/og.png"],
+  },
+
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/favicon-96x96.png", sizes: "96x96", type: "image/png" },
+      { url: "/icon.svg", type: "image/svg+xml" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
 };
 

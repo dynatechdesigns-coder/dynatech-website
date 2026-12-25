@@ -191,23 +191,26 @@ export const seed: SiteContent = {
   ],
 
   services: [
-    {"title":"Software & Web Development","text":"Responsive, user-focused websites and web applications tailored to client needs.","items":["Business websites","Web applications & dashboards","REST API integration","Database integration & deployment"]},
-    {"title":"Security-Focused Development","text":"Secure coding and application security considerations throughout development.","items":["Security-aware application design","Threat modelling workflows","Vulnerability assessment fundamentals","Debugging & testing"]},
-    {"title":"UI/UX & Product Design","text":"Thoughtful interfaces that make digital products easier to use.","items":["Interface design","Product design","Responsive layouts","Figma prototypes"]},
+    {"title":"Software & Web Development","text":"Responsive, user-focused websites and web applications tailored to client needs.","items":["Business websites","Web applications & dashboards","REST API integration","Database integration & deployment"], pricing: { fromNGN: 280000, fromUSD: 350, unit: "per project", note: "Starting price — final quote depends on scope, complexity and deliverables." }},
+    {"title":"Security-Focused Development","text":"Secure coding and application security considerations throughout development.","items":["Security-aware application design","Threat modelling workflows","Vulnerability assessment fundamentals","Debugging & testing"], pricing: { fromNGN: 150000, fromUSD: 180, unit: "per review", note: "Starting price — custom quotation after scope review." }},
+    {"title":"UI/UX & Product Design","text":"Thoughtful interfaces that make digital products easier to use.","items":["Interface design","Product design","Responsive layouts","Figma prototypes"], pricing: { fromNGN: 180000, fromUSD: 220, unit: "per project", note: "Starting price — final quote depends on screens and research." }},
     {
       title: "Brand & Graphic Design",
       text: "Visuals that make people stop scrolling and remember your name.",
       items: ["Logos & brand identity", "Flyers, posters & billboards", "Social media designs", "Print-ready files"],
+      pricing: { fromNGN: 70000, fromUSD: 85, unit: "per package", note: "Starting price — final quote depends on deliverables." },
     },
     {
       title: "Website Maintenance & Support",
       text: "Practical support for existing websites and their content workflows.",
       items: ["Business & church websites", "Booking and contact forms", "Admin dashboards", "Hosting & launch"],
+      pricing: { fromNGN: 40000, fromUSD: 50, unit: "per month", note: "Starting price — custom plan after site review." },
     },
     {
       title: "Photography & Media",
       text: "Events and portraits, edited to look their best.",
       items: ["Event coverage", "Portraits", "Photo editing & retouching", "Content for social media"],
+      pricing: { fromNGN: 100000, fromUSD: 125, unit: "per event", note: "Starting price — final quote depends on coverage and editing." },
     },
   ],
 };

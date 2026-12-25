@@ -53,7 +53,18 @@ export async function getContent(): Promise<SiteContent> {
     if (/linkedin\.com\/in\/(nathaniel-daniel-652307381|dynatechlabs5552)\/?$/i.test(profile.socials?.linkedin ?? "")) {
       profile.socials = { ...profile.socials, linkedin: seed.profile.socials.linkedin };
     }
-    const savedServices = doc.services ?? seed.services;
+    const mergedServices = (() => {
+      const byTitle = new Map(seed.services.map(s => [s.title, s]));
+      const source = doc.services ?? seed.services;
+      return source.map(s => {
+        const defaults = byTitle.get(s.title);
+        if (!defaults?.pricing) return s;
+        // Preserve custom text/items/unit/note, but fill missing pricing fields from approved defaults
+        if (s.pricing?.fromNGN != null && s.pricing?.fromUSD != null) return s;
+        return { ...s, pricing: { ...defaults.pricing, ...s.pricing } };
+      });
+    })();
+    const savedServices = mergedServices;
     const preferredServices = seed.services.slice(0, 3).map(s => savedServices.find(q => q.title === s.title) ?? s);
     // Normalize the former X handle in saved content without changing other profile fields.
     if (/^https?:\/\/(?:www\.)?(?:x\.com|twitter\.com)\/dynatechdesign\/?$/i.test(profile.socials?.x ?? "")) {

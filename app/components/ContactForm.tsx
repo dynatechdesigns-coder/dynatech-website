@@ -1,14 +1,34 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { enquiryTypes } from "@/lib/contact";
 import { legalPages } from "@/lib/site";
 import { ArrowRight } from "./Icons";
+
+const serviceToEnquiry: Record<string, string> = {
+  "Software & Web Development": "Custom web application or dashboard",
+  "Security-Focused Development": "Application security enquiry",
+  "UI/UX & Product Design": "UI/UX and graphic design",
+  "Brand & Graphic Design": "UI/UX and graphic design",
+  "Website Maintenance & Support": "Website maintenance",
+  "Photography & Media": "UI/UX and graphic design",
+};
 
 type Status = { kind: "idle" | "sending" | "ok" | "err"; text?: string };
 
 export default function ContactForm({ whatsapp }: { whatsapp: string }) {
   const [status, setStatus] = useState<Status>({ kind: "idle" });
+  const [selectedType, setSelectedType] = useState("");
+  const [messageValue, setMessageValue] = useState("");
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const serviceParam = params.get("service");
+    if (serviceParam && serviceToEnquiry[serviceParam]) {
+      setSelectedType(serviceToEnquiry[serviceParam]);
+      setMessageValue((prev) => prev || `I'm interested in ${serviceParam}. `);
+    }
+  }, []);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -42,14 +62,14 @@ export default function ContactForm({ whatsapp }: { whatsapp: string }) {
       </div>
       <div className="field">
         <label htmlFor="c-type">What do you need?</label>
-        <select className="select" id="c-type" name="type" defaultValue="" required>
+        <select className="select" id="c-type" name="type" value={selectedType} onChange={(e) => setSelectedType(e.target.value)} required>
           <option value="" disabled>Select an enquiry type</option>
           {enquiryTypes.map(type => <option key={type}>{type}</option>)}
         </select>
       </div>
       <div className="field">
         <label htmlFor="c-msg">Tell me how I can help</label>
-        <textarea className="textarea" id="c-msg" name="message" required maxLength={2000} />
+        <textarea className="textarea" id="c-msg" name="message" required maxLength={2000} value={messageValue} onChange={(e) => setMessageValue(e.target.value)} />
       </div>
       {/* Honeypot: real people never see or fill this */}
       <div className="hp" aria-hidden="true">

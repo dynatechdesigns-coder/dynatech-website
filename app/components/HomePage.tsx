@@ -16,7 +16,7 @@ import Reveal from "./Reveal";
 import AdminLauncher from "./AdminLauncher";
 import BusinessContact from "./BusinessContact";
 import LegalLinks from "./LegalLinks";
-import { ArrowRight, ArrowUpRight, GitHub, Instagram, LinkedIn, Mail, Phone, WhatsApp, XLogo } from "./Icons";
+import { ArrowRight, ArrowUpRight, GitHub, IconCamera, IconCode, IconLayout, IconPalette, IconShield, IconWrench, Instagram, LinkedIn, Mail, Phone, WhatsApp, XLogo } from "./Icons";
 
 const MARQUEE = ["Software engineering", "AI security", "Application security", "Web applications", "UI/UX design", "Brand identity"];
 
@@ -248,18 +248,46 @@ export default function HomePage({ content, view = "home", article, portfolio }:
               <p className="section-lead">Software development, security-aware engineering and creative design for real-world needs.</p>
             </div>
             <div className="services">
-              {services.map((s, i) => (
+              {services.map((s, i) => {
+                const icons = [IconCode, IconShield, IconLayout, IconPalette, IconWrench, IconCamera] as const;
+                const Icon = icons[i % icons.length];
+                const quoteHref = `/contact?service=${encodeURIComponent(s.title)}`;
+                return (
                 <div className="service reveal" key={s.title}>
-                  <div className="service-num">{String(i + 1).padStart(2, "0")}</div>
+                  <div className="service-icon" aria-hidden="true"><Icon /></div>
                   <h3>{s.title}</h3>
-                  <p>{s.text}</p>
+                  <p className="service-desc">{s.text}</p>
                   <ul>
                     {s.items.map((it) => (
                       <li key={it}>{it}</li>
                     ))}
                   </ul>
+                  <div style={{ flex: 1 }} />
+                  {s.pricing && (s.pricing.fromNGN || s.pricing.fromUSD) && (
+                    <div className="service-pricing">
+                      <div className="service-pricing-label">Starting from</div>
+                      <div className="service-price-main">
+                        {s.pricing.fromNGN ? (
+                          <span className="service-price-ngn">
+                            {new Intl.NumberFormat("en-NG", { style: "currency", currency: "NGN", maximumFractionDigits: 0 }).format(s.pricing.fromNGN)}
+                            {s.pricing.unit ? <span className="service-price-unit"> {s.pricing.unit}</span> : null}
+                          </span>
+                        ) : null}
+                        {s.pricing.fromUSD ? <span className="service-price-usd">{new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(s.pricing.fromUSD)}</span> : null}
+                      </div>
+                      {s.pricing.note && <p className="service-pricing-note">{s.pricing.note}</p>}
+                    </div>
+                  )}
+                  {s.pricing && !s.pricing.fromNGN && !s.pricing.fromUSD && s.pricing.note && (
+                    <p className="service-pricing-note">{s.pricing.note}</p>
+                  )}
+                  <Link className="btn btn-ghost service-cta" href={quoteHref}>Request a Quote <ArrowRight /></Link>
                 </div>
-              ))}
+                );
+              })}
+            </div>
+            <div className="pricing-disclaimer reveal">
+              <p>Final quotations depend on scope, complexity and deliverables. No payment is taken on this site; invoices reference the agreed quote. See <a href="/terms-and-conditions">Terms and Conditions</a> and <a href="/refund-policy">Refund Policy</a> for payment and refund details.</p>
             </div>
           </div>
         </section>

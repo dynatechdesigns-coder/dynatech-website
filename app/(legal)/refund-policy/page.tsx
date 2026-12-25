@@ -57,15 +57,40 @@ export default function RefundPolicyPage() {
       <section>
         <h2>How to request a refund</h2>
         <p>
-          Email the address below with your name, project or invoice reference, payment date, amount,
-          transaction reference and reason for the request. You can attach a receipt with any sensitive details
-          removed. Keep your PIN, passwords, full card number and security code private.
+          Email <a href="mailto:hello@dynatechlabs.dev">hello@dynatechlabs.dev</a> with your name, project or
+          invoice reference, payment date, amount, transaction reference and reason for the request. You can
+          attach a receipt with any sensitive details removed. Keep your PIN, passwords, full card number and
+          CVV private.
         </p>
         <p>
-          If a refund is due, we will confirm the amount, how it will be returned and the expected timing.
-          Applicable legal time limits apply. After processing, the time it takes for funds to appear may
-          depend on the payment method, provider or bank. See the dispute section of our
-          {" "}<a href={terms.href}>{terms.title}</a> if the issue remains unresolved.
+          We acknowledge refund requests within <strong>two business days</strong> and, where a refund is
+          approved, we initiate it within <strong>five business days</strong> of that decision. Refunds are
+          returned through the original payment method wherever possible (for example, reversal to the same
+          bank account or card, or via the same payment provider). Where that is not possible we agree a
+          suitable alternative with you.
+        </p>
+        <p>
+          After initiation, the time for funds to appear depends on the payment provider and the receiving
+          bank — card reversals and interbank transfers can take additional business days to settle after the
+          provider has processed the refund. We confirm the amount, method and expected provider timing when
+          we notify you that the refund has been initiated.
+        </p>
+        <p>
+          Applicable legal time limits apply and your statutory consumer rights are preserved. See the dispute
+          section of our <a href={terms.href}>{terms.title}</a> if the issue remains unresolved.
+        </p>
+      </section>
+      <section>
+        <h2>What we confirm when a refund is processed</h2>
+        <ul>
+          <li>The refund amount and the transaction or invoice it relates to.</li>
+          <li>The refund method (original payment channel wherever possible) and reference.</li>
+          <li>The date the refund was initiated and the expected provider or bank processing window.</li>
+          <li>Any statutory rights that apply alongside this policy.</li>
+        </ul>
+        <p className="muted">
+          Timings are measured in business days (Monday to Friday, excluding Nigerian public holidays) from
+          receipt of a complete request or from the approval decision, as stated above.
         </p>
       </section>
     </>

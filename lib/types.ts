@@ -59,10 +59,22 @@ export type Photo = {
   image: string;
 };
 
+export type ServicePricing = {
+  /** Indicative starting price in NGN (e.g. 250000). Leave undefined for custom quote. */
+  fromNGN?: number;
+  /** Indicative starting price in USD. Leave undefined for custom quote or NGN-only pricing. */
+  fromUSD?: number;
+  /** Short unit/clarifier shown beside the price, e.g. "per project" or "per month". */
+  unit?: string;
+  /** Optional note shown under the price, e.g. "Custom quotation after scope review". */
+  note?: string;
+};
+
 export type Service = {
   title: string;
   text: string;
   items: string[];
+  pricing?: ServicePricing;
 };
 
 export type Insight = {

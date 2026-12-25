@@ -86,3 +86,45 @@ export const Instagram = (p: P) => (
     <circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" />
   </svg>
 );
+
+// Service icons — handcrafted outline, consistent stroke
+export const IconCode = (p: P) => (
+  <svg {...base} {...p}>
+    <rect x="3" y="4" width="18" height="14" rx="2.5" />
+    <path d="M8 9 5 12l3 3M16 9l3 3-3 3M10 16l4-8" />
+  </svg>
+);
+export const IconShield = (p: P) => (
+  <svg {...base} {...p}>
+    <path d="M12 3 5.5 7v5.5c0 3.5 2.2 6.5 6.5 7.5 4.3-1 6.5-4 6.5-7.5V7L12 3Z" />
+    <path d="M9.5 12 11 13.5l3.5-4" />
+  </svg>
+);
+export const IconLayout = (p: P) => (
+  <svg {...base} {...p}>
+    <rect x="3" y="3" width="18" height="18" rx="2.5" />
+    <path d="M3 9h18M9 21V9M14 12h5" />
+  </svg>
+);
+export const IconPalette = (p: P) => (
+  <svg {...base} {...p}>
+    <circle cx="13.5" cy="7.5" r="6.5" />
+    <path d="M3.5 16.5A6.5 6.5 0 0 0 11 21a3.5 3.5 0 0 0 3.5-3.5" />
+    <circle cx="13.5" cy="6" r="1" fill="currentColor" stroke="none" />
+    <circle cx="16" cy="8.5" r="1" fill="currentColor" stroke="none" />
+    <circle cx="15" cy="11" r="1" fill="currentColor" stroke="none" />
+  </svg>
+);
+export const IconWrench = (p: P) => (
+  <svg {...base} {...p}>
+    <path d="M14.5 6.5 18 3l2 2-3.5 3.5a5.5 5.5 0 0 1-7.8 7.8L5 20l-2-2 3.7-3.7a5.5 5.5 0 0 1 7.8-7.8Z" />
+    <circle cx="17" cy="7" r="1.5" fill="currentColor" stroke="none" />
+  </svg>
+);
+export const IconCamera = (p: P) => (
+  <svg {...base} {...p}>
+    <rect x="3" y="7" width="18" height="12" rx="2.5" />
+    <path d="M9 7 10.5 4h3L15 7" />
+    <circle cx="12" cy="13" r="3.2" />
+  </svg>
+);

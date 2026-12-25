@@ -38,11 +38,21 @@ export default async function TermsPage() {
           changes to fees and dates in writing before the additional work begins.
         </p>
         <p>
-          Payment options include bank transfer and payment links through Paystack and Moniepoint where we issue
-          them for your project. Eligible cards can be used on the provider&apos;s hosted payment page when that
-          option is offered. Use the payment details in the agreed quote or invoice and keep the receipt or
-          transaction reference. This website has no built-in checkout. Enter card details only on the provider&apos;s
-          hosted payment page.
+          Payment options include bank transfer and hosted payment links issued through licensed payment providers
+          (such as Paystack or Moniepoint) where we issue them for your project. International card payments are
+          only available where the applicable provider and our account support them and we offer that option in the
+          quote — we do not claim Flutterwave international payments are already enabled. Eligible cards can be used
+          on the provider&apos;s hosted payment page when that option is offered. Use the payment details in the
+          agreed quote or invoice and keep the receipt or transaction reference. This website has no built-in
+          checkout and no card collection fields. Enter card details only on the provider&apos;s hosted payment page.
+        </p>
+        <p>
+          <strong>Card data handling.</strong> Dynatech Labs does not collect, store or process full card numbers,
+          PINs or CVVs. Where a card payment is offered, card information is entered and processed directly by the
+          licensed payment provider through its hosted payment page under the provider&apos;s own terms and privacy
+          notice. Dynatech Labs receives only the transaction information necessary to verify the payment and
+          reconcile it against the invoice — typically payer name (as returned by the provider), payment date,
+          amount, status/currency, reference and provider confirmation — and not the card details themselves.
         </p>
       </section>
 

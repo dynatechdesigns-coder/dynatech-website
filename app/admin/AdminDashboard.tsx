@@ -321,7 +321,7 @@ export default function AdminDashboard({ onClose, onLoggedOut }: EmbedProps = {}
         {tab === "services" && (
           <ListEditor<Service & { id?: string }>
             title="Services"
-            hint="What people can hire you for."
+            hint="What people can hire you for. Starting prices are shown on the Services page — final quotes depend on scope, complexity and deliverables."
             items={content.services}
             onChange={(v) => update("services", v)}
             blank={() => ({ title: "New service", text: "", items: [] })}
@@ -330,6 +330,18 @@ export default function AdminDashboard({ onClose, onLoggedOut }: EmbedProps = {}
                 <Text label="Title" value={s.title} onChange={(v) => set({ ...s, title: v })} />
                 <Text label="Short description" value={s.text} onChange={(v) => set({ ...s, text: v })} />
                 <Lines label="What's included (one per line)" value={s.items} onChange={(v) => set({ ...s, items: v })} />
+                <div className="a-card" style={{ marginTop: 12 }}>
+                  <h4>Starting price (editable)</h4>
+                  <p className="muted">Leave blank for “Custom quote”. Final quotations are agreed in writing after scope review.</p>
+                  <Row>
+                    <Text label="From (NGN)" value={s.pricing?.fromNGN != null ? String(s.pricing.fromNGN) : ""} onChange={v => set({ ...s, pricing: { ...s.pricing, fromNGN: v.trim() ? Number(v.replace(/[^0-9]/g,"")) || undefined : undefined, fromUSD: s.pricing?.fromUSD, unit: s.pricing?.unit, note: s.pricing?.note } })} placeholder="e.g. 280000" />
+                    <Text label="From (USD)" value={s.pricing?.fromUSD != null ? String(s.pricing.fromUSD) : ""} onChange={v => set({ ...s, pricing: { ...s.pricing, fromNGN: s.pricing?.fromNGN, fromUSD: v.trim() ? Number(v.replace(/[^0-9.]/g,"")) || undefined : undefined, unit: s.pricing?.unit, note: s.pricing?.note } })} placeholder="e.g. 350" />
+                  </Row>
+                  <Row>
+                    <Text label="Unit" value={s.pricing?.unit ?? ""} onChange={v => set({ ...s, pricing: { ...s.pricing, unit: v || undefined } })} placeholder="per project, per month…" />
+                    <Text label="Note" value={s.pricing?.note ?? ""} onChange={v => set({ ...s, pricing: { ...s.pricing, note: v || undefined } })} placeholder="Custom quotation after scope review" />
+                  </Row>
+                </div>
               </>
             )}
           />
