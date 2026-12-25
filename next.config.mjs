@@ -9,6 +9,7 @@ const securityHeaders = [
 
 const nextConfig = {
   poweredByHeader: false,
+  outputFileTracingRoot: import.meta.dirname,
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },

@@ -1,10 +1,12 @@
+import Link from "next/link";
 import type { Metadata } from "next";
+import { businessEmail, guardianLinks } from "@/lib/site";
 import styles from "./links.module.css";
 import Nav from "../components/Nav";
 import LegalLinks from "../components/LegalLinks";
 
 const url = "https://dynatechlabs.dev/links";
-const description = "Official links for Nathaniel Daniel, founder of Dynatech labs and full-stack developer focused on AI and application security.";
+const description = "Official links for Nathaniel Daniel, founder of Dynatech Labs and full-stack developer focused on AI and application security.";
 
 export const metadata: Metadata = {
   title: "Nathaniel Daniel — Official Links",
@@ -21,18 +23,19 @@ const groups = [
     { label: "GitHub", detail: "Code & open-source projects", href: "https://github.com/dynatechdesigns-coder", mark: "GH" },
     { label: "Behance", detail: "Graphic design & UI/UX portfolio", href: "https://www.behance.net/nathanieldaniel3", mark: "Bē" },
     { label: "Devpost", detail: "Hackathons & project showcases", href: "https://devpost.com/dynatech-labs", mark: "DP" },
-    { label: "Dynatech labs", detail: "Company LinkedIn", href: "https://www.linkedin.com/company/dynatechlabs/", mark: "DL" },
-    { label: "YouTube", detail: "Dynatech labs project demonstrations & tutorials", href: "https://www.youtube.com/@dynatechlab", mark: "YT" },
+    { label: "Dynatech Labs", detail: "Company LinkedIn", href: "https://www.linkedin.com/company/dynatechlabs/", mark: "DL" },
+    { label: "YouTube", detail: "Dynatech Labs project demonstrations & tutorials", href: "https://www.youtube.com/@dynatechlab", mark: "YT" },
     { label: "X / Twitter", detail: "@dynatechlab", href: "https://x.com/dynatechlab", mark: "X" },
   ] },
   { title: "Featured projects", links: [
-    { label: "Dynatech Guardian", detail: "Open the security platform", href: "https://dynatechguardian.vercel.app/", mark: "DG" },
-    { label: "Guardian on GitHub", detail: "Source code & CLI releases", href: "https://github.com/dynatechdesigns-coder/dynatech-guardian", mark: "GH" },
+    { label: "Dynatech Guardian", detail: "Open the security scanning web app", href: guardianLinks.website, mark: "DG" },
+    { label: "Guardian on GitHub", detail: "Source code and documentation", href: guardianLinks.repository, mark: "GH" },
+    { label: "Guardian CLI on npm", detail: "Offline security scanning and baseline verification", href: guardianLinks.cli, mark: "CLI" },
     { label: "DealRadar", detail: "AI offer discovery", href: "https://github.com/dynatechdesigns-coder/dealradar", mark: "DR" },
-    { label: "DynaTech Social Assistant", detail: "Content & publishing automation", href: "https://social-assistant-git-main-dynatech-labs.vercel.app/", mark: "DS" },
+    { label: "Dynatech Social Assistant", detail: "Content & publishing automation", href: "https://social-assistant-git-main-dynatech-labs.vercel.app/", mark: "DS" },
   ] },
   { title: "Get in touch", links: [
-    { label: "Email me", detail: "Work, research & collaboration", href: "mailto:dynatechdesigns@gmail.com", mark: "@" },
+    { label: "Email me", detail: "Work, research & collaboration", href: `mailto:${businessEmail}`, mark: "@" },
   ] },
 ];
 
@@ -51,10 +54,10 @@ export default function LinksPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
       <div className={styles.shell}>
         <header className={styles.header}>
-          <a href="/" className={styles.brand}>Dynatech <span>labs</span></a>
+          <Link href="/" className={styles.brand}>Dynatech <span>Labs</span></Link>
           <img className={styles.avatar} src="/brand/daniel.webp" alt="Nathaniel Daniel" width={108} height={108} />
           <h1>Nathaniel Daniel</h1>
-          <p className={styles.fullName}>Daniel Nathaniel Ayomide · Founder, Dynatech labs</p>
+          <p className={styles.fullName}>Daniel Nathaniel Ayomide · Founder, Dynatech Labs</p>
           <p className={styles.bio}>Full-stack software developer focused on AI &amp; application security. Building secure, intelligent software.</p>
           <p className={styles.location}>Abuja, Nigeria</p>
         </header>
@@ -75,7 +78,7 @@ export default function LinksPage() {
           </section>
         ))}
         <footer className={styles.footer}>
-          <a href="/">Dynatech labs · Official website</a><br />Design it. Build it. Make it secure.
+          <Link href="/">Dynatech Labs · Official website</Link><br />Design it. Build it. Make it secure.
           <LegalLinks />
         </footer>
       </div>
