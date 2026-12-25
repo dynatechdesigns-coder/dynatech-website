@@ -296,50 +296,78 @@ export default function HomePage({ content, view = "home", article, portfolio }:
         {view === "about" && <>
         {/* ---------------- ABOUT ---------------- */}
         <section className="section about-page" id="about">
-          <div className="container about">
-            <div className={"about-photo about-portrait"+(profile.sectionImages?.about?" about-custom-art":"")}>
-              <img src={img(artwork.about, 1000)} alt={`Portrait of ${profile.name}`} loading="lazy" />
-              {!profile.sectionImages?.about && <div className="about-photo-caption">
-                <b>{brandName}</b>
-                Software · AI · Security
-              </div>}
-            </div>
-            <div className="about-story">
-              <div className="reveal"><span className="eyebrow">About Dynatech Labs</span>
-              <h1 className="section-title" style={{ marginBottom: 20 }}>
-                Meet Nathaniel Daniel
-              </h1>
-              <p className="about-role">{profile.role}</p>
-              <div className="about-bio">
-                <p>
-                  {businessName} is a Nigerian sole proprietorship registered with the
-                  Corporate Affairs Commission (CAC). We build websites, web applications and admin dashboards, develop AI
-                  solutions, and provide cybersecurity services focused on application security. Our graphic
-                  design and digital services include brand identity, UI/UX design, and graphics for print
-                  and social media.
-                </p>
-                {profile.bio.map((para, i) => (
-                  <p key={i}>{para.replace(/\bDynatech Labs\b/gi, brandName)}</p>
-                ))}
+          <div className="container">
+            {/* 1. Founder intro — two-column only for this block */}
+            <div className="about-intro-grid reveal">
+              <div className={"about-photo about-portrait"+(profile.sectionImages?.about?" about-custom-art":"")}>
+                <img src={img(artwork.about, 1000)} alt={`Portrait of ${profile.name}`} loading="lazy" />
+                {!profile.sectionImages?.about && <div className="about-photo-caption">
+                  <b>{brandName}</b>
+                  Software · AI · Security
+                </div>}
               </div>
-
-              </div>
-              <div className="about-jump"><a href="#about-skills">Skills ↓</a><a href="#certifications">Credentials ↓</a><a href="#about-education">Education ↓</a></div>
-              <PublicCvs />
-              <div className="about-block about-panel reveal" id="about-skills">
-                <h4>Skills & expertise</h4>
-                <div className="chips" style={{ marginTop: 0 }}>
-                  {profile.skills.map((s) => (
-                    <span className="chip" key={s}>
-                      {s}
-                    </span>
+              <div className="about-intro-copy">
+                <span className="eyebrow">About the Founder</span>
+                <h1 className="section-title">Meet Nathaniel Daniel</h1>
+                <p className="about-role">{profile.role}</p>
+                <div className="about-bio">
+                  {profile.bio.map((para, i) => (
+                    <p key={i}>{para.replace(/\bDynatech Labs\b/gi, brandName)}</p>
                   ))}
                 </div>
               </div>
+            </div>
 
-              <div className="about-block about-panel reveal">
-                <h4 id="certifications" style={{ scrollMarginTop: 110 }}>Certifications</h4>
-                <ul className="cert-list">
+            {/* 2. About Dynatech Labs — distinct from personal bio */}
+            <section className="about-company reveal" aria-labelledby="about-dynatech-heading">
+              <h2 id="about-dynatech-heading">About Dynatech Labs</h2>
+              <p>
+                {businessName} is a Nigerian sole proprietorship registered with the Corporate Affairs Commission (CAC), founded by {profile.name}. We build websites, web applications and admin dashboards, develop AI solutions, and provide cybersecurity services focused on application security. Our graphic design and digital services include brand identity, UI/UX design, and graphics for print and social media.
+              </p>
+            </section>
+
+            {/* 3. Skills and expertise — grouped, priority to engineering/security */}
+            <section className="about-block reveal" id="about-skills" aria-labelledby="skills-heading">
+              <h2 id="skills-heading" className="about-section-heading">Skills and expertise</h2>
+              <div className="skills-grid">
+                <div className="skill-group">
+                  <h3>Software Engineering</h3>
+                  <div className="chips">
+                    {["Web application development","Frontend & backend workflows","REST APIs","Debugging & testing","SQL","Python automation"].filter(s=>profile.skills.includes(s)).map(s=><span className="chip" key={s}>{s}</span>)}
+                  </div>
+                </div>
+                <div className="skill-group">
+                  <h3>AI &amp; Application Security</h3>
+                  <div className="chips">
+                    {["Secure coding","Application security","AI security (focus area)","Vulnerability assessment","SIEM & IDS fundamentals","Incident response"].filter(s=>profile.skills.includes(s)).map(s=><span className="chip" key={s}>{s}</span>)}
+                  </div>
+                </div>
+                <div className="skill-group">
+                  <h3>Creative Design</h3>
+                  <div className="chips">
+                    {["UI/UX design","Figma","Adobe Photoshop","Adobe Illustrator","Brand identity","Print & digital design"].filter(s=>profile.skills.includes(s)).map(s=><span className="chip" key={s}>{s}</span>)}
+                  </div>
+                </div>
+                <div className="skill-group">
+                  <h3>Development Tools &amp; Technologies</h3>
+                  <div className="chips">
+                    {["MongoDB","Cloudinary","Git / GitHub","Linux"].filter(s=>profile.skills.includes(s)).map(s=><span className="chip" key={s}>{s}</span>)}
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            {/* 4. Professional CVs — full-width */}
+            <section className="about-block about-cvs reveal" aria-labelledby="cvs-heading">
+              <h2 id="cvs-heading" className="about-section-heading">Professional CVs</h2>
+              <PublicCvs />
+            </section>
+
+            {/* 5. Certifications and education — two-column desktop */}
+            <div className="about-credentials-grid">
+              <section className="about-block about-panel reveal" aria-labelledby="certs-heading">
+                <h2 id="certs-heading" className="about-section-heading">Certifications</h2>
+                <ul className="cert-list cert-list--single">
                   {profile.certifications.map((c) => (
                     <li className="cert" key={c.title}>
                       <b>{c.title}</b>
@@ -351,19 +379,19 @@ export default function HomePage({ content, view = "home", article, portfolio }:
                     </li>
                   ))}
                 </ul>
-              </div>
-
-              <div className="about-block about-panel reveal" id="about-education">
-                <h4>Education</h4>
+              </section>
+              <section className="about-block about-panel reveal" id="about-education" aria-labelledby="education-heading">
+                <h2 id="education-heading" className="about-section-heading">Education</h2>
                 <div className="cert">
                   <b>{profile.education.degree}</b>
                   <span>
                     {profile.education.school} · {profile.education.year}
                   </span>
                 </div>
-              </div>
-              <div className="about-panel reveal"><span className="eyebrow">Next steps</span><h3>Explore my work</h3><div className="hero-actions"><Link className="btn btn-ghost" href="/projects">Projects <ArrowUpRight/></Link><a className="btn btn-ghost" href="/cybersecurity">Cybersecurity <ArrowUpRight/></a></div></div>
+              </section>
             </div>
+
+            <div className="about-panel reveal"><span className="eyebrow">Next steps</span><h3>Explore my work</h3><div className="hero-actions"><Link className="btn btn-ghost" href="/projects">Projects <ArrowUpRight/></Link><a className="btn btn-ghost" href="/cybersecurity">Cybersecurity <ArrowUpRight/></a></div></div>
           </div>
         </section>
 

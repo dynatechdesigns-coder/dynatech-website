@@ -7,15 +7,15 @@ export const seed: SiteContent = {
   insights: [],
   profile: {
     name: "Daniel Nathaniel Ayomide",
-    role: "Software Developer | AI Security | Application Security",
+    role: "Software Developer | AI & Application Security | Creative Designer",
     location: "Abuja, Nigeria",
-    headline: "Intelligent software. Security by design.",
+    headline: "Building intelligent solutions. Security by design.",
     intro:
-      "I'm Nathaniel Daniel, an independent software developer and founder of Dynatech Labs. I build React and Next.js websites, dashboards and web applications with security in mind. I'm available for freelance contracts, agency collaborations and software engineering opportunities.",
+      "I'm Nathaniel Daniel, a software developer and founder of Dynatech Labs, focused on software engineering, AI and application security. I build secure web applications, develop intelligent solutions and bring a creative design perspective to the products I work on. I'm open to freelance projects, technical collaborations and professional opportunities.",
     bio: [
-      "I'm Nathaniel Daniel, a software developer and founder of Dynatech Labs, based in Abuja, Nigeria. My focus is building secure web applications and developing my expertise in AI security and application security.",
-      "My hands-on work includes Dynatech Guardian, ProfitPocket and client websites, with experience in REST APIs, database integration, debugging and secure coding. I also bring more than four years of professional experience in branding, digital and print design.",
-      "I hold the Google Cybersecurity Professional Certificate and a B.Sc. in Sociology (Second Class Upper). I combine research, analytical thinking and user-focused design, and I'm open to software development, application security and eligible international remote opportunities."
+      "I'm Nathaniel Daniel, a software developer and founder of Dynatech Labs, based in Abuja, Nigeria. My work focuses on software engineering, AI and application security, with a particular interest in building intelligent, secure and practical digital solutions.",
+      "I bring a creative design background to my technical work, combining functionality, security and visual clarity. Through Dynatech Labs, I work on web applications, developer tools, security-focused projects and digital solutions that address real-world needs.",
+      "I'm continually developing my knowledge of software engineering, artificial intelligence and cybersecurity through research, hands-on projects and professional development."
     ],
     photo: "/brand/daniel.webp",
     email: businessEmail,
