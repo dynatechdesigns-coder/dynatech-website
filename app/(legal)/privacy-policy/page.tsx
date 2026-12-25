@@ -9,7 +9,7 @@ export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: privacy.title,
-  description: "How Dynatech labs uses website and enquiry data, and how to exercise your Nigerian data protection rights.",
+  description: "How Dynatech Labs uses website and enquiry data, and how to exercise your Nigerian data protection rights.",
   alternates: { canonical: privacy.href },
 };
 
@@ -82,14 +82,19 @@ export default async function PrivacyPolicyPage() {
             submissions within an hour. Site operation, security and spam prevention are our legitimate interests.
           </li>
           <li>
-            <strong>Payments.</strong> This site has no checkout or payment fields. When you pay by bank
-            transfer or follow a Paystack or Moniepoint payment link we issue, the bank or payment provider
-            collects and processes payment details under its own privacy notice. {brandName} may receive a payer name, payment
-            date, amount, status or reference from the provider or from a receipt you share. We use those
-            details to verify payments and reconcile invoices under the contract, meet legal recordkeeping
-            obligations where applicable, and resolve payment discrepancies, refunds or disputes. We have a
-            legitimate interest in investigating payment discrepancies. Keep card details and credentials
-            out of the contact form and messages to us.
+            <strong>Payments.</strong> This site has no checkout, no payment form and no card collection fields.
+            When you pay by bank transfer or follow a hosted payment link we issue through a licensed payment
+            provider (such as Paystack or Moniepoint), the bank or provider collects and processes payment details
+            on its hosted payment page under its own terms and privacy notice. International card payments are
+            only available where the applicable provider and our account support them and we offer that option —
+            we do not claim Flutterwave international payments are already enabled. Dynatech Labs does not
+            collect, store or process full card numbers, PINs or CVVs. {brandName} receives only the
+            transaction information necessary to verify the payment and reconcile it against the invoice —
+            typically payer name (as returned by the provider), payment date, amount, status/currency, reference
+            and provider confirmation — and not the card details themselves. We use those details to verify
+            payments and reconcile invoices under the contract, meet legal recordkeeping obligations where
+            applicable, and resolve payment discrepancies, refunds or disputes. Keep card details, PINs and
+            CVVs out of the contact form and messages to us.
           </li>
         </ul>
       </section>
@@ -128,12 +133,24 @@ export default async function PrivacyPolicyPage() {
           information with authorities where the law requires it.
         </p>
         <p>
-          Providers may process data outside Nigeria. A sample hosting request passed through London, UK, and
-          ran in Washington, D.C., US. Our configured Atlas endpoint points to Paris, France, and Cloudinary
-          documents US storage by default. The production Atlas and backup regions, Vercel log storage and any
-          log destinations, the Cloudinary account region, and the locations for Gmail, WhatsApp and their
-          backups require confirmation. The applicable provider agreements and safeguards for transfers from
-          Nigeria also require confirmation. You can contact us with questions about these arrangements.
+          <strong>What we have verified.</strong> The website is deployed on Vercel (hosting and delivery);
+          application data for the contact form and analytics totals is stored in MongoDB Atlas; images uploaded
+          through the admin panel are stored on Cloudinary and delivered from its CDN; email and WhatsApp
+          correspondence is handled by Gmail and WhatsApp respectively. A sample production request was observed
+          to route via London, UK and execute in Washington, D.C., US; our configured Atlas connection string
+          points to the Paris (eu-west-3) region; Cloudinary documents US-based storage by default in its
+          public documentation. These observations describe current infrastructure as seen from request headers
+          and configuration — they are not contractual guarantees about exclusive data residency.
+        </p>
+        <p>
+          <strong>International transfers.</strong> The providers above may process data outside Nigeria, including
+          in the United States and the European Union. Cross-border transfers are subject to the protections of
+          the Nigeria Data Protection Act 2023 (including Chapter VIII on cross-border transfers) and to each
+          provider&apos;s own contractual and technical safeguards. The specific provider agreements (including Data
+          Processing Agreements / DPAs) and the documented transfer safeguards for this deployment have not yet
+          been independently verified — see the owner verification checklist held privately. We do not claim that
+          any particular hosting location or agreement is in place beyond what is stated as verified above. You
+          can contact us at <a href={`mailto:${contactEmail}`}>{contactEmail}</a> with questions about these arrangements.
         </p>
       </section>
 
@@ -144,15 +161,23 @@ export default async function PrivacyPolicyPage() {
           date and classifies eligible records. Closed enquiries become eligible for automatic deletion after
           90 days. Routine project correspondence becomes eligible after 12 months. Open messages have no
           scheduled deletion. A retention hold blocks scheduled and manual deletion while we need a record
-          for a legal duty, contractual obligation, active dispute or financial recordkeeping.
+          for a legal duty, contractual obligation, active dispute or financial recordkeeping. No automatic
+          deletion runs without an administrator action — eligibility does not trigger removal on its own.
         </p>
         <p>
-          This automatic deletion applies to eligible messages in our website database. Gmail and WhatsApp
+          This retention schedule applies to eligible messages in our website database. Gmail and WhatsApp
           conversations, working files stored elsewhere, financial records and provider logs or backups are
-          handled separately. Published CV files remain until an administrator removes or replaces them.
-          Access to the message dashboard requires authentication. Please omit sensitive personal data from the
-          contact form.
+          handled separately. Published CV files are reviewed every 90 days and superseded versions are
+          removed within 30 days after replacement (see CV retention below). Access to the
+          message dashboard requires authentication. Please omit sensitive personal data from the contact form.
         </p>
+        <h3>Founder CV retention lifecycle</h3>
+        <ul>
+          <li><strong>Review every 90 days.</strong> We review each published CV to confirm it is current, accurate and limited to professional information needed for recruitment.</li>
+          <li><strong>Minimise sensitive data.</strong> CVs exclude unnecessary sensitive personal information (such as full residential address, government ID numbers, or private contact details beyond the business email).</li>
+          <li><strong>Superseded files.</strong> When a CV is replaced, the previous file or link is removed within 30 days after the new version is published.</li>
+          <li><strong>No automatic destructive deletion.</strong> No CV is deleted automatically without an administrator confirming the action. Deletion is manual and auditable.</li>
+        </ul>
       </section>
 
       <section>
@@ -183,19 +208,29 @@ export default async function PrivacyPolicyPage() {
           <a href={`mailto:${contactEmail}`}>{contactEmail}</a>. You may also use the phone and address in the
           contact section at the end of this page. You may lodge a
           complaint with the Nigeria Data Protection Commission if you believe our processing infringes the
-          Act. {" "}<a href="https://ndpc.gov.ng/">NDPC information</a>.
+          Act. See the <a href="https://ndpc.gov.ng/" target="_blank" rel="noopener noreferrer">Nigeria Data Protection Commission — Official website (ndpc.gov.ng)</a>.
         </p>
       </section>
 
       <section>
-        <h2>Registration and recordkeeping (owner confirmation)</h2>
+        <h2>Registration and recordkeeping</h2>
         <p>
-          Depending on our activities and thresholds under Nigerian data protection law, {brandName} may owe
-          duties to register with or report to the Nigeria Data Protection Commission, maintain processing
-          records, conduct impact assessments and document safeguards for international transfers. The
-          production hosting regions, backup locations and transfer mechanisms identified earlier in this
-          notice require confirmation before we describe them as final. Professional advice should confirm
-          which obligations apply to this business.
+          Depending on our activities and data volumes under the Nigeria Data Protection Act 2023,{" "}
+          {brandName} may owe duties to register with the Nigeria Data Protection Commission, maintain
+          Records of Processing Activities, conduct Data Protection Impact Assessments and document
+          safeguards for international transfers. The lawful bases identified above describe why we process
+          the contact form and analytics data we actually collect; they do not imply we have completed
+          registration, filed reports, or finalised transfer instruments for every arrangement listed.
+        </p>
+        <p>
+          Professional advice should confirm which obligations and thresholds apply to this business. The
+          confirmed provider regions, backup locations and the specific Data Processing Agreements and
+          transfer safeguards for this deployment are tracked in the private owner verification checklist
+          and are not claimed as verified in this public notice until the owner confirms them.
+        </p>
+        <p className="muted">
+          Reference: <a href="https://ndpc.gov.ng/" target="_blank" rel="noopener noreferrer">Nigeria Data Protection Commission — Official website (ndpc.gov.ng)</a> ·
+          Act: Nigeria Data Protection Act 2023.
         </p>
       </section>
     </>

@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
 import { getContent, saveSection } from "@/lib/content";
 import { hasDatabase } from "@/lib/db";
+import { insightDate, safeInsightUrl } from "@/lib/insights";
+import { isProjectUrl, projectGroups } from "@/lib/projects";
 import { businessAddressMaxLength } from "@/lib/site";
 import { EDITABLE_SECTIONS, type EditableSection } from "@/lib/types";
 
@@ -15,7 +17,7 @@ export async function GET() {
     uploads: Boolean(
       process.env.CLOUDINARY_CLOUD_NAME && process.env.CLOUDINARY_API_KEY && process.env.CLOUDINARY_API_SECRET,
     ),
-  });
+  }, { headers: { "Cache-Control": "private, no-store" } });
 }
 
 export async function PUT(req: Request) {
@@ -41,6 +43,7 @@ export async function PUT(req: Request) {
 
   await saveSection(section, body!.value);
   revalidatePath("/", "layout");
+  if (section === "insights") revalidatePath("/sitemap.xml");
   return NextResponse.json({ ok: true });
 }
 
@@ -53,7 +56,7 @@ function validate(section: EditableSection, value: unknown): string | null {
     if (address !== undefined && (typeof address !== "string" || address.length > businessAddressMaxLength || /[\r\n]/.test(address))) {
       return `Enter the registered business address on one line, up to ${businessAddressMaxLength} characters.`;
     }
-    if (typeof p.photo === "string" && p.photo && !isSafeUrl(p.photo)) return "Photo must be an https:// link or a /brand/... path.";
+    if (p.photo !== undefined && (typeof p.photo !== "string" || (p.photo && !isProjectUrl(p.photo)))) return "Photo must be an https:// link or a /brand/... path.";
     for (const key of ["availabilityText","collaborationTitle","collaborationText"]) {
       if (p[key] !== undefined && (typeof p[key] !== "string" || (p[key] as string).length > 1000)) return "Invalid homepage text.";
     }
@@ -64,16 +67,16 @@ function validate(section: EditableSection, value: unknown): string | null {
     if (p.sectionImages !== undefined) {
       if (!p.sectionImages || typeof p.sectionImages !== "object" || Array.isArray(p.sectionImages)) return "Invalid section images.";
       for (const [key, url] of Object.entries(p.sectionImages)) {
-        if (!["projects","services","about","creative","contact","cybersecurity"].includes(key) || typeof url !== "string" || (url && !isSafeUrl(url))) return "Invalid section image URL.";
+        if (!["projects","services","about","creative","contact","cybersecurity"].includes(key) || typeof url !== "string" || (url && !isProjectUrl(url))) return "Invalid section image URL.";
       }
     }
     if (p.cvLinks !== undefined) {
       if (!p.cvLinks || typeof p.cvLinks !== "object" || Array.isArray(p.cvLinks)) return "Invalid CV links.";
-      for (const [key,v] of Object.entries(p.cvLinks)) if (!["general","software","design"].includes(key) || typeof v !== "string" || (v && !isSafeUrl(v))) return "Invalid CV URL.";
+      for (const [key,v] of Object.entries(p.cvLinks)) if (!["general","software","design"].includes(key) || typeof v !== "string" || (v && !isProjectUrl(v))) return "Invalid CV URL.";
     }
     const socials = (p.socials ?? {}) as Record<string, unknown>;
     for (const [k, v] of Object.entries(socials)) {
-      if (typeof v === "string" && v && !/^https:\/\//i.test(v)) return `The ${k} link must start with https://`;
+      if (v !== undefined && (typeof v !== "string" || (v && (!/^https:\/\//i.test(v) || !isProjectUrl(v))))) return `The ${k} link must be a valid HTTPS URL.`;
     }
     return null;
   }
@@ -85,9 +88,11 @@ function validate(section: EditableSection, value: unknown): string | null {
       if (typeof a.id !== "string" || !/^[a-z0-9-]{1,80}$/.test(a.id) || ids.has(a.id)) return "Article IDs must be unique.";
       ids.add(a.id);
       for (const key of ["title","category","summary","body","image","date"]) if (typeof a[key] !== "string") return "Invalid article field.";
-      if (!a.title.trim() || typeof a.published !== "boolean" || !/^\d{4}-\d{2}-\d{2}$/.test(a.date) || !Number.isFinite(Date.parse(a.date))) return "Invalid title, status or date.";
+      if (!a.title.trim() || typeof a.published !== "boolean" || !insightDate(a.date)) return "Enter a title and a valid publication date.";
       if (a.published && (!a.summary.trim() || !a.body.trim())) return "Published articles need a summary and body.";
-      if (a.image && !isSafeUrl(a.image)) return "Invalid cover image.";
+      if (a.format !== undefined && a.format !== "plain" && a.format !== "markdown") return "Choose plain text or Markdown.";
+      if (a.image && !safeInsightUrl(a.image)) return "Cover images need an HTTPS URL or a local path.";
+      if (a.imageAlt !== undefined && (typeof a.imageAlt !== "string" || a.imageAlt.length > 250)) return "Use up to 250 characters for cover image alt text.";
     }
     return null;
   }
@@ -95,19 +100,30 @@ function validate(section: EditableSection, value: unknown): string | null {
     if (!item || typeof item !== "object") return "Every item must be an object.";
     const it = item as Record<string, unknown>;
     if (typeof it.title !== "string" || !it.title.trim()) return "Every item needs a title.";
+    if (section === "projects") {
+      if (it.group !== undefined && !projectGroups.some(group => group.id === it.group)) return "Choose a valid portfolio group.";
+      for (const [field, limit] of [["status", 80], ["problem", 1600], ["contribution", 1600]] as const) {
+        const fieldValue = it[field];
+        if (fieldValue !== undefined && (typeof fieldValue !== "string" || fieldValue.length > limit)) {
+          return `"${it.title}" has an invalid ${field}.`;
+        }
+      }
+      for (const field of ["demoUrl", "repositoryUrl", "videoUrl", "packageUrl"]) {
+        const href = it[field];
+        if (href !== undefined && (typeof href !== "string" || (href !== "" && !isProjectUrl(href)))) {
+          return `"${it.title}" has an invalid project link. Use an https:// link or a local path.`;
+        }
+      }
+    }
     for (const key of ["image", "url"] as const) {
-      if (key in it && typeof it[key] === "string" && it[key] && !isSafeUrl(it[key] as string)) {
+      const href = it[key];
+      if (href !== undefined && (typeof href !== "string" || (href && !isProjectUrl(href)))) {
         return `"${it.title}" has an invalid ${key}. Use https:// links or /work/... paths.`;
       }
     }
-    if (Array.isArray(it.images) && it.images.some((u) => typeof u !== "string" || !isSafeUrl(u))) {
+    if (it.images !== undefined && (!Array.isArray(it.images) || it.images.some((u) => typeof u !== "string" || !isProjectUrl(u)))) {
       return `"${it.title}" has an invalid image link.`;
     }
   }
   return null;
-}
-
-/** Only allow https links and local paths (blocks javascript: and data: URLs). */
-function isSafeUrl(u: string): boolean {
-  return u.startsWith("/") ? !u.startsWith("//") : /^https:\/\//i.test(u);
 }

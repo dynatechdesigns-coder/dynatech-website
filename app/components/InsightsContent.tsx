@@ -1,8 +1,72 @@
+import Link from "next/link";
+import { insightDate, insightPath, insightsAuthor, publishedInsights, safeInsightUrl } from "@/lib/insights";
 import type { Insight } from "@/lib/types";
-import { img } from "@/lib/image";
-import { ArrowUpRight } from "./Icons";
-export default function InsightsContent({articles,articleId,author}:{articles:Insight[];articleId?:string;author:string}){
-const published=articles.filter(a=>a.published).sort((a,b)=>b.date.localeCompare(a.date));
-const article=published.find(a=>a.id===articleId);
-return <section className="section"><div className="container">{article?<article className="insight-article"><a href="/insights">← All insights</a><p className="eyebrow">{article.category}</p><h1>{article.title}</h1><div className="insight-meta">{author} · <time dateTime={article.date}>{article.date}</time></div><p>{article.summary}</p>{article.image&&<img src={img(article.image,1200)} alt="" />}{article.body.split(/\n\s*\n/).map((p,i)=><p key={i}>{p}</p>)}</article>:<><div className="security-intro"><span className="eyebrow">Dynatech labs</span><h1>Research &amp; insights</h1><p>Original notes on AI security, application security, software engineering and creative practice.</p></div>{published.length===0?<p>No articles published yet. Explore my <a href="/cybersecurity">security work</a> in the meantime.</p>:<div className="insight-grid">{published.map(a=><article key={a.id} className="security-card">{a.image&&<img src={img(a.image,800)} alt="" loading="lazy"/>}<span className="eyebrow">{a.category}</span><h3>{a.title}</h3><time dateTime={a.date}>{a.date}</time><p>{a.summary}</p><a className="explore-action" href={"/insights/"+a.id}>Read article <ArrowUpRight/></a></article>)}</div>}</>}</div></section>;
+import InsightBody, { InsightImage } from "./InsightBody";
+
+const dateFormat = new Intl.DateTimeFormat("en", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+  timeZone: "UTC",
+});
+
+function Byline({ date }: { date: string }) {
+  const published = insightDate(date);
+  return (
+    <p className="insight-byline">
+      <span>{insightsAuthor}</span>
+      {published && <time dateTime={date}>{dateFormat.format(published)}</time>}
+    </p>
+  );
+}
+
+export function InsightArticle({ article, preview = false }: { article: Insight; preview?: boolean }) {
+  return (
+    <article className="insight-article">
+      <Link className="insight-back" href={preview ? "/admin" : "/insights"}>
+        <span aria-hidden="true">←</span> {preview ? "Back to admin" : "All insights"}
+      </Link>
+      {preview && <p className="insight-preview-note">Private preview of the last saved version</p>}
+      <header className="insight-header">
+        {article.category && <p className="insight-category">{article.category}</p>}
+        <h1>{article.title}</h1>
+        <Byline date={article.date} />
+        {article.summary && <p className="insight-summary">{article.summary}</p>}
+      </header>
+      <InsightImage src={article.image} alt={article.imageAlt ?? ""} cover />
+      <InsightBody body={article.body} format={article.format} />
+    </article>
+  );
+}
+
+export default function InsightsContent({ articles }: { articles: Insight[] }) {
+  const published = publishedInsights(articles).sort((a, b) => b.date.localeCompare(a.date));
+
+  return (
+    <div className="insight-index">
+      <header className="insight-index-header">
+        <h1 className="section-title">Research <span className="thin">&amp; Insights</span></h1>
+        <p>Technical notes by Nathaniel Daniel on software engineering, application security and AI security.</p>
+      </header>
+      {published.length === 0 ? (
+        <p className="insight-empty">No articles published yet. Explore <Link href="/cybersecurity">my security projects</Link>.</p>
+      ) : (
+        <div className="insight-grid">
+          {published.map(article => (
+            <article className="insight-card" key={article.id}>
+              {safeInsightUrl(article.image) && (
+                <div className="insight-card-cover"><InsightImage src={article.image} alt={article.imageAlt ?? ""} /></div>
+              )}
+              <div className="insight-card-copy">
+                {article.category && <p className="insight-category">{article.category}</p>}
+                <h2><Link href={insightPath(article.id)}>{article.title}</Link></h2>
+                <p className="insight-summary">{article.summary}</p>
+                <Byline date={article.date} />
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
+    </div>
+  );
 }

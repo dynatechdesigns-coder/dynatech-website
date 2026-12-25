@@ -3,12 +3,13 @@ import { ObjectId } from "mongodb";
 import { getDb, hasDatabase } from "@/lib/db";
 
 export async function GET() {
-  if (!hasDatabase()) return NextResponse.json({ messages: [] });
+  const headers = { "Cache-Control": "private, no-store" };
+  if (!hasDatabase()) return NextResponse.json({ messages: [] }, { headers });
   const db = await getDb();
   const docs = await db.collection("messages").find().sort({ createdAt: -1 }).limit(200).toArray();
   return NextResponse.json({
     messages: docs.map((d) => ({ ...d, _id: String(d._id) })),
-  });
+  }, { headers });
 }
 
 export async function PATCH(req: Request) {

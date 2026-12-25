@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-
-const siteUrl = "https://dynatech-website-eight.vercel.app";
+import { guardianLinks, siteUrl } from "@/lib/site";
 const guardianShareUrl = `${siteUrl}/guardian`;
 const ogImageUrl = `${siteUrl}/brand/guardian-og.png`;
-const destination = "https://dynatechguardian.vercel.app/";
+const destination = guardianLinks.website;
 
 const title = "Dynatech Guardian — Unified Cybersecurity Platform";
 const description =
@@ -16,7 +15,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: guardianShareUrl,
-    siteName: "Dynatech labs",
+    siteName: "Dynatech Labs",
     title,
     description,
     locale: "en_US",
